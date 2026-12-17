@@ -106,7 +106,7 @@
         </div>
         <div class="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 flex items-center gap-3 shadow-sm">
           <div id="step2Dot" class="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center shrink-0">2</div>
-          <div class="min-w-0"><div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Langkah 2</div><div class="text-sm font-semibold truncate">Pilih Wilayah</div></div>
+          <div class="min-w-0"><div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Langkah 2</div><div class="text-sm font-semibold truncate">Pilih Wilayah / Outlet</div></div>
         </div>
         <div class="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 flex items-center gap-3 shadow-sm">
           <div id="step3Dot" class="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center shrink-0">3</div>
@@ -138,20 +138,61 @@
 
       <div class="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
         <div class="mb-3">
-          <h2 class="text-base font-bold">2. Filter Wilayah / Cluster</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pilih satu atau beberapa wilayah (34 cluster tersedia), atau centang <b>Select All</b>. Data dimuat otomatis setelah dipilih.</p>
+          <h2 class="text-base font-bold">2. Filter Wilayah / Cluster, Kode Outlet &amp; Nama Outlet</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pilih Wilayah / Cluster, <b>Kode Outlet</b>, dan/atau <b>Nama Outlet</b> (atau centang <b>Select All</b>). Daftar outlet otomatis menyesuaikan wilayah &amp; file Excel yang diunggah, dan data dimuat otomatis.</p>
         </div>
-        <div class="relative" id="wilWrap">
-          <button type="button" id="wilBtn" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-left hover:border-blue-500 dark:hover:border-[#FF9900] transition">
-            <span id="wilBtnText" class="text-slate-400">-- Pilih Wilayah --</span><span class="text-xs text-slate-400">▼</span>
-          </button>
-          <div id="wilMenu" class="hidden absolute left-0 right-0 top-[calc(100%+6px)] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-[60] p-3">
-            <input type="text" id="wilSearch" placeholder="Cari wilayah (mis. LOMBOK, JABAR, SUMSEL)..." class="w-full mb-2.5 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
-            <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 dark:border-slate-700 text-xs">
-              <label class="flex items-center gap-2 font-semibold cursor-pointer"><input type="checkbox" id="wilAll" class="rounded text-blue-600 focus:ring-blue-500"> Select All (34 Wilayah)</label>
-              <button type="button" id="wilClear" class="text-rose-600 dark:text-rose-400 font-semibold hover:underline">Hapus Pilihan</button>
+        <div class="space-y-3">
+          <div>
+            <label for="wilBtn" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Wilayah / Cluster</label>
+            <div class="relative" id="wilWrap">
+              <button type="button" id="wilBtn" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-left hover:border-blue-500 dark:hover:border-[#FF9900] transition">
+                <span id="wilBtnText" class="text-slate-400 truncate">-- Pilih Wilayah --</span><span class="text-xs text-slate-400 shrink-0">▼</span>
+              </button>
+              <div id="wilMenu" class="hidden absolute left-0 right-0 top-[calc(100%+6px)] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-[60] p-3">
+                <input type="text" id="wilSearch" placeholder="Cari wilayah (mis. LOMBOK, JABAR, SUMSEL)..." class="w-full mb-2.5 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+                <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 dark:border-slate-700 text-xs">
+                  <label class="flex items-center gap-2 font-semibold cursor-pointer"><input type="checkbox" id="wilAll" class="rounded text-blue-600 focus:ring-blue-500"> <span id="wilAllLbl">Select All (34 Wilayah)</span></label>
+                  <button type="button" id="wilClear" class="text-rose-600 dark:text-rose-400 font-semibold hover:underline">Hapus Pilihan</button>
+                </div>
+                <div id="wilList" class="max-h-56 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1"></div>
+              </div>
             </div>
-            <div id="wilList" class="max-h-56 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1"></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label for="kodeBtn" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Kode Outlet</label>
+              <div class="relative" id="kodeWrap">
+                <button type="button" id="kodeBtn" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-left hover:border-blue-500 dark:hover:border-[#FF9900] transition">
+                  <span id="kodeBtnText" class="text-slate-400 truncate">-- Pilih Kode Outlet --</span><span class="text-xs text-slate-400 shrink-0">▼</span>
+                </button>
+                <div id="kodeMenu" class="hidden absolute left-0 right-0 top-[calc(100%+6px)] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-[60] p-3">
+                  <input type="text" id="kodeSearch" placeholder="Cari kode atau nama outlet (mis. 7086, 1021, KOPANG)..." class="w-full mb-2.5 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+                  <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 dark:border-slate-700 text-xs">
+                    <label class="flex items-center gap-2 font-semibold cursor-pointer"><input type="checkbox" id="kodeAll" class="rounded text-blue-600 focus:ring-blue-500"> <span id="kodeAllLbl">Select All (174 Kode Outlet)</span></label>
+                    <button type="button" id="kodeClear" class="text-rose-600 dark:text-rose-400 font-semibold hover:underline">Hapus Pilihan</button>
+                  </div>
+                  <div id="kodeList" class="max-h-56 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-1"></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="namaBtn" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Nama Outlet</label>
+              <div class="relative" id="namaWrap">
+                <button type="button" id="namaBtn" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-left hover:border-blue-500 dark:hover:border-[#FF9900] transition">
+                  <span id="namaBtnText" class="text-slate-400 truncate">-- Pilih Nama Outlet --</span><span class="text-xs text-slate-400 shrink-0">▼</span>
+                </button>
+                <div id="namaMenu" class="hidden absolute left-0 right-0 top-[calc(100%+6px)] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-[60] p-3">
+                  <input type="text" id="namaSearch" placeholder="Cari nama atau kode outlet (mis. KOPANG, CILEGON, 7086)..." class="w-full mb-2.5 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+                  <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 dark:border-slate-700 text-xs">
+                    <label class="flex items-center gap-2 font-semibold cursor-pointer"><input type="checkbox" id="namaAll" class="rounded text-blue-600 focus:ring-blue-500"> <span id="namaAllLbl">Select All (174 Nama Outlet)</span></label>
+                    <button type="button" id="namaClear" class="text-rose-600 dark:text-rose-400 font-semibold hover:underline">Hapus Pilihan</button>
+                  </div>
+                  <div id="namaList" class="max-h-56 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-1"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -276,6 +317,8 @@
         <div class="flex flex-wrap items-center gap-2.5 bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-xl p-3 shadow-sm">
           <input type="text" id="q" placeholder="Cari PIC, kontrak, cabang, alasan, validity, jenis foto, status duplikat, deteksi AI..." class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
           <select id="wilFilterFoto" class="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]"><option value="">Semua Wilayah</option></select>
+          <select id="kodeFilterFoto" class="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]"><option value="">Semua Kode Outlet</option></select>
+          <select id="namaFilterFoto" class="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]"><option value="">Semua Nama Outlet</option></select>
           <button id="btnResetFoto" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Reset Filter</button>
           <span id="shown" class="text-xs font-mono text-slate-500 dark:text-slate-400 ml-auto font-medium tabular"></span>
         </div>
@@ -372,7 +415,7 @@
           <h4 class="font-bold text-sm mb-2">Cara Memakai</h4>
           <ol class="list-decimal pl-4 space-y-1 text-slate-600 dark:text-slate-300">
             <li><b>Unggah</b> file Excel Monitoring LKP (atau tempel URL foto).</li>
-            <li><b>Pilih wilayah</b> yang ingin diperiksa. Foto langsung dimuat.</li>
+            <li><b>Pilih Wilayah / Cluster, Kode Outlet, atau Nama Outlet</b> yang ingin diperiksa. Foto langsung dimuat.</li>
             <li><b>Atur aturan tambahan</b> bila perlu (OCR stamp, GPS, duplikat).</li>
             <li>Klik <b>Mulai Periksa</b> di bar bawah, lalu pantau progres.</li>
             <li>Tinjau hasil di tab <b>Audit Foto</b> &amp; <b>Kualitas LKP History</b>, lalu <b>Download Excel</b>.</li>
@@ -466,7 +509,10 @@
     };
 
     /* ---------- Constants ---------- */
-    const WILAYAH_LIST = ["BANTEN-1","BANTEN-2","BEM-1","BEM-2","BEM-3","BEM-4","JABAR-1","JABAR-2","JABAR-3","JABAR-4","JABAR-5","JABAR-6","JAMBI-1","JAMBI-2","JAMBI-3","JATENG","KALIMANTAN","LAMPUNG-1","LAMPUNG-2","LAMPUNG-3","LAMPUNG-4","LAMPUNG-5","LOMBOK-1","LOMBOK-2","LOMBOK-3","LOMBOK-4","SUMBAWA-1","SUMBAWA-2","SUMBAWA-3","SUMSEL-1","SUMSEL-2","SUMSEL-3","SUMSEL-4","SUMSEL-5"];
+    const DEFAULT_WILAYAH = ["BANTEN-1","BANTEN-2","BEM-1","BEM-2","BEM-3","BEM-4","JABAR-1","JABAR-2","JABAR-3","JABAR-4","JABAR-5","JABAR-6","JAMBI-1","JAMBI-2","JAMBI-3","JATENG","KALIMANTAN","LAMPUNG-1","LAMPUNG-2","LAMPUNG-3","LAMPUNG-4","LAMPUNG-5","LOMBOK-1","LOMBOK-2","LOMBOK-3","LOMBOK-4","SUMBAWA-1","SUMBAWA-2","SUMBAWA-3","SUMSEL-1","SUMSEL-2","SUMSEL-3","SUMSEL-4","SUMSEL-5"];
+    const DEFAULT_OUTLETS = [["BANTEN-1","1021","CILEGON"],["BANTEN-1","1032","JATIUWUNG"],["BANTEN-1","1037","CIMONE"],["BANTEN-1","1054","PAMULANG"],["BANTEN-1","1193","ANYER"],["BANTEN-2","1031","CIKUPA"],["BANTEN-2","1034","KORELET"],["BANTEN-2","1191","SERANG"],["BANTEN-2","1411","RANGKASBITUNG"],["BEM-1","2030","MUARA BELITI"],["BEM-1","2033","MEGANG SAKTI"],["BEM-1","2058","O MANGUN HARJO"],["BEM-1","2069","SRIKATON"],["BEM-1","2104","MUARA KELINGI"],["BEM-1","2108","CAMPUR SARI"],["BEM-1","2155","MUARA LAKITAN"],["BEM-2","2036","KEPAHIANG"],["BEM-2","2037","SUKARAJA"],["BEM-2","2040","BENGKULU 2"],["BEM-2","2057","PADANG RAMBUN"],["BEM-2","2082","BENTENG"],["BEM-2","2084","BENGKULU 1"],["BEM-2","2114","PINO RAYA"],["BEM-3","2005","CIPTA MULYA"],["BEM-3","2020","PENARIK"],["BEM-3","2032","KETAHUN"],["BEM-3","2038","IPUH"],["BEM-3","2039","PUTERI HIJAU"],["BEM-3","2051","LUBUK PINANG"],["BEM-3","2119","KARANG PULAU"],["BEM-4","2023","LUBUK LINGGAU"],["BEM-4","2031","ARGA MAKMUR"],["BEM-4","2034","LEBONG"],["BEM-4","2035","MERIGI"],["BEM-4","2080","ARMA JAYA"],["BEM-4","2103","SATELIT"],["BEM-4","2115","BABAKAN BARU"],["JABAR-1","1051","DEPOK 1"],["JABAR-1","1056","DEPOK 2"],["JABAR-1","1084","CIBINONG"],["JABAR-1","1116","CITEUREUP"],["JABAR-1","1126","TAJURHALANG"],["JABAR-1","3008","CIAWI"],["JABAR-2","1081","CIBUBUR"],["JABAR-2","1083","PONDOK GEDE"],["JABAR-2","1085","CILEUNGSI"],["JABAR-2","1095","LEUWINANGGUNG"],["JABAR-2","1113","JONGGOL"],["JABAR-2","1127","CIRANJANG"],["JABAR-3","1082","BEKASI TIMUR"],["JABAR-3","1088","BEKASI UTARA"],["JABAR-3","1089","KRANJI"],["JABAR-3","1094","BANTAR GEBANG"],["JABAR-3","1111","KARANG SATRIA"],["JABAR-4","1093","RENGASDENGKLOK"],["JABAR-4","1096","CILEBAR"],["JABAR-4","1101","CIKARANG"],["JABAR-4","1102","CIBITUNG"],["JABAR-4","1108","KOTA SERANG BARU"],["JABAR-5","1052","LIMO"],["JABAR-5","1053","SAWANGAN"],["JABAR-5","1055","BOGOR"],["JABAR-5","1057","WARU"],["JABAR-5","1062","LEUWILIANG"],["JABAR-5","1467","JASINGA"],["JABAR-6","1091","KARAWANG"],["JABAR-6","1092","TELUK JAMBE"],["JAMBI-1","2801","JAMBI"],["JAMBI-1","2802","MUARA SABAK"],["JAMBI-1","2803","RANTAU RASAU"],["JAMBI-1","2806","KUMPEH"],["JAMBI-1","2807","DENDANG"],["JAMBI-2","2293","TEMPINO"],["JAMBI-2","2805","KUALA TUNGKAL"],["JAMBI-2","2808","SENGETI"],["JAMBI-2","2809","TEBING TINGGI"],["JAMBI-2","2817","SERDANG JAYA"],["JAMBI-3","2299","SUNGAI BAHAR"],["JAMBI-3","2302","MUARA BULIAN"],["JAMBI-3","2304","SUNGAI RENGAS"],["JAMBI-3","2305","BAHAR SELATAN"],["JAMBI-3","2804","MENDALO"],["JATENG","3026","SEMARANG 1"],["JATENG","3027","SEMARANG 2"],["JATENG","4191","JEPON"],["JATENG","4192","CEPU"],["JATENG","4196","NGAWEN"],["LAMPUNG-1","2042","KALIREJO"],["LAMPUNG-1","2046","GADING REJO"],["LAMPUNG-1","2053","TALANG PADANG"],["LAMPUNG-1","2054","SENDANG AGUNG"],["LAMPUNG-1","2095","SUMBER AGUNG"],["LAMPUNG-1","2636","TANGGAMUS"],["LAMPUNG-2","2631","MULYA ASRI"],["LAMPUNG-2","2632","BANDAR JAYA"],["LAMPUNG-2","2633","UNIT 2"],["LAMPUNG-2","2635","MERAPI"],["LAMPUNG-2","2637","MULYO JADI"],["LAMPUNG-2","2641","RAJAWALI"],["LAMPUNG-2","2652","SIMPANG PEMATANG"],["LAMPUNG-3","2041","SIDOMULYO"],["LAMPUNG-3","2045","JATIMULYO"],["LAMPUNG-3","2061","TANJUNG SARI"],["LAMPUNG-3","2099","PALAS"],["LAMPUNG-3","2116","WAY SULAN"],["LAMPUNG-4","2043","KOTA GAJAH"],["LAMPUNG-4","2060","NATAR"],["LAMPUNG-4","2109","RUMBIA"],["LAMPUNG-4","2634","BANDAR LAMPUNG"],["LAMPUNG-4","2638","WATES"],["LAMPUNG-5","2024","WAY JEPARA"],["LAMPUNG-5","2044","PEKALONGAN"],["LAMPUNG-5","2049","BANDAR SRIBHAWONO"],["LAMPUNG-5","2074","PEMATANG PASIR"],["LAMPUNG-5","2118","SRIGADING"],["LOMBOK-1","7052","GERUNG"],["LOMBOK-1","7083","SIKUR"],["LOMBOK-1","7086","KOPANG"],["LOMBOK-1","7087","SENGKOL"],["LOMBOK-1","7090","SANDUBAYA"],["LOMBOK-2","7059","JEROWARU"],["LOMBOK-2","7073","SAKRA BARAT"],["LOMBOK-2","7082","PRAYA"],["LOMBOK-2","7085","KERUAK"],["LOMBOK-2","7094","SELONG"],["LOMBOK-2","7130","EMBUNG DALAM"],["LOMBOK-3","7054","SEMBALUN"],["LOMBOK-3","7068","PRINGGASELA"],["LOMBOK-3","7076","SURALAGA"],["LOMBOK-3","7081","AIKMEL"],["LOMBOK-3","7084","PRINGGABAYA"],["LOMBOK-3","7088","BATUKLIANG"],["LOMBOK-4","7060","SUKADANA"],["LOMBOK-4","7089","GONDANG"],["LOMBOK-4","7093","MATARAM"],["SUMBAWA-1","7058","BIMA 2"],["SUMBAWA-1","7062","SILA"],["SUMBAWA-1","7064","MANGGELEWA"],["SUMBAWA-1","7080","DENA"],["SUMBAWA-1","7091","DOMPU"],["SUMBAWA-1","7092","BIMA-1"],["SUMBAWA-2","7063","LUNYUK"],["SUMBAWA-2","7098","CALABAI"],["SUMBAWA-2","7106","BERINGIN JAYA"],["SUMBAWA-2","7108","KEMPO"],["SUMBAWA-2","7111","KILO"],["SUMBAWA-3","7061","PLAMPANG"],["SUMBAWA-3","7078","LABANGKA"],["SUMBAWA-3","7079","EMPANG"],["SUMBAWA-3","7095","SUMBAWA"],["SUMBAWA-3","7096","TALIWANG"],["SUMBAWA-3","7099","LANGAM"],["SUMSEL-1","2022","TANJUNG ENIM"],["SUMSEL-1","2078","KOTA AGUNG"],["SUMSEL-1","2295","GELUMBANG"],["SUMSEL-1","2297","PRABUMULIH"],["SUMSEL-2","2027","BUNUT"],["SUMSEL-2","2029","DABUK REJO"],["SUMSEL-2","2089","SINAR NUSA JAYA"],["SUMSEL-2","2294","BELITANG"],["SUMSEL-2","2296","PURWODADI"],["SUMSEL-3","2021","INDRALAYA"],["SUMSEL-3","2711","MARIANA"],["SUMSEL-3","2719","MUARA SUGIHAN"],["SUMSEL-3","2726","AIR SALEK"],["SUMSEL-4","2026","SEBERUK"],["SUMSEL-4","2028","KEMANG INDAH"],["SUMSEL-4","2047","TANJUNG BATU"],["SUMSEL-4","2292","KAYU AGUNG"],["SUMSEL-5","2025","PLAKAT TINGGI"],["SUMSEL-5","2712","TANJUNG LAGO"],["SUMSEL-5","2714","BETUNG"],["SUMSEL-5","2717","MUARA TELANG"],["SUMSEL-5","2720","SEMBAWA"]];
+    let WILAYAH_LIST = [...DEFAULT_WILAYAH];
+    let outletCatalog = DEFAULT_OUTLETS.map(([wilayah, kode, nama]) => ({ wilayah, kode, nama }));
     const MONTHS = {januari:"01",februari:"02",maret:"03",april:"04",mei:"05",juni:"06",juli:"07",agustus:"08",september:"09",oktober:"10",november:"11",desember:"12",january:"01",february:"02",march:"03",may:"05",june:"06",july:"07",august:"08",october:"10",december:"12",jan:"01",feb:"02",mar:"03",apr:"04",jun:"06",jul:"07",agu:"08",aug:"08",sep:"09",okt:"10",oct:"10",nov:"11",des:"12",dec:"12"};
     const LABELS = [
       ["a selfie of a person wearing a helmet or standing outdoors in front of a house or building","Sesuai","Selfie PIC di depan rumah/bangunan"],
@@ -485,10 +531,10 @@
     const URL_RE = /https?:\/\/[^\s"'<>)]*getImage[^\s"'<>)]*/;
 
     /* ---------- State ---------- */
-    let monRows = [], histRows = [], HIST = null, loadedFiles = [], rows = [];
+    let monRows = [], histRows = [], HIST = null, loadedFiles = [], parsedFileCache = [], rows = [];
     let rowMap = new Map(), results = [], stopFlag = false, TOTAL = 0;
-    let FILT = "", QRY = "", WIL_FILT = "", H_FILT = "", H_QRY = "", preferred = null;
-    const wilCheckboxes = [];
+    let FILT = "", QRY = "", WIL_FILT = "", KODE_FILT = "", NAMA_FILT = "", H_FILT = "", H_QRY = "", preferred = null;
+    let wilCheckboxes = [], kodeCheckboxes = [], namaCheckboxes = [];
 
     /* ---------- Toast ---------- */
     function notify(msg, type = "info") {
@@ -536,7 +582,7 @@
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         ["guideModal", "photoModal", "histModal"].forEach(id => { const m = $(id); if (m) m.classList.add("hidden"); });
-        const wm = $("wilMenu"); if (wm) wm.classList.add("hidden");
+        ["wilMenu", "kodeMenu", "namaMenu"].forEach(id => { const m = $(id); if (m) m.classList.add("hidden"); });
       }
     });
 
@@ -558,54 +604,276 @@
     loadS();
     if (["localhost", "127.0.0.1"].includes(location.hostname) && $("proxy")) $("proxy").value = "/proxy?url=";
 
-    /* ---------- Readiness ---------- */
+    /* ---------- Readiness & Filter State ---------- */
     const getSelectedWilayah = () => wilCheckboxes.filter(c => c.checked).map(c => c.value);
+    const getSelectedKodeOutlet = () => kodeCheckboxes.filter(c => c.checked).map(c => c.value);
+    const getSelectedNamaOutlet = () => namaCheckboxes.filter(c => c.checked).map(c => c.value);
+
+    function getActiveFilterState() {
+      const wil = getSelectedWilayah(), wilAll = isOn("wilAll");
+      const kode = getSelectedKodeOutlet(), kodeAll = isOn("kodeAll");
+      const nama = getSelectedNamaOutlet(), namaAll = isOn("namaAll");
+      const hasAny = wilAll || wil.length > 0 || kodeAll || kode.length > 0 || namaAll || nama.length > 0;
+      return {
+        wil, wilAll, wilSet: new Set(wil), wilActive: !wilAll && wil.length > 0,
+        kode, kodeAll, kodeSet: new Set(kode), kodeActive: !kodeAll && kode.length > 0,
+        nama, namaAll, namaSet: new Set(nama), namaActive: !namaAll && nama.length > 0,
+        hasAny
+      };
+    }
+
+    function matchesSetupFilters(wilayah, idcab, nmcab, f) {
+      const w = String(wilayah || "").trim().toUpperCase();
+      const k = normId(idcab);
+      const n = String(nmcab || "").trim().toUpperCase();
+      if (f.wilActive && !f.wilSet.has(w)) return false;
+      if (f.kodeActive || f.namaActive) {
+        const hitK = f.kodeActive && k && f.kodeSet.has(k);
+        const hitN = f.namaActive && n && f.namaSet.has(n);
+        if (!hitK && !hitN) return false;
+      }
+      return true;
+    }
+
     function refreshReady() {
       const urlVal = $("urls") ? $("urls").value : "";
       const n = (urlVal.match(new RegExp(URL_RE.source, "g")) || []).length;
       const r = document.querySelectorAll("input[data-target]:checked").length;
-      const w = getSelectedWilayah().length, all = isOn("wilAll"), hasX = loadedFiles.length > 0;
-      const s2 = n > 0 && (!hasX || all || w > 0);
+      const f = getActiveFilterState(), hasX = loadedFiles.length > 0;
+      const s2 = n > 0 && (!hasX || f.hasAny);
+      const availCount = kodeCheckboxes.length;
+      const outletLabel = f.kodeAll || f.namaAll
+        ? `Semua (${availCount})`
+        : (f.kode.length || f.nama.length)
+          ? `${Math.max(f.kode.length, f.nama.length)} dipilih`
+          : (f.wilAll || f.wil.length ? `Semua (${availCount})` : "belum dipilih");
       if ($("badgeSetup")) $("badgeSetup").textContent = n;
       if ($("step1Dot")) { $("step1Dot").className = `w-8 h-8 rounded-lg font-bold flex items-center justify-center shrink-0 ${n > 0 ? "bg-emerald-600 text-white" : "bg-blue-600 text-white"}`; $("step1Dot").textContent = n > 0 ? "✓" : "1"; }
       if ($("step2Dot")) { $("step2Dot").className = `w-8 h-8 rounded-lg font-bold flex items-center justify-center shrink-0 ${s2 ? "bg-emerald-600 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200"}`; $("step2Dot").textContent = s2 ? "✓" : "2"; }
       if ($("step3Dot")) $("step3Dot").className = `w-8 h-8 rounded-lg font-bold flex items-center justify-center shrink-0 ${r > 0 ? "bg-blue-600 dark:bg-[#FF9900] text-white dark:text-slate-950" : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200"}`;
       if ($("extraSum")) $("extraSum").textContent = `Aturan tambahan (${r} aktif) — klik untuk membuka/menutup`;
-      const next = n > 0 ? "Siap — klik <b>Mulai Periksa</b>" : hasX ? ((all || w) ? "Tidak ada foto yang cocok dengan filter ini" : "Pilih Wilayah di Langkah 2") : "Unggah Excel, tempel URL, atau klik <b>✨ Muat Data Demo</b>";
-      if ($("ready")) $("ready").innerHTML = `<b class="font-mono">${n}</b> foto siap · Wilayah: <b>${all ? "Semua" : (w || "belum dipilih")}</b> · Aturan aktif: <b class="font-mono">${r}</b> · <span class="text-slate-500 dark:text-slate-400">${next}</span>`;
+      const next = n > 0 ? "Siap — klik <b>Mulai Periksa</b>" : hasX ? (f.hasAny ? "Tidak ada foto yang cocok dengan filter ini" : "Pilih Wilayah, Kode Outlet, atau Nama Outlet di Langkah 2") : "Unggah Excel, tempel URL, atau klik <b>✨ Muat Data Demo</b>";
+      if ($("ready")) $("ready").innerHTML = `<b class="font-mono">${n}</b> foto siap · Wilayah: <b>${f.wilAll ? "Semua" : (f.wil.length || "belum dipilih")}</b> · Outlet: <b>${outletLabel}</b> · Aturan aktif: <b class="font-mono">${r}</b> · <span class="text-slate-500 dark:text-slate-400">${next}</span>`;
     }
 
-    /* ---------- Wilayah multi-select ---------- */
-    function updateWilayahUI() {
-      const sel = getSelectedWilayah(), all = sel.length === WILAYAH_LIST.length, t = $("wilBtnText");
+    /* ---------- Wilayah, Kode Outlet & Nama Outlet multi-select ---------- */
+    function getAvailableOutlets() {
+      const selWil = getSelectedWilayah(), wilAll = isOn("wilAll");
+      if (!wilAll && selWil.length > 0) {
+        const set = new Set(selWil);
+        return outletCatalog.filter(o => set.has(o.wilayah));
+      }
+      return outletCatalog;
+    }
+
+    function applySearchFilter(listEl, rawQ) {
+      if (!listEl) return;
+      const q = String(rawQ || "").trim().toUpperCase();
+      listEl.querySelectorAll("label").forEach(el => {
+        const hay = el.dataset.search || "";
+        el.classList.toggle("hidden", !!(q && !hay.includes(q)));
+      });
+    }
+
+    function updateOutletUI() {
+      const selK = getSelectedKodeOutlet(), selN = getSelectedNamaOutlet();
+      const totalK = kodeCheckboxes.length, totalN = namaCheckboxes.length;
+      const allK = totalK > 0 && selK.length === totalK;
+      const allN = totalN > 0 && selN.length === totalN;
+      const hasWil = isOn("wilAll") || getSelectedWilayah().length > 0;
+
+      if ($("kodeAll")) { $("kodeAll").checked = allK; $("kodeAll").indeterminate = selK.length > 0 && !allK; }
+      if ($("namaAll")) { $("namaAll").checked = allN; $("namaAll").indeterminate = selN.length > 0 && !allN; }
+      if ($("kodeAllLbl")) $("kodeAllLbl").textContent = `Select All (${totalK} Kode Outlet)`;
+      if ($("namaAllLbl")) $("namaAllLbl").textContent = `Select All (${totalN} Nama Outlet)`;
+
+      const kt = $("kodeBtnText");
+      if (kt) {
+        kt.classList.toggle("text-slate-400", !selK.length);
+        kt.textContent = !selK.length
+          ? (hasWil ? `-- Semua Kode Outlet (${totalK} tersedia) --` : `-- Pilih Kode Outlet (${totalK} tersedia) --`)
+          : allK
+            ? `Select All (Semua Kode Outlet - ${totalK})`
+            : selK.length <= 5 ? selK.join(", ") : `${selK.length} kode dipilih (${selK.slice(0, 3).join(", ")}, ...)`;
+      }
+      const nt = $("namaBtnText");
+      if (nt) {
+        nt.classList.toggle("text-slate-400", !selN.length);
+        nt.textContent = !selN.length
+          ? (hasWil ? `-- Semua Nama Outlet (${totalN} tersedia) --` : `-- Pilih Nama Outlet (${totalN} tersedia) --`)
+          : allN
+            ? `Select All (Semua Nama Outlet - ${totalN})`
+            : selN.length <= 3 ? selN.join(", ") : `${selN.length} outlet dipilih (${selN.slice(0, 2).join(", ")}, ...)`;
+      }
+      refreshReady();
+    }
+
+    function syncNamaFromKode(kodeVal, checked) {
+      const avail = getAvailableOutlets();
+      const matchingNamas = new Set(avail.filter(o => o.kode === kodeVal && o.nama).map(o => o.nama));
+      for (const nc of namaCheckboxes) {
+        if (!matchingNamas.has(nc.value)) continue;
+        if (checked) nc.checked = true;
+        else {
+          const stillChecked = kodeCheckboxes.some(kc => kc.checked && avail.some(o => o.kode === kc.value && o.nama === nc.value));
+          if (!stillChecked) nc.checked = false;
+        }
+      }
+    }
+
+    function syncKodeFromNama(namaVal, checked) {
+      const avail = getAvailableOutlets();
+      const matchingKodes = new Set(avail.filter(o => o.nama === namaVal && o.kode).map(o => o.kode));
+      for (const kc of kodeCheckboxes) {
+        if (!matchingKodes.has(kc.value)) continue;
+        if (checked) kc.checked = true;
+        else {
+          const stillChecked = namaCheckboxes.some(nc => nc.checked && avail.some(o => o.nama === nc.value && o.kode === kc.value));
+          if (!stillChecked) kc.checked = false;
+        }
+      }
+    }
+
+    function rebuildOutletDropdowns(preserveSelection = true) {
+      const prevK = preserveSelection ? new Set(getSelectedKodeOutlet()) : new Set();
+      const prevN = preserveSelection ? new Set(getSelectedNamaOutlet()) : new Set();
+      const avail = getAvailableOutlets();
+
+      const byKode = new Map();
+      for (const o of avail) if (o.kode && !byKode.has(o.kode)) byKode.set(o.kode, o);
+      const kodeItems = [...byKode.values()].sort((a, b) => a.kode.localeCompare(b.kode, undefined, { numeric: true }));
+
+      const byNama = new Map();
+      for (const o of avail) if (o.nama && !byNama.has(o.nama)) byNama.set(o.nama, o);
+      const namaItems = [...byNama.values()].sort((a, b) => a.nama.localeCompare(b.nama));
+
+      const kodeListEl = $("kodeList");
+      kodeCheckboxes = [];
+      if (kodeListEl) {
+        kodeListEl.innerHTML = "";
+        for (const o of kodeItems) {
+          const l = document.createElement("label");
+          l.className = "flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer min-w-0";
+          l.dataset.search = `${o.kode} ${o.nama} ${o.wilayah}`.toUpperCase();
+          const c = document.createElement("input");
+          c.type = "checkbox"; c.value = o.kode; c.checked = prevK.has(o.kode);
+          c.className = "rounded text-blue-600 focus:ring-blue-500 shrink-0";
+          c.addEventListener("change", () => {
+            syncNamaFromKode(o.kode, c.checked);
+            updateOutletUI();
+            refreshFromFiles();
+          });
+          const sp = document.createElement("span");
+          sp.className = "truncate";
+          sp.innerHTML = `<span class="font-mono font-semibold">${esc(o.kode)}</span> <span class="text-slate-400 text-[11px]">${esc(o.nama)}</span>`;
+          l.append(c, sp);
+          kodeListEl.appendChild(l);
+          kodeCheckboxes.push(c);
+        }
+        applySearchFilter(kodeListEl, $("kodeSearch") ? $("kodeSearch").value : "");
+      }
+
+      const namaListEl = $("namaList");
+      namaCheckboxes = [];
+      if (namaListEl) {
+        namaListEl.innerHTML = "";
+        for (const o of namaItems) {
+          const l = document.createElement("label");
+          l.className = "flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer min-w-0";
+          l.dataset.search = `${o.nama} ${o.kode} ${o.wilayah}`.toUpperCase();
+          const c = document.createElement("input");
+          c.type = "checkbox"; c.value = o.nama; c.checked = prevN.has(o.nama);
+          c.className = "rounded text-blue-600 focus:ring-blue-500 shrink-0";
+          c.addEventListener("change", () => {
+            syncKodeFromNama(o.nama, c.checked);
+            updateOutletUI();
+            refreshFromFiles();
+          });
+          const sp = document.createElement("span");
+          sp.className = "truncate";
+          sp.innerHTML = `<span class="font-medium">${esc(o.nama)}</span> <span class="font-mono text-slate-400 text-[11px]">${esc(o.kode)}</span>`;
+          l.append(c, sp);
+          namaListEl.appendChild(l);
+          namaCheckboxes.push(c);
+        }
+        applySearchFilter(namaListEl, $("namaSearch") ? $("namaSearch").value : "");
+      }
+
+      updateOutletUI();
+    }
+
+    function updateWilayahUI(skipRebuildOutlets = false) {
+      const sel = getSelectedWilayah(), all = WILAYAH_LIST.length > 0 && sel.length === WILAYAH_LIST.length, t = $("wilBtnText");
       if ($("wilAll")) { $("wilAll").checked = all; $("wilAll").indeterminate = sel.length > 0 && !all; }
+      if ($("wilAllLbl")) $("wilAllLbl").textContent = `Select All (${WILAYAH_LIST.length} Wilayah)`;
       if (t) {
         t.classList.toggle("text-slate-400", !sel.length);
         t.textContent = !sel.length ? "-- Pilih Wilayah --" : all ? `Select All (Semua Wilayah - ${WILAYAH_LIST.length})` : sel.length <= 5 ? sel.join(", ") : `${sel.length} wilayah dipilih (${sel.slice(0, 3).join(", ")}, ...)`;
       }
-      refreshReady();
+      if (!skipRebuildOutlets) rebuildOutletDropdowns(true);
+      else refreshReady();
     }
-    const wilListEl = $("wilList");
-    if (wilListEl) {
-      for (const w of WILAYAH_LIST) {
-        const l = document.createElement("label");
-        l.className = "flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer";
-        l.dataset.wil = w;
-        const c = document.createElement("input");
-        c.type = "checkbox"; c.value = w; c.className = "rounded text-blue-600 focus:ring-blue-500";
-        c.addEventListener("change", () => { updateWilayahUI(); refreshFromFiles(); });
-        l.append(c, document.createTextNode(w));
-        wilListEl.appendChild(l); wilCheckboxes.push(c);
+
+    function rebuildWilayahDropdown(preserveSelection = true) {
+      const prevW = preserveSelection ? new Set(getSelectedWilayah()) : new Set();
+      const wilListEl = $("wilList");
+      wilCheckboxes = [];
+      if (wilListEl) {
+        wilListEl.innerHTML = "";
+        for (const w of WILAYAH_LIST) {
+          const l = document.createElement("label");
+          l.className = "flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer";
+          l.dataset.search = w;
+          const c = document.createElement("input");
+          c.type = "checkbox"; c.value = w; c.checked = prevW.has(w);
+          c.className = "rounded text-blue-600 focus:ring-blue-500";
+          c.addEventListener("change", () => { updateWilayahUI(); refreshFromFiles(); });
+          l.append(c, document.createTextNode(w));
+          wilListEl.appendChild(l); wilCheckboxes.push(c);
+        }
+        applySearchFilter(wilListEl, $("wilSearch") ? $("wilSearch").value : "");
       }
+      updateWilayahUI();
     }
-    on("wilBtn", "click", e => { e.stopPropagation(); const m = $("wilMenu"); if (!m) return; m.classList.toggle("hidden"); if (!m.classList.contains("hidden") && $("wilSearch")) $("wilSearch").focus(); });
-    document.addEventListener("click", e => { const wrap = $("wilWrap"), m = $("wilMenu"); if (wrap && m && !wrap.contains(e.target)) m.classList.add("hidden"); });
-    on("wilSearch", "input", e => {
-      const q = e.target.value.trim().toUpperCase();
-      if (wilListEl) wilListEl.querySelectorAll("label").forEach(el => el.classList.toggle("hidden", !!(q && !el.dataset.wil.includes(q))));
+
+    function toggleFilterMenu(menuId, searchId) {
+      ["wilMenu", "kodeMenu", "namaMenu"].forEach(id => {
+        const m = $(id); if (!m) return;
+        if (id === menuId) {
+          m.classList.toggle("hidden");
+          if (!m.classList.contains("hidden") && $(searchId)) $(searchId).focus();
+        } else m.classList.add("hidden");
+      });
+    }
+    on("wilBtn", "click", e => { e.stopPropagation(); toggleFilterMenu("wilMenu", "wilSearch"); });
+    on("kodeBtn", "click", e => { e.stopPropagation(); toggleFilterMenu("kodeMenu", "kodeSearch"); });
+    on("namaBtn", "click", e => { e.stopPropagation(); toggleFilterMenu("namaMenu", "namaSearch"); });
+    document.addEventListener("click", e => {
+      [["wilWrap", "wilMenu"], ["kodeWrap", "kodeMenu"], ["namaWrap", "namaMenu"]].forEach(([wId, mId]) => {
+        const wrap = $(wId), m = $(mId);
+        if (wrap && m && !wrap.contains(e.target)) m.classList.add("hidden");
+      });
     });
+
+    on("wilSearch", "input", e => applySearchFilter($("wilList"), e.target.value));
+    on("kodeSearch", "input", e => applySearchFilter($("kodeList"), e.target.value));
+    on("namaSearch", "input", e => applySearchFilter($("namaList"), e.target.value));
+
     on("wilAll", "change", e => { wilCheckboxes.forEach(c => { c.checked = e.target.checked; }); updateWilayahUI(); refreshFromFiles(); });
     on("wilClear", "click", () => { wilCheckboxes.forEach(c => { c.checked = false; }); updateWilayahUI(); refreshFromFiles(); });
+
+    const setAllOutlets = v => {
+      kodeCheckboxes.forEach(c => { c.checked = v; });
+      namaCheckboxes.forEach(c => { c.checked = v; });
+      updateOutletUI();
+      refreshFromFiles();
+    };
+    on("kodeAll", "change", e => setAllOutlets(e.target.checked));
+    on("namaAll", "change", e => setAllOutlets(e.target.checked));
+    on("kodeClear", "click", () => setAllOutlets(false));
+    on("namaClear", "click", () => setAllOutlets(false));
+
+    rebuildWilayahDropdown(false);
 
     /* ---------- Rule toggles ---------- */
     const toggles = [...document.querySelectorAll("input[data-target]")];
@@ -657,17 +925,37 @@
       }
       return out;
     }
-    async function loadFiles(files) {
-      const out = [], notes = [], monAcc = [], histAcc = [];
-      const selectAll = isOn("wilAll"), wil = getSelectedWilayah();
-      if (!selectAll && !wil.length) return { out, notes, mon: monAcc, hist: histAcc };
+    function mergeDiscoveredCatalog(parsedList) {
+      const wilSet = new Set(DEFAULT_WILAYAH);
+      const outMap = new Map();
+      for (const [w, k, n] of DEFAULT_OUTLETS) outMap.set(`${w}|${k}|${n}`, { wilayah: w, kode: k, nama: n });
+      for (const pf of parsedList) {
+        for (const r of [...pf.monRows, ...pf.fotoRows, ...pf.histRows]) {
+          const w = String(r.wilayah || r.cluster || "").trim().toUpperCase();
+          const k = normId(r.idcab);
+          const n = String(r.nmcab || "").trim().toUpperCase();
+          if (w) wilSet.add(w);
+          if (w && (k || n)) {
+            const key = `${w}|${k}|${n}`;
+            if (!outMap.has(key)) outMap.set(key, { wilayah: w, kode: k, nama: n });
+          }
+        }
+      }
+      WILAYAH_LIST = [...wilSet].sort();
+      outletCatalog = [...outMap.values()].sort((a, b) => a.wilayah.localeCompare(b.wilayah) || a.kode.localeCompare(b.kode, undefined, { numeric: true }) || a.nama.localeCompare(b.nama));
+      rebuildWilayahDropdown(true);
+    }
+
+    async function parseUploadedFiles(files) {
       if (typeof XLSX === "undefined") throw new Error("Library SheetJS (XLSX) gagal dimuat dari CDN.");
+      const parsed = [];
+      const str = v => String(v ?? "").trim();
       for (const f of files) {
         const wb = XLSX.read(new Uint8Array(await f.arrayBuffer()), { type: "array" });
-        const mon = findSheet(wb, ["MONITORING"]), fs = findSheet(wb, ["FOTO KUNJUNGAN", "FOTO"]);
-        if (!fs) { notes.push(`${f.name}: sheet FOTO tidak ada`); continue; }
+        const mon = findSheet(wb, ["MONITORING"]), fs = findSheet(wb, ["FOTO KUNJUNGAN", "FOTO"]), hs = findSheet(wb, ["HISTORY"]);
+        const notes = [], monList = [], histList = [], fotoList = [];
+        if (!fs) { notes.push(`${f.name}: sheet FOTO tidak ada`); parsed.push({ name: f.name, notes, monRows: monList, histRows: histList, fotoRows: fotoList }); continue; }
         let valid = null;
-        const str = v => String(v ?? "").trim();
         const monByKey = new Map(), monByPic = new Map();
         if (mon) {
           const mRows = readSheet(wb, mon);
@@ -683,17 +971,16 @@
               idcab: normId(pick(mr, "ID CABANG", "KODE CABANG", "KD CAB", "KODE OUTLET")),
               nmcab: str(pick(mr, "NAMA CABANG", "NAMA OUTLET", "CABANG"))
             };
-            monAcc.push(rec);
+            monList.push(rec);
             if (rec.idcab || rec.nmcab) { monByKey.set(rec.tgl + "|" + idpic, rec); if (!monByPic.has(idpic)) monByPic.set(idpic, rec); }
           }
         } else notes.push(`${f.name}: tanpa sheet MONITORING (tidak difilter)`);
 
-        const hs = findSheet(wb, ["HISTORY"]);
         if (hs) {
           for (const hr of readSheet(wb, hs)) {
             const idpic = normId(pick(hr, "ID PIC"));
             if (!idpic) continue;
-            histAcc.push({
+            histList.push({
               tgl: normDate(pick(hr, "TGL LKP", "TGL PENUGASAN")), idpic, nama: str(pick(hr, "NAMA PIC")), kontrak: normId(pick(hr, "NO KONTRAK")), ket: str(pick(hr, "KETERANGAN")),
               stBayar: str(pick(hr, "STATUS BAYAR", "HASIL KUNJUNGAN", "STATUS KUNJUNGAN", "STATUS LKP", "HASIL", "STATUS")).toUpperCase(),
               cluster: str(pick(hr, "NAMA WILAYAH", "CLUSTER")).toUpperCase(), idcab: normId(pick(hr, "ID CABANG", "KODE OUTLET", "KODE CABANG")), nmcab: str(pick(hr, "NAMA CABANG", "NAMA OUTLET", "CABANG"))
@@ -703,7 +990,6 @@
 
         for (const r of readSheet(wb, fs)) {
           const wilayah = str(pick(r, "NAMA WILAYAH", "CLUSTER")).toUpperCase();
-          if (!selectAll && !wil.includes(wilayah)) continue;
           const tgl = normDate(pick(r, "TGL LKP", "TGL PENUGASAN")), idpic = normId(pick(r, "ID PIC"));
           if (valid && !valid.has(tgl + "|" + idpic)) continue;
           let url = str(pick(r, "LINK FOTO KUNJUNGAN", "FOTO KUNJUNGAN"));
@@ -714,7 +1000,7 @@
           const srcVarWarna = pick(r, "SKOR VARIASI WARNA");
           const srcDetailObj = pick(r, "SKOR DETAIL OBJEK");
           const srcDupStatus = str(pick(r, "STATUS DUPLIKAT"));
-          out.push({
+          fotoList.push({
             file: f.name, tgl, wilayah,
             idcab: normId(pick(r, "ID CABANG", "KODE CABANG", "KD CAB", "KODE OUTLET")) || fb.idcab || "",
             nmcab: str(pick(r, "NAMA CABANG", "NAMA OUTLET", "CABANG")) || fb.nmcab || "",
@@ -730,6 +1016,23 @@
             url
           });
         }
+        parsed.push({ name: f.name, notes, monRows: monList, histRows: histList, fotoRows: fotoList });
+      }
+      return parsed;
+    }
+
+    function filterParsedFiles(parsedList) {
+      const out = [], notes = [], monAcc = [], histAcc = [];
+      const f = getActiveFilterState();
+      if (!f.hasAny) return { out, notes, mon: monAcc, hist: histAcc };
+      for (const pf of parsedList) {
+        notes.push(...pf.notes);
+        monAcc.push(...pf.monRows);
+        histAcc.push(...pf.histRows);
+        for (const r of pf.fotoRows) {
+          if (!matchesSetupFilters(r.wilayah, r.idcab, r.nmcab, f)) continue;
+          out.push(r);
+        }
       }
       return { out, notes, mon: monAcc, hist: histAcc };
     }
@@ -739,26 +1042,33 @@
       if (!out.length) { el.innerHTML = ""; return; }
       const f = d => d ? d.replace(/(\d{4})(\d{2})(\d{2})/, "$3/$2/$1") : "-";
       const ds = out.map(r => r.tgl).filter(Boolean).sort();
-      const pic = new Set(out.map(r => r.idpic).filter(Boolean)).size, wc = {};
+      const pic = new Set(out.map(r => r.idpic).filter(Boolean)).size;
+      const outlets = new Set(out.map(r => r.idcab || r.nmcab).filter(Boolean)).size;
+      const wc = {};
       out.forEach(r => { const w = r.wilayah || "(kosong)"; wc[w] = (wc[w] || 0) + 1; });
       const top = Object.entries(wc).sort((a, b) => b[1] - a[1]);
-      el.innerHTML = `<div class="mb-2"><b class="font-mono">${out.length}</b> foto dari <b class="font-mono">${loadedFiles.length}</b> file · <b class="font-mono">${pic}</b> PIC unik · TGL LKP <b class="font-mono">${f(ds[0])} – ${f(ds[ds.length - 1])}</b></div><div class="flex flex-wrap gap-1.5">` +
+      el.innerHTML = `<div class="mb-2"><b class="font-mono">${out.length}</b> foto dari <b class="font-mono">${loadedFiles.length}</b> file · <b class="font-mono">${outlets}</b> outlet unik · <b class="font-mono">${pic}</b> PIC unik · TGL LKP <b class="font-mono">${f(ds[0])} – ${f(ds[ds.length - 1])}</b></div><div class="flex flex-wrap gap-1.5">` +
         top.slice(0, 12).map(([w, c]) => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200">${esc(w)}: <span class="font-mono">${c}</span></span>`).join("") +
         (top.length > 12 ? `<span class="text-slate-400 text-[11px] self-center">+${top.length - 12} wilayah lain</span>` : "") + "</div>";
     }
 
     async function refreshFromFiles() {
       if (!loadedFiles.length) return;
-      if (!isOn("wilAll") && !getSelectedWilayah().length) {
+      const f = getActiveFilterState();
+      if (!f.hasAny) {
         rows = []; rowMap = new Map();
         if ($("urls")) $("urls").value = "";
         showDataInfo([]); refreshReady();
-        if ($("st")) $("st").textContent = `${loadedFiles.length} file Excel siap. Pilih Wilayah di Langkah 2.`;
+        if ($("st")) $("st").textContent = `${loadedFiles.length} file Excel siap. Pilih Wilayah, Kode Outlet, atau Nama Outlet di Langkah 2.`;
         return;
       }
-      if ($("st")) $("st").textContent = "Membaca Excel...";
       try {
-        const { out, notes, mon, hist } = await loadFiles(loadedFiles);
+        if (!parsedFileCache.length) {
+          if ($("st")) $("st").textContent = "Membaca Excel...";
+          parsedFileCache = await parseUploadedFiles(loadedFiles);
+          mergeDiscoveredCatalog(parsedFileCache);
+        }
+        const { out, notes, mon, hist } = filterParsedFiles(parsedFileCache);
         monRows = mon || []; histRows = hist || [];
         rows = out; rowMap = new Map();
         for (const r of out) rowMap.set(r.url.trim(), r);
@@ -766,7 +1076,7 @@
         if ($("urls")) $("urls").value = out.map(r => r.url).join("\n");
         refreshReady();
         if ($("st")) $("st").textContent = `${out.length} foto dimuat.` + (notes.length ? " " + notes.join("; ") : "");
-        if (!out.length) notify("Tidak ada foto yang cocok untuk wilayah yang dipilih.", "warn");
+        if (!out.length) notify("Tidak ada foto yang cocok untuk filter Wilayah / Outlet yang dipilih.", "warn");
       } catch (err) {
         if ($("st")) $("st").textContent = "";
         notify("Gagal membaca file: " + err.message, "bad");
@@ -778,14 +1088,30 @@
       el.innerHTML = loadedFiles.map(f => `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200">📄 ${esc(f.name)}</span>`).join("") +
         (loadedFiles.length ? '<button class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline ml-1" id="clr" type="button">Hapus semua</button>' : "");
       on("clr", "click", () => {
-        loadedFiles = []; rows = []; monRows = []; histRows = []; rowMap = new Map();
+        loadedFiles = []; parsedFileCache = []; rows = []; monRows = []; histRows = []; rowMap = new Map();
+        WILAYAH_LIST = [...DEFAULT_WILAYAH];
+        outletCatalog = DEFAULT_OUTLETS.map(([wilayah, kode, nama]) => ({ wilayah, kode, nama }));
+        rebuildWilayahDropdown(true);
         if ($("urls")) $("urls").value = "";
         if ($("xl")) $("xl").value = "";
         showDataInfo([]); renderFiles(); refreshReady();
         if ($("st")) $("st").textContent = "";
       });
     }
-    async function setFiles(list) { loadedFiles = list; renderFiles(); await refreshFromFiles(); }
+    async function setFiles(list) {
+      loadedFiles = list; parsedFileCache = [];
+      renderFiles();
+      if ($("st")) $("st").textContent = "Membaca Excel...";
+      try {
+        parsedFileCache = await parseUploadedFiles(loadedFiles);
+        mergeDiscoveredCatalog(parsedFileCache);
+      } catch (err) {
+        if ($("st")) $("st").textContent = "";
+        notify("Gagal membaca file: " + err.message, "bad");
+        return;
+      }
+      await refreshFromFiles();
+    }
     on("xl", "change", async e => { if (e.target.files.length) await setFiles([...e.target.files]); });
 
     const dz = $("drop");
@@ -1455,13 +1781,13 @@
     function buildHistory() {
       HIST = null;
       if (!histRows.length || !monRows.length) { renderHistoryUI(); return; }
-      const selAll = isOn("wilAll"), wil = getSelectedWilayah();
-      if (!selAll && !wil.length) { renderHistoryUI(); return; }
+      const flt = getActiveFilterState();
+      if (!flt.hasAny) { renderHistoryUI(); return; }
       const base = new Map(), byPT = new Map(), ph = new Map();
       for (const m of monRows) {
         const k = m.tgl + "|" + m.idpic;
         if (base.has(k)) continue;
-        if (!selAll && m.cluster && !wil.includes(m.cluster)) continue;
+        if (!matchesSetupFilters(m.cluster, m.idcab, m.nmcab, flt)) continue;
         base.set(k, m);
       }
       for (const h of histRows) {
@@ -1572,12 +1898,21 @@
         <td class="p-2.5 text-[11px] space-y-0.5">${other}</td>`;
     }
     function vis(tr) {
-      const hide = !!((FILT && tr.dataset.s !== FILT) || (WIL_FILT && tr.dataset.w !== WIL_FILT) || (QRY && !tr.dataset.q.includes(QRY)));
+      const hide = !!(
+        (FILT && tr.dataset.s !== FILT) ||
+        (WIL_FILT && tr.dataset.w !== WIL_FILT) ||
+        (KODE_FILT && tr.dataset.ko !== KODE_FILT) ||
+        (NAMA_FILT && tr.dataset.no !== NAMA_FILT) ||
+        (QRY && !tr.dataset.q.includes(QRY))
+      );
       tr.classList.toggle("hidden", hide);
     }
     function fill(tr, r, idx) {
       tr.innerHTML = rowHtml(r, idx);
-      tr.dataset.s = r.status; tr.dataset.w = r.wilayah || "(tanpa wilayah)";
+      tr.dataset.s = r.status;
+      tr.dataset.w = r.wilayah || "(tanpa wilayah)";
+      tr.dataset.ko = r.idcab || "(tanpa kode)";
+      tr.dataset.no = (r.nmcab || "").toUpperCase() || "(tanpa outlet)";
       tr.dataset.q = [r.nama, r.kontrak, r.idpic, r.wilayah, r.idcab, r.nmcab, r.reason, r.status, r.ai, r.jenisFoto, r.statusDuplikat, r.ocr].join(" ").toLowerCase();
       vis(tr);
     }
@@ -1624,9 +1959,24 @@
         $("wtab").innerHTML = `<thead class="bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300"><tr><th class="p-2.5">Wilayah</th><th class="p-2.5">Total</th><th class="p-2.5 text-emerald-600">Valid</th><th class="p-2.5 text-amber-600">Perlu Cek</th><th class="p-2.5 text-rose-600">Tidak Valid</th><th class="p-2.5">Gagal</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-slate-800">` +
           Object.entries(wc).sort().map(([w, o]) => `<tr><td class="p-2.5 font-semibold">${esc(w)}</td><td class="p-2.5 font-mono tabular">${o.t}</td><td class="p-2.5 font-mono tabular">${o.v}</td><td class="p-2.5 font-mono tabular">${o.c}</td><td class="p-2.5 font-mono tabular">${o.x}</td><td class="p-2.5 font-mono tabular">${o.f}</td></tr>`).join("") + "</tbody>";
       }
+      const kc = {}, nc = {};
+      for (const r of results) {
+        const ko = r.idcab || "(tanpa kode)";
+        const no = (r.nmcab || "").toUpperCase() || "(tanpa outlet)";
+        kc[ko] = (kc[ko] || 0) + 1;
+        nc[no] = (nc[no] || 0) + 1;
+      }
       if ($("wilFilterFoto")) {
         const cur = $("wilFilterFoto").value;
         $("wilFilterFoto").innerHTML = `<option value="">Semua Wilayah</option>` + Object.keys(wc).sort().map(w => `<option value="${esc(w)}"${w === cur ? " selected" : ""}>${esc(w)} (${wc[w].t})</option>`).join("");
+      }
+      if ($("kodeFilterFoto")) {
+        const cur = $("kodeFilterFoto").value;
+        $("kodeFilterFoto").innerHTML = `<option value="">Semua Kode Outlet</option>` + Object.keys(kc).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map(k => `<option value="${esc(k)}"${k === cur ? " selected" : ""}>${esc(k)} (${kc[k]})</option>`).join("");
+      }
+      if ($("namaFilterFoto")) {
+        const cur = $("namaFilterFoto").value;
+        $("namaFilterFoto").innerHTML = `<option value="">Semua Nama Outlet</option>` + Object.keys(nc).sort().map(n => `<option value="${esc(n)}"${n === cur ? " selected" : ""}>${esc(n)} (${nc[n]})</option>`).join("");
       }
     }
     function summary() {
@@ -1662,7 +2012,16 @@
     }));
     on("q", "input", e => { QRY = e.target.value.trim().toLowerCase(); applyFotoFilters(); });
     on("wilFilterFoto", "change", e => { WIL_FILT = e.target.value; applyFotoFilters(); });
-    on("btnResetFoto", "click", () => { FILT = ""; QRY = ""; WIL_FILT = ""; if ($("q")) $("q").value = ""; if ($("wilFilterFoto")) $("wilFilterFoto").value = ""; resetKpiHighlight(); applyFotoFilters(); });
+    on("kodeFilterFoto", "change", e => { KODE_FILT = e.target.value; applyFotoFilters(); });
+    on("namaFilterFoto", "change", e => { NAMA_FILT = e.target.value; applyFotoFilters(); });
+    on("btnResetFoto", "click", () => {
+      FILT = ""; QRY = ""; WIL_FILT = ""; KODE_FILT = ""; NAMA_FILT = "";
+      if ($("q")) $("q").value = "";
+      if ($("wilFilterFoto")) $("wilFilterFoto").value = "";
+      if ($("kodeFilterFoto")) $("kodeFilterFoto").value = "";
+      if ($("namaFilterFoto")) $("namaFilterFoto").value = "";
+      resetKpiHighlight(); applyFotoFilters();
+    });
     on("stop", "click", () => { stopFlag = true; if ($("st")) $("st").textContent = "Menghentikan..."; });
 
     /* ---------- Jalankan pemeriksaan ---------- */
@@ -1689,10 +2048,10 @@
       } else if (rows.length) {
         list = rows.map(r => ({ ...r }));
       }
-      if (!list.length) { notify(loadedFiles.length ? "Pilih Wilayah di Langkah 2 terlebih dahulu." : "Unggah file Excel, tempel URL, atau klik ✨ Muat Data Demo.", "warn"); return; }
+      if (!list.length) { notify(loadedFiles.length ? "Pilih Wilayah, Kode Outlet, atau Nama Outlet di Langkah 2 terlebih dahulu." : "Unggah file Excel, tempel URL, atau klik ✨ Muat Data Demo.", "warn"); return; }
 
       list = list.map((r, i) => ({ ...r, key: r.kontrak ? `${r.tgl}|${r.kontrak}|${r.idpic}` : "u" + i }));
-      results = []; stopFlag = false; TOTAL = list.length; FILT = ""; QRY = ""; WIL_FILT = "";
+      results = []; stopFlag = false; TOTAL = list.length; FILT = ""; QRY = ""; WIL_FILT = ""; KODE_FILT = ""; NAMA_FILT = ""; if ($("wilFilterFoto")) $("wilFilterFoto").value = ""; if ($("kodeFilterFoto")) $("kodeFilterFoto").value = ""; if ($("namaFilterFoto")) $("namaFilterFoto").value = "";
       if ($("q")) $("q").value = "";
       if ($("body")) $("body").innerHTML = "";
       resetKpiHighlight();
@@ -1868,7 +2227,11 @@
       ];
       if ($("wilAll")) $("wilAll").checked = true;
       wilCheckboxes.forEach(c => { c.checked = true; });
-      updateWilayahUI(); rebuildFotoTable(); summary(); renderBreak(); buildHistory();
+      updateWilayahUI();
+      kodeCheckboxes.forEach(c => { c.checked = false; });
+      namaCheckboxes.forEach(c => { c.checked = false; });
+      updateOutletUI();
+      rebuildFotoTable(); summary(); renderBreak(); buildHistory();
       if ($("pb")) $("pb").style.width = "100%";
       if ($("exp")) $("exp").classList.remove("hidden");
       if ($("st")) $("st").textContent = "Mode Demo aktif: 7 foto & 6 PIC History dimuat.";
@@ -1878,7 +2241,6 @@
     on("btnDemo", "click", loadDemoData);
     on("btnDemoBar", "click", loadDemoData);
 
-    updateWilayahUI();
   })();
   </script>
 </body>

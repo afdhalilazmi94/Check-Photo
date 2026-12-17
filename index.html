@@ -139,7 +139,7 @@
       <div class="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
         <div class="mb-3">
           <h2 class="text-base font-bold">2. Filter Wilayah / Cluster, Kode Outlet &amp; Nama Outlet</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pilih Wilayah / Cluster, <b>Kode Outlet</b>, dan/atau <b>Nama Outlet</b> (atau centang <b>Select All</b>). Daftar outlet otomatis menyesuaikan wilayah &amp; file Excel yang diunggah, dan data dimuat otomatis.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pilih Wilayah / Cluster, <b>Kode Outlet</b>, dan/atau <b>Nama Outlet</b>. Mendukung <b>multi-pencarian</b> (pisahkan dengan koma, titik koma, atau tempel langsung dari Excel, mis. <code class="font-mono">1021, 2058, 2037, 7090</code>) lalu tekan <b>Enter</b> atau klik <b>Pilih Hasil</b>.</p>
         </div>
         <div class="space-y-3">
           <div>
@@ -149,8 +149,12 @@
                 <span id="wilBtnText" class="text-slate-400 truncate">-- Pilih Wilayah --</span><span class="text-xs text-slate-400 shrink-0">▼</span>
               </button>
               <div id="wilMenu" class="hidden absolute left-0 right-0 top-[calc(100%+6px)] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-[60] p-3">
-                <input type="text" id="wilSearch" placeholder="Cari wilayah (mis. LOMBOK, JABAR, SUMSEL)..." class="w-full mb-2.5 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
-                <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 dark:border-slate-700 text-xs">
+                <div class="flex items-center gap-2 mb-2.5">
+                  <input type="text" id="wilSearch" placeholder="Multi-cari wilayah (mis. LAMPUNG-3, LOMBOK-1, JABAR-3)..." class="flex-1 min-w-0 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+                  <button type="button" id="wilPickMatch" class="hidden shrink-0 px-2.5 py-2 rounded-lg text-xs font-bold bg-blue-600 dark:bg-[#FF9900] hover:bg-blue-500 text-white dark:text-slate-950 transition">Pilih Hasil</button>
+                </div>
+                <div id="wilSearchHint" class="hidden mb-2 text-[11px] text-slate-500 dark:text-slate-400"></div>
+                <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 dark:border-slate-700 text-xs gap-2 flex-wrap">
                   <label class="flex items-center gap-2 font-semibold cursor-pointer"><input type="checkbox" id="wilAll" class="rounded text-blue-600 focus:ring-blue-500"> <span id="wilAllLbl">Select All (34 Wilayah)</span></label>
                   <button type="button" id="wilClear" class="text-rose-600 dark:text-rose-400 font-semibold hover:underline">Hapus Pilihan</button>
                 </div>
@@ -167,8 +171,12 @@
                   <span id="kodeBtnText" class="text-slate-400 truncate">-- Pilih Kode Outlet --</span><span class="text-xs text-slate-400 shrink-0">▼</span>
                 </button>
                 <div id="kodeMenu" class="hidden absolute left-0 right-0 top-[calc(100%+6px)] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-[60] p-3">
-                  <input type="text" id="kodeSearch" placeholder="Cari kode atau nama outlet (mis. 7086, 1021, KOPANG)..." class="w-full mb-2.5 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
-                  <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 dark:border-slate-700 text-xs">
+                  <div class="flex items-center gap-2 mb-2.5">
+                    <input type="text" id="kodeSearch" placeholder="Multi-cari kode (mis. 1021, 2058, 2037, 7090)..." class="flex-1 min-w-0 px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+                    <button type="button" id="kodePickMatch" class="hidden shrink-0 px-2.5 py-2 rounded-lg text-xs font-bold bg-blue-600 dark:bg-[#FF9900] hover:bg-blue-500 text-white dark:text-slate-950 transition">Pilih Hasil</button>
+                  </div>
+                  <div id="kodeSearchHint" class="hidden mb-2 text-[11px] text-slate-500 dark:text-slate-400"></div>
+                  <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 dark:border-slate-700 text-xs gap-2 flex-wrap">
                     <label class="flex items-center gap-2 font-semibold cursor-pointer"><input type="checkbox" id="kodeAll" class="rounded text-blue-600 focus:ring-blue-500"> <span id="kodeAllLbl">Select All (174 Kode Outlet)</span></label>
                     <button type="button" id="kodeClear" class="text-rose-600 dark:text-rose-400 font-semibold hover:underline">Hapus Pilihan</button>
                   </div>
@@ -184,8 +192,12 @@
                   <span id="namaBtnText" class="text-slate-400 truncate">-- Pilih Nama Outlet --</span><span class="text-xs text-slate-400 shrink-0">▼</span>
                 </button>
                 <div id="namaMenu" class="hidden absolute left-0 right-0 top-[calc(100%+6px)] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-[60] p-3">
-                  <input type="text" id="namaSearch" placeholder="Cari nama atau kode outlet (mis. KOPANG, CILEGON, 7086)..." class="w-full mb-2.5 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
-                  <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 dark:border-slate-700 text-xs">
+                  <div class="flex items-center gap-2 mb-2.5">
+                    <input type="text" id="namaSearch" placeholder="Multi-cari nama (mis. CILEGON, SANDUBAYA, BUNUT)..." class="flex-1 min-w-0 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+                    <button type="button" id="namaPickMatch" class="hidden shrink-0 px-2.5 py-2 rounded-lg text-xs font-bold bg-blue-600 dark:bg-[#FF9900] hover:bg-blue-500 text-white dark:text-slate-950 transition">Pilih Hasil</button>
+                  </div>
+                  <div id="namaSearchHint" class="hidden mb-2 text-[11px] text-slate-500 dark:text-slate-400"></div>
+                  <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 dark:border-slate-700 text-xs gap-2 flex-wrap">
                     <label class="flex items-center gap-2 font-semibold cursor-pointer"><input type="checkbox" id="namaAll" class="rounded text-blue-600 focus:ring-blue-500"> <span id="namaAllLbl">Select All (174 Nama Outlet)</span></label>
                     <button type="button" id="namaClear" class="text-rose-600 dark:text-rose-400 font-semibold hover:underline">Hapus Pilihan</button>
                   </div>
@@ -315,7 +327,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-xl p-3 shadow-sm">
-          <input type="text" id="q" placeholder="Cari PIC, kontrak, cabang, alasan, validity, jenis foto, status duplikat, deteksi AI..." class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+          <input type="text" id="q" placeholder="Cari 1 atau banyak (pisahkan koma: 1021, 2058, KOPANG, PIC, kontrak)..." class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
           <select id="wilFilterFoto" class="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]"><option value="">Semua Wilayah</option></select>
           <select id="kodeFilterFoto" class="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]"><option value="">Semua Kode Outlet</option></select>
           <select id="namaFilterFoto" class="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]"><option value="">Semua Nama Outlet</option></select>
@@ -362,7 +374,7 @@
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-3">Ekspor Excel menyertakan: <b>KUALITAS LKP HISTORY</b> (khusus <code class="font-mono">TIDAK SESUAI</code>), <b>SUMMARY HISTORY LKP</b> (semua PIC), dan <b>AUDIT HISTORY LKP</b> (rincian per kontrak).</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-xl p-3 shadow-sm">
-          <input type="text" id="hq" placeholder="Cari PIC, Cluster, Cabang, ID PIC, Kesesuaian, Detail, atau Catatan Foto..." class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+          <input type="text" id="hq" placeholder="Cari 1 atau banyak (pisahkan koma: 1021, 2058, PIC, Cluster, Cabang)..." class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
           <select id="hStatusSel" class="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
             <option value="">Semua Status</option><option value="TIDAK SESUAI">Tidak Sesuai</option><option value="SESUAI">Sesuai</option><option value="FOTO_FLAG">Terdeteksi di Foto</option>
           </select>
@@ -666,13 +678,113 @@
       return outletCatalog;
     }
 
-    function applySearchFilter(listEl, rawQ) {
-      if (!listEl) return;
-      const q = String(rawQ || "").trim().toUpperCase();
-      listEl.querySelectorAll("label").forEach(el => {
-        const hay = el.dataset.search || "";
-        el.classList.toggle("hidden", !!(q && !hay.includes(q)));
+    function parseSearchTerms(raw, toLower = false) {
+      const s = String(raw || "").trim();
+      if (!s) return [];
+      let parts = s.split(/[,;\n\r\t|]+/).map(x => x.trim()).filter(Boolean);
+      if (parts.length === 1 && /\s+/.test(parts[0])) {
+        const ws = parts[0].split(/\s+/).filter(Boolean);
+        if (ws.length > 1 && ws.every(w => /^\d+$/.test(w))) parts = ws;
+      }
+      const seen = new Set(), out = [];
+      for (const p of parts) {
+        const v = toLower ? p.toLowerCase() : p.toUpperCase();
+        if (!seen.has(v)) { seen.add(v); out.push(v); }
+      }
+      return out;
+    }
+
+    function bindMultiPaste(inputId) {
+      const el = $(inputId);
+      if (!el) return;
+      el.addEventListener("paste", e => {
+        const txt = (e.clipboardData || window.clipboardData)?.getData("text") || "";
+        if (!/[\r\n\t]/.test(txt)) return;
+        e.preventDefault();
+        const joined = txt.split(/[\r\n\t]+/).map(x => x.trim()).filter(Boolean).join(", ");
+        const start = el.selectionStart ?? el.value.length, end = el.selectionEnd ?? el.value.length;
+        el.value = el.value.slice(0, start) + joined + el.value.slice(end);
+        el.dispatchEvent(new Event("input", { bubbles: true }));
       });
+    }
+
+    function applySearchFilter(listEl, rawQ, pickBtnId, hintId) {
+      if (!listEl) return { matched: 0, missing: [], terms: [] };
+      const terms = parseSearchTerms(rawQ, false);
+      const labels = [...listEl.querySelectorAll("label")];
+      const exactVals = new Set(labels.map(el => (el.dataset.val || "").toUpperCase()));
+      const termHits = new Map(terms.map(t => [t, false]));
+      let matched = 0;
+
+      for (const el of labels) {
+        if (!terms.length) {
+          el.classList.remove("hidden");
+          matched++;
+          continue;
+        }
+        const hay = el.dataset.search || "";
+        const val = (el.dataset.val || "").toUpperCase();
+        let ok = false;
+        for (const t of terms) {
+          const hit = (/^\d{3,}$/.test(t) && exactVals.has(t)) ? (val === t) : hay.includes(t);
+          if (hit) { ok = true; termHits.set(t, true); }
+        }
+        el.classList.toggle("hidden", !ok);
+        if (ok) matched++;
+      }
+
+      const missing = terms.filter(t => !termHits.get(t));
+      const pickBtn = pickBtnId ? $(pickBtnId) : null;
+      if (pickBtn) {
+        const showBtn = terms.length > 0 && matched > 0;
+        pickBtn.classList.toggle("hidden", !showBtn);
+        if (showBtn) pickBtn.textContent = `Pilih Hasil (${matched})`;
+      }
+      const hintEl = hintId ? $(hintId) : null;
+      if (hintEl) {
+        if (!terms.length) {
+          hintEl.classList.add("hidden");
+          hintEl.textContent = "";
+        } else {
+          hintEl.classList.remove("hidden");
+          const parts = [`${matched} cocok dari ${terms.length} kata kunci`];
+          if (missing.length) {
+            const missShow = missing.slice(0, 5).join(", ") + (missing.length > 5 ? ` (+${missing.length - 5})` : "");
+            parts.push(`Tidak ditemukan: ${missShow}`);
+          }
+          if (matched > 0) parts.push("Tekan Enter / klik Pilih Hasil");
+          hintEl.textContent = parts.join(" · ");
+        }
+      }
+      return { matched, missing, terms };
+    }
+
+    function selectMatchingInDropdown(kind) {
+      const cfg = {
+        wil: { listId: "wilList", searchId: "wilSearch", pickBtnId: "wilPickMatch", hintId: "wilSearchHint" },
+        kode: { listId: "kodeList", searchId: "kodeSearch", pickBtnId: "kodePickMatch", hintId: "kodeSearchHint" },
+        nama: { listId: "namaList", searchId: "namaSearch", pickBtnId: "namaPickMatch", hintId: "namaSearchHint" }
+      }[kind];
+      if (!cfg) return;
+      const listEl = $(cfg.listId);
+      if (!listEl) return;
+      const info = applySearchFilter(listEl, $(cfg.searchId) ? $(cfg.searchId).value : "", cfg.pickBtnId, cfg.hintId);
+      const visibleInputs = [...listEl.querySelectorAll("label:not(.hidden) input[type='checkbox']")];
+      if (!visibleInputs.length) {
+        notify("Tidak ada item yang cocok dengan pencarian.", "warn");
+        return;
+      }
+      for (const inp of visibleInputs) {
+        inp.checked = true;
+        if (kind === "kode") syncNamaFromKode(inp.value, true);
+        else if (kind === "nama") syncKodeFromNama(inp.value, true);
+      }
+      if (kind === "wil") updateWilayahUI();
+      else updateOutletUI();
+      refreshFromFiles();
+      const labelMap = { wil: "wilayah", kode: "kode outlet", nama: "nama outlet" };
+      const msg = `${visibleInputs.length} ${labelMap[kind]} dipilih.` + (info.missing.length ? ` Tidak ditemukan: ${info.missing.slice(0, 5).join(", ")}${info.missing.length > 5 ? ` (+${info.missing.length - 5})` : ""}` : "");
+      notify(msg, info.missing.length ? "warn" : "ok");
     }
 
     function updateOutletUI() {
@@ -694,8 +806,9 @@
           ? (hasWil ? `-- Semua Kode Outlet (${totalK} tersedia) --` : `-- Pilih Kode Outlet (${totalK} tersedia) --`)
           : allK
             ? `Select All (Semua Kode Outlet - ${totalK})`
-            : selK.length <= 5 ? selK.join(", ") : `${selK.length} kode dipilih (${selK.slice(0, 3).join(", ")}, ...)`;
+            : selK.length <= 6 ? selK.join(", ") : `${selK.length} kode dipilih (${selK.slice(0, 4).join(", ")}, ...)`;
       }
+      if ($("kodeBtn")) $("kodeBtn").title = selK.length ? selK.join(", ") : "";
       const nt = $("namaBtnText");
       if (nt) {
         nt.classList.toggle("text-slate-400", !selN.length);
@@ -705,6 +818,7 @@
             ? `Select All (Semua Nama Outlet - ${totalN})`
             : selN.length <= 3 ? selN.join(", ") : `${selN.length} outlet dipilih (${selN.slice(0, 2).join(", ")}, ...)`;
       }
+      if ($("namaBtn")) $("namaBtn").title = selN.length ? selN.join(", ") : "";
       refreshReady();
     }
 
@@ -754,6 +868,7 @@
         for (const o of kodeItems) {
           const l = document.createElement("label");
           l.className = "flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer min-w-0";
+          l.dataset.val = o.kode;
           l.dataset.search = `${o.kode} ${o.nama} ${o.wilayah}`.toUpperCase();
           const c = document.createElement("input");
           c.type = "checkbox"; c.value = o.kode; c.checked = prevK.has(o.kode);
@@ -770,7 +885,7 @@
           kodeListEl.appendChild(l);
           kodeCheckboxes.push(c);
         }
-        applySearchFilter(kodeListEl, $("kodeSearch") ? $("kodeSearch").value : "");
+        applySearchFilter(kodeListEl, $("kodeSearch") ? $("kodeSearch").value : "", "kodePickMatch", "kodeSearchHint");
       }
 
       const namaListEl = $("namaList");
@@ -780,6 +895,7 @@
         for (const o of namaItems) {
           const l = document.createElement("label");
           l.className = "flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer min-w-0";
+          l.dataset.val = o.nama;
           l.dataset.search = `${o.nama} ${o.kode} ${o.wilayah}`.toUpperCase();
           const c = document.createElement("input");
           c.type = "checkbox"; c.value = o.nama; c.checked = prevN.has(o.nama);
@@ -796,7 +912,7 @@
           namaListEl.appendChild(l);
           namaCheckboxes.push(c);
         }
-        applySearchFilter(namaListEl, $("namaSearch") ? $("namaSearch").value : "");
+        applySearchFilter(namaListEl, $("namaSearch") ? $("namaSearch").value : "", "namaPickMatch", "namaSearchHint");
       }
 
       updateOutletUI();
@@ -810,6 +926,7 @@
         t.classList.toggle("text-slate-400", !sel.length);
         t.textContent = !sel.length ? "-- Pilih Wilayah --" : all ? `Select All (Semua Wilayah - ${WILAYAH_LIST.length})` : sel.length <= 5 ? sel.join(", ") : `${sel.length} wilayah dipilih (${sel.slice(0, 3).join(", ")}, ...)`;
       }
+      if ($("wilBtn")) $("wilBtn").title = sel.length ? sel.join(", ") : "";
       if (!skipRebuildOutlets) rebuildOutletDropdowns(true);
       else refreshReady();
     }
@@ -823,6 +940,7 @@
         for (const w of WILAYAH_LIST) {
           const l = document.createElement("label");
           l.className = "flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer";
+          l.dataset.val = w;
           l.dataset.search = w;
           const c = document.createElement("input");
           c.type = "checkbox"; c.value = w; c.checked = prevW.has(w);
@@ -831,7 +949,7 @@
           l.append(c, document.createTextNode(w));
           wilListEl.appendChild(l); wilCheckboxes.push(c);
         }
-        applySearchFilter(wilListEl, $("wilSearch") ? $("wilSearch").value : "");
+        applySearchFilter(wilListEl, $("wilSearch") ? $("wilSearch").value : "", "wilPickMatch", "wilSearchHint");
       }
       updateWilayahUI();
     }
@@ -855,9 +973,19 @@
       });
     });
 
-    on("wilSearch", "input", e => applySearchFilter($("wilList"), e.target.value));
-    on("kodeSearch", "input", e => applySearchFilter($("kodeList"), e.target.value));
-    on("namaSearch", "input", e => applySearchFilter($("namaList"), e.target.value));
+    on("wilSearch", "input", e => applySearchFilter($("wilList"), e.target.value, "wilPickMatch", "wilSearchHint"));
+    on("kodeSearch", "input", e => applySearchFilter($("kodeList"), e.target.value, "kodePickMatch", "kodeSearchHint"));
+    on("namaSearch", "input", e => applySearchFilter($("namaList"), e.target.value, "namaPickMatch", "namaSearchHint"));
+
+    on("wilSearch", "keydown", e => { if (e.key === "Enter") { e.preventDefault(); selectMatchingInDropdown("wil"); } });
+    on("kodeSearch", "keydown", e => { if (e.key === "Enter") { e.preventDefault(); selectMatchingInDropdown("kode"); } });
+    on("namaSearch", "keydown", e => { if (e.key === "Enter") { e.preventDefault(); selectMatchingInDropdown("nama"); } });
+
+    on("wilPickMatch", "click", () => selectMatchingInDropdown("wil"));
+    on("kodePickMatch", "click", () => selectMatchingInDropdown("kode"));
+    on("namaPickMatch", "click", () => selectMatchingInDropdown("nama"));
+
+    ["wilSearch", "kodeSearch", "namaSearch", "q", "hq"].forEach(bindMultiPaste);
 
     on("wilAll", "change", e => { wilCheckboxes.forEach(c => { c.checked = e.target.checked; }); updateWilayahUI(); refreshFromFiles(); });
     on("wilClear", "click", () => { wilCheckboxes.forEach(c => { c.checked = false; }); updateWilayahUI(); refreshFromFiles(); });
@@ -1737,7 +1865,7 @@
         if (H_FILT === "FOTO_FLAG") { if (!x.catatanFoto) return false; } else if (H_FILT && x.status !== H_FILT) return false;
         if (H_QRY) {
           const hay = [x.m.cluster, x.m.idcab, x.m.nmcab, x.m.idpic, x.m.nama, x.shortLabel, x.detail, x.status, x.catatanFoto].join(" ").toLowerCase();
-          if (!hay.includes(H_QRY)) return false;
+          if (!matchesMultiQuery(hay, H_QRY)) return false;
         }
         return true;
       });
@@ -1897,13 +2025,18 @@
         <td class="p-2.5 text-[11px] max-w-[180px]">${dupCell}</td>
         <td class="p-2.5 text-[11px] space-y-0.5">${other}</td>`;
     }
+    function matchesMultiQuery(hay, rawQ) {
+      const terms = parseSearchTerms(rawQ, true);
+      if (!terms.length) return true;
+      return terms.some(t => hay.includes(t));
+    }
     function vis(tr) {
       const hide = !!(
         (FILT && tr.dataset.s !== FILT) ||
         (WIL_FILT && tr.dataset.w !== WIL_FILT) ||
         (KODE_FILT && tr.dataset.ko !== KODE_FILT) ||
         (NAMA_FILT && tr.dataset.no !== NAMA_FILT) ||
-        (QRY && !tr.dataset.q.includes(QRY))
+        (QRY && !matchesMultiQuery(tr.dataset.q || "", QRY))
       );
       tr.classList.toggle("hidden", hide);
     }

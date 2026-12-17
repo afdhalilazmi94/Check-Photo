@@ -274,7 +274,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-xl p-3 shadow-sm">
-          <input type="text" id="q" placeholder="Cari PIC, kontrak, cabang, alasan, validity, deteksi AI..." class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+          <input type="text" id="q" placeholder="Cari PIC, kontrak, cabang, alasan, validity, jenis foto, status duplikat, deteksi AI..." class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
           <select id="wilFilterFoto" class="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]"><option value="">Semua Wilayah</option></select>
           <button id="btnResetFoto" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Reset Filter</button>
           <span id="shown" class="text-xs font-mono text-slate-500 dark:text-slate-400 ml-auto font-medium tabular"></span>
@@ -288,7 +288,8 @@
                   <th class="p-3 whitespace-nowrap">Preview</th><th class="p-3 whitespace-nowrap">Tgl Penugasan</th><th class="p-3 whitespace-nowrap">Cluster</th>
                   <th class="p-3 whitespace-nowrap">ID / Nama Cabang</th><th class="p-3 whitespace-nowrap">No Kontrak</th><th class="p-3 whitespace-nowrap">ID / Nama PIC</th>
                   <th class="p-3 whitespace-nowrap">Foto Kunjungan</th><th class="p-3">Keterangan</th><th class="p-3 whitespace-nowrap">Validity</th>
-                  <th class="p-3 whitespace-nowrap">Deteksi AI</th><th class="p-3 whitespace-nowrap">Temuan Lain (Tgl / GPS / OCR)</th>
+                  <th class="p-3 whitespace-nowrap">Deteksi AI</th><th class="p-3 whitespace-nowrap">Jenis Foto</th><th class="p-3 whitespace-nowrap">Skor Warna / Detail</th>
+                  <th class="p-3 whitespace-nowrap">Status Duplikat</th><th class="p-3 whitespace-nowrap">Temuan Lain (Tgl / GPS / OCR)</th>
                 </tr>
               </thead>
               <tbody id="body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
@@ -414,6 +415,14 @@
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800"><div class="text-[11px] font-bold uppercase text-slate-400">Wilayah / Cabang / Kontrak</div><div id="pmMeta" class="font-semibold mt-0.5"></div></div>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800"><div class="text-[11px] font-bold uppercase text-slate-400">Jenis Foto</div><div id="pmJenis" class="font-semibold mt-0.5"></div></div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800"><div class="text-[11px] font-bold uppercase text-slate-400">Status Duplikat</div><div id="pmDupStat" class="font-semibold mt-0.5"></div></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800"><div class="text-[11px] font-bold uppercase text-slate-400">Skor Variasi Warna</div><div id="pmColorVar" class="font-mono font-semibold mt-0.5"></div></div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800"><div class="text-[11px] font-bold uppercase text-slate-400">Skor Detail Objek</div><div id="pmDetailScore" class="font-mono font-semibold mt-0.5"></div></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800"><div class="text-[11px] font-bold uppercase text-slate-400">Tgl URL / Stamp</div><div id="pmDates" class="font-mono mt-0.5"></div></div>
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800"><div class="text-[11px] font-bold uppercase text-slate-400">GPS Stamp</div><div id="pmGps" class="font-mono mt-0.5"></div></div>
           </div>
@@ -449,6 +458,12 @@
     const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
     const isOn = id => { const el = $(id); return !!(el && el.checked); };
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const hasVal = v => v !== "" && v !== null && v !== undefined;
+    const toNumOrBlank = v => {
+      if (!hasVal(v)) return "";
+      const n = Number(v);
+      return Number.isFinite(n) ? n : String(v);
+    };
 
     /* ---------- Constants ---------- */
     const WILAYAH_LIST = ["BANTEN-1","BANTEN-2","BEM-1","BEM-2","BEM-3","BEM-4","JABAR-1","JABAR-2","JABAR-3","JABAR-4","JABAR-5","JABAR-6","JAMBI-1","JAMBI-2","JAMBI-3","JATENG","KALIMANTAN","LAMPUNG-1","LAMPUNG-2","LAMPUNG-3","LAMPUNG-4","LAMPUNG-5","LOMBOK-1","LOMBOK-2","LOMBOK-3","LOMBOK-4","SUMBAWA-1","SUMBAWA-2","SUMBAWA-3","SUMSEL-1","SUMSEL-2","SUMSEL-3","SUMSEL-4","SUMSEL-5"];
@@ -660,7 +675,14 @@
           for (const mr of mRows) {
             const idpic = normId(pick(mr, "ID PIC"));
             if (!idpic) continue;
-            const rec = { tgl: normDate(pick(mr, "TGL LKP", "TGL PENUGASAN")), idpic, nama: str(pick(mr, "NAMA PIC")), cluster: str(pick(mr, "CLUSTER", "NAMA WILAYAH")).toUpperCase(), idcab: normId(pick(mr, "ID CABANG", "KODE CABANG", "KD CAB", "KODE OUTLET")), nmcab: str(pick(mr, "NAMA CABANG", "NAMA OUTLET")) };
+            const rec = {
+              tgl: normDate(pick(mr, "TGL LKP", "TGL PENUGASAN")),
+              idpic,
+              nama: str(pick(mr, "NAMA PIC", "NAMA")),
+              cluster: str(pick(mr, "CLUSTER", "NAMA WILAYAH")).toUpperCase(),
+              idcab: normId(pick(mr, "ID CABANG", "KODE CABANG", "KD CAB", "KODE OUTLET")),
+              nmcab: str(pick(mr, "NAMA CABANG", "NAMA OUTLET", "CABANG"))
+            };
             monAcc.push(rec);
             if (rec.idcab || rec.nmcab) { monByKey.set(rec.tgl + "|" + idpic, rec); if (!monByPic.has(idpic)) monByPic.set(idpic, rec); }
           }
@@ -674,7 +696,7 @@
             histAcc.push({
               tgl: normDate(pick(hr, "TGL LKP", "TGL PENUGASAN")), idpic, nama: str(pick(hr, "NAMA PIC")), kontrak: normId(pick(hr, "NO KONTRAK")), ket: str(pick(hr, "KETERANGAN")),
               stBayar: str(pick(hr, "STATUS BAYAR", "HASIL KUNJUNGAN", "STATUS KUNJUNGAN", "STATUS LKP", "HASIL", "STATUS")).toUpperCase(),
-              cluster: str(pick(hr, "NAMA WILAYAH", "CLUSTER")).toUpperCase(), idcab: normId(pick(hr, "ID CABANG", "KODE OUTLET", "KODE CABANG")), nmcab: str(pick(hr, "NAMA CABANG", "NAMA OUTLET"))
+              cluster: str(pick(hr, "NAMA WILAYAH", "CLUSTER")).toUpperCase(), idcab: normId(pick(hr, "ID CABANG", "KODE OUTLET", "KODE CABANG")), nmcab: str(pick(hr, "NAMA CABANG", "NAMA OUTLET", "CABANG"))
             });
           }
         } else notes.push(`${f.name}: sheet HISTORY LKP tidak ada`);
@@ -688,11 +710,24 @@
           if (!/^https?:/i.test(url)) { const m = Object.values(r).map(String).join(" ").match(URL_RE); url = m ? m[0] : ""; }
           if (!url) continue;
           const fb = monByKey.get(tgl + "|" + idpic) || monByPic.get(idpic) || {};
+          const srcJenis = str(pick(r, "JENIS FOTO"));
+          const srcVarWarna = pick(r, "SKOR VARIASI WARNA");
+          const srcDetailObj = pick(r, "SKOR DETAIL OBJEK");
+          const srcDupStatus = str(pick(r, "STATUS DUPLIKAT"));
           out.push({
             file: f.name, tgl, wilayah,
             idcab: normId(pick(r, "ID CABANG", "KODE CABANG", "KD CAB", "KODE OUTLET")) || fb.idcab || "",
-            nmcab: str(pick(r, "NAMA CABANG", "NAMA OUTLET")) || fb.nmcab || "",
-            kontrak: normId(pick(r, "NO KONTRAK")), idpic, nama: str(pick(r, "NAMA PIC")), url
+            nmcab: str(pick(r, "NAMA CABANG", "NAMA OUTLET", "CABANG")) || fb.nmcab || "",
+            kontrak: normId(pick(r, "NO KONTRAK")), idpic, nama: str(pick(r, "NAMA PIC", "NAMA")) || fb.nama || "",
+            jenisFoto: srcJenis,
+            skorVariasiWarna: toNumOrBlank(srcVarWarna),
+            skorDetailObjek: toNumOrBlank(srcDetailObj),
+            statusDuplikat: srcDupStatus,
+            _hasSrcJenis: !!srcJenis,
+            _hasSrcVarWarna: hasVal(srcVarWarna),
+            _hasSrcDetailObj: hasVal(srcDetailObj),
+            _hasSrcDupStatus: !!srcDupStatus,
+            url
           });
         }
       }
@@ -763,7 +798,7 @@
       });
     }
 
-    /* ---------- Photo fetching (DIPERBAIKI: berurutan, timeout lebih longgar, 404 tidak dipercaya dari 1 proxy) ---------- */
+    /* ---------- Photo fetching ---------- */
     function candidates(u) {
       const p = $("proxy") ? $("proxy").value.trim() : "";
       if (p) return [{ kind: "proxy", via: "fetch", src: p + encodeURIComponent(u) }];
@@ -827,7 +862,6 @@
       }
       return false;
     }
-    /* Kandidat dicoba BERURUTAN; "404" hanya bila >=2 kandidat berbeda menjawab 404 */
     async function getPhoto(url) {
       let n404 = 0;
       for (const c of candidates(url)) {
@@ -894,7 +928,7 @@
       return [lat, lon];
     }
 
-    /* ---------- Image quality ---------- */
+    /* ---------- Image quality + fallback skor variasi warna & detail objek ---------- */
     function checkImageQuality(bmp) {
       const w = 120, h = 90, c = document.createElement("canvas"); c.width = w; c.height = h;
       const ctx = c.getContext("2d");
@@ -912,22 +946,43 @@
       }
       const rM = rS / n, gM = gS / n, bM = bS / n; let rV = 0, gV = 0, bV = 0;
       for (let i = 0; i < d.length; i += 4) { rV += (d[i] - rM) ** 2; gV += (d[i + 1] - gM) ** 2; bV += (d[i + 2] - bM) ** 2; }
-      if (Math.max(Math.sqrt(rV / n), Math.sqrt(gV / n), Math.sqrt(bV / n)) < 14) return "FOTO KOSONG / SATU WARNA";
-      if (dark / n > 0.80) return "FOTO TERLALU GELAP / TIDAK JELAS";
-      let lapSum = 0, lapSq = 0, strong = 0, cnt = 0;
+      const colorStd = Math.max(Math.sqrt(rV / n), Math.sqrt(gV / n), Math.sqrt(bV / n));
+      let lapSum = 0, lapSq = 0, edgeSum = 0, strong = 0, cnt = 0;
       for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
         const i = y * w + x, lap = 4 * gray[i] - gray[i - 1] - gray[i + 1] - gray[i - w] - gray[i + w];
+        const grad = Math.abs(gray[i + 1] - gray[i - 1]) + Math.abs(gray[i + w] - gray[i - w]);
         lapSum += lap; lapSq += lap * lap;
-        if (Math.abs(gray[i + 1] - gray[i - 1]) + Math.abs(gray[i + w] - gray[i - w]) > 22) strong++;
+        edgeSum += grad * 0.5;
+        if (grad > 22) strong++;
         cnt++;
       }
       const lm = lapSum / cnt;
-      if (lapSq / cnt - lm * lm < 40 || strong / cnt < 0.015) return "FOTO BLUR / TIDAK JELAS";
-      if (bright / n > 0.55) return "FOTO TERLALU TERANG / TIDAK JELAS";
-      return "";
+      const lapVar = lapSq / cnt - lm * lm;
+      const detailScore = cnt ? edgeSum / cnt : 0;
+      let bad = "";
+      if (colorStd < 14) bad = "FOTO KOSONG / SATU WARNA";
+      else if (dark / n > 0.80) bad = "FOTO TERLALU GELAP / TIDAK JELAS";
+      else if (lapVar < 40 || strong / cnt < 0.015) bad = "FOTO BLUR / TIDAK JELAS";
+      else if (bright / n > 0.55) bad = "FOTO TERLALU TERANG / TIDAK JELAS";
+      return {
+        bad,
+        colorVar: Number(colorStd.toFixed(1)),
+        detailScore: Number(detailScore.toFixed(2))
+      };
     }
 
-    /* ---------- AI (halaman utama - dipakai sebagai cadangan) ---------- */
+    function inferJenisFoto(bad, aiLabel, detailScore) {
+      if (bad === "FOTO TERLALU TERANG / TIDAK JELAS") return "Blank - Putih Total";
+      if (bad === "FOTO TERLALU GELAP / TIDAK JELAS") return "Blank - Gelap Total";
+      if (bad === "FOTO KOSONG / SATU WARNA") return "Blank - Polos / Tertutup";
+      if (bad === "FOTO BLUR / TIDAK JELAS") return "Tidak Ada Objek (Tembok Polos / Blur)";
+      if (aiLabel === "Foto dari foto") return "Hasil Foto Ulang";
+      if (detailScore <= 1.5) return "Tidak Ada Objek (Tembok Polos / Blur)";
+      if (detailScore < 4.5) return "Berobjek - Minim Subjek Tengah";
+      return "Berobjek - Ada Subjek Utama";
+    }
+
+    /* ---------- AI (halaman utama - cadangan) ---------- */
     async function rotatedBlob(bmp, deg) {
       const c = document.createElement("canvas"), swap = deg === 90 || deg === 270;
       c.width = swap ? bmp.height : bmp.width; c.height = swap ? bmp.width : bmp.height;
@@ -986,7 +1041,7 @@
       return { fn: (u, t, o) => pl(u, t, o), mode: "standar" };
     }
 
-    /* ---------- PERCEPATAN: model AI yang sama di beberapa Web Worker ---------- */
+    /* ---------- PERCEPATAN: model AI di beberapa Web Worker ---------- */
     function clipWorkerMain(T) {
       T.env.allowLocalModels = false;
       const id = "Xenova/clip-vit-base-patch32";
@@ -1175,8 +1230,18 @@
       r.reason = [...hard, ...warn].join(" | ");
     }
     function findDups(list) {
-      if (!isOn("t_ham")) { for (const a of list) a.dup = ""; return; }
+      if (!isOn("t_ham")) {
+        for (const a of list) {
+          a.dup = "";
+          if (!a._hasSrcDupStatus) a.statusDuplikat = "-";
+        }
+        return;
+      }
       const th = +$("ham").value, idx = list.filter(r => r.hash);
+      for (const a of list) {
+        a.dup = "";
+        if (!a._hasSrcDupStatus) a.statusDuplikat = a.failed ? "-" : "Unik";
+      }
       for (const a of idx) {
         const refs = [];
         for (const b of idx) {
@@ -1184,19 +1249,43 @@
           if (pop(a.hash[0] ^ b.hash[0]) + pop(a.hash[1] ^ b.hash[1]) <= th) refs.push(b.kontrak || b.url.slice(-12));
         }
         a.dup = refs.slice(0, 3).join(", ") + (refs.length > 3 ? ` (+${refs.length - 3})` : "");
+        if (refs.length) {
+          if (!a._hasSrcDupStatus || /^unik$/i.test(a.statusDuplikat) || a.statusDuplikat === "-") {
+            a.statusDuplikat = `Duplikat (sama dgn ${a.dup})`;
+          }
+        } else if (!a._hasSrcDupStatus) {
+          a.statusDuplikat = "Unik";
+        }
       }
     }
 
     /* ---------- Proses satu foto ---------- */
     async function processRow(r, ocr, classify, pre) {
-      const res = { ...r, status: "", reason: "", urlDate: "", stampDate: "", gps: "", ai: "", aiStatus: "", aiScore: "", ocr: "", hash: null, thumb: "", dup: "", failed: false };
-      const fail = m => { res.failed = true; res.status = "GAGAL DOWNLOAD"; res.reason = m; return res; };
+      const res = {
+        ...r,
+        jenisFoto: r.jenisFoto || "",
+        skorVariasiWarna: hasVal(r.skorVariasiWarna) ? r.skorVariasiWarna : "",
+        skorDetailObjek: hasVal(r.skorDetailObjek) ? r.skorDetailObjek : "",
+        statusDuplikat: r.statusDuplikat || "",
+        status: "", reason: "", urlDate: "", stampDate: "", gps: "", ai: "", aiStatus: "", aiScore: "", ocr: "", hash: null, thumb: "", dup: "", failed: false
+      };
+      const fail = (m, is404 = false) => {
+        res.failed = true; res.status = "GAGAL DOWNLOAD"; res.reason = m;
+        if (!res._hasSrcJenis) res.jenisFoto = is404 ? "Error HTTP 404" : "Gagal Akses / Timeout";
+        if (!res._hasSrcVarWarna) res.skorVariasiWarna = 0;
+        if (!res._hasSrcDetailObj) res.skorDetailObjek = 0;
+        if (!res._hasSrcDupStatus) res.statusDuplikat = "-";
+        return res;
+      };
       try { res.urlDate = new URL(r.url).searchParams.get("date") || ""; } catch { return fail("URL tidak valid"); }
       if (!res.tgl && res.urlDate) res.tgl = res.urlDate;
 
       let got = pre ? await pre : null;
-      if (!got || (got.err && got.err !== "404")) got = await getPhoto(r.url);   // ulang berurutan bila prefetch gagal
-      if (!got || got.err) return fail(got && got.err === "404" ? "Foto tidak ditemukan (404)" : "Foto tidak bisa dimuat (timeout / CORS / proxy gagal).");
+      if (!got || (got.err && got.err !== "404")) got = await getPhoto(r.url);
+      if (!got || got.err) {
+        const is404 = !!(got && got.err === "404");
+        return fail(is404 ? "Foto tidak ditemukan (404)" : "Foto tidak bisa dimuat (timeout / CORS / proxy gagal).", is404);
+      }
 
       const { bmp, blob } = got;
       res.thumb = thumb(bmp);
@@ -1207,7 +1296,10 @@
         const g = stampCoords(res.ocr);
         res.gps = g ? g[0].toFixed(6) + ", " + g[1].toFixed(6) : "";
       }
-      const bad = checkImageQuality(bmp);
+      const q = checkImageQuality(bmp);
+      const bad = q.bad;
+      if (!res._hasSrcVarWarna) res.skorVariasiWarna = q.colorVar;
+      if (!res._hasSrcDetailObj) res.skorDetailObjek = q.detailScore;
       const setBad = () => { res.aiStatus = "Tidak Sesuai"; res.ai = bad; res.aiScore = "100.0%"; };
       const setBest = b => { res.aiStatus = b.status; res.ai = b.label; res.aiScore = (b.score * 100).toFixed(1) + "%"; };
       if (bad && bad !== "FOTO TERLALU TERANG / TIDAK JELAS") setBad();
@@ -1219,6 +1311,7 @@
         else if (best) setBest(best);
         else res.aiErr = true;
       } else if (bad) setBad();
+      if (!res._hasSrcJenis) res.jenisFoto = inferJenisFoto(bad, res.ai, q.detailScore);
       try { bmp.close(); } catch {}
       return res;
     }
@@ -1436,6 +1529,10 @@
       if ($("pmAi")) $("pmAi").textContent = `${r.ai || "-"} ${r.aiScore ? `(${r.aiScore})` : ""}`;
       const cab = [r.idcab, r.nmcab].filter(Boolean).join(" ");
       if ($("pmMeta")) $("pmMeta").textContent = `${r.wilayah || "-"} · ${cab || "-"} · ${r.kontrak || "-"}`;
+      if ($("pmJenis")) $("pmJenis").textContent = r.jenisFoto || "-";
+      if ($("pmDupStat")) $("pmDupStat").textContent = r.statusDuplikat || "-";
+      if ($("pmColorVar")) $("pmColorVar").textContent = hasVal(r.skorVariasiWarna) ? String(r.skorVariasiWarna) : "-";
+      if ($("pmDetailScore")) $("pmDetailScore").textContent = hasVal(r.skorDetailObjek) ? String(r.skorDetailObjek) : "-";
       if ($("pmDates")) $("pmDates").textContent = `URL: ${r.urlDate || "-"} | Stamp: ${r.stampDate || "-"}`;
       if ($("pmGps")) $("pmGps").innerHTML = r.gps ? `<a href="https://www.google.com/maps?q=${encodeURIComponent(r.gps)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-[#FF9900] hover:underline">${esc(r.gps)} ↗</a>` : "-";
       if ($("pmOcr")) $("pmOcr").textContent = r.ocr || "(OCR tidak aktif / tidak terbaca)";
@@ -1451,6 +1548,13 @@
         r.gps ? `<div><span class="text-slate-400">GPS:</span> ${gpsCell}</div>` : "",
         r.ocr ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[190px]" title="${esc(r.ocr)}">OCR: ${esc(r.ocr)}</div>` : ""
       ].filter(Boolean).join("") || '<span class="text-slate-400">-</span>';
+      const dupText = r.statusDuplikat || "-";
+      const isDup = /duplikat/i.test(dupText);
+      const dupCell = isDup
+        ? `<span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300">${esc(dupText)}</span>`
+        : `<span class="text-slate-600 dark:text-slate-300">${esc(dupText)}</span>`;
+      const varTxt = hasVal(r.skorVariasiWarna) ? esc(r.skorVariasiWarna) : "-";
+      const detTxt = hasVal(r.skorDetailObjek) ? esc(r.skorDetailObjek) : "-";
       return `
         <td class="p-2.5">${r.thumb ? `<button type="button" data-pidx="${idx}" class="btn-thumb block group relative rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700"><img src="${r.thumb}" alt="Thumb" class="w-12 h-12 object-cover group-hover:scale-105 transition"></button>` : ""}</td>
         <td class="p-2.5 font-mono whitespace-nowrap">${esc(fmtSlash(r.tgl))}</td>
@@ -1462,6 +1566,9 @@
         <td class="p-2.5 max-w-[220px] font-medium">${esc((r.reason || "").toUpperCase()) || '<span class="text-slate-400 font-normal">-</span>'}</td>
         <td class="p-2.5">${badgeHtml(r.status)}</td>
         <td class="p-2.5"><div class="font-medium">${esc(r.ai || "-")}</div>${r.aiScore ? `<div class="text-[11px] font-mono text-slate-500">skor ${esc(r.aiScore)}</div>` : ""}${r.dup ? `<div class="text-[11px] font-mono text-rose-600 dark:text-rose-400">Duplikat: ${esc(r.dup)}</div>` : ""}</td>
+        <td class="p-2.5 max-w-[200px]"><div class="font-medium">${esc(r.jenisFoto || "-")}</div></td>
+        <td class="p-2.5 font-mono text-[11px] whitespace-nowrap"><div><span class="text-slate-400">Warna:</span> ${varTxt}</div><div><span class="text-slate-400">Detail:</span> ${detTxt}</div></td>
+        <td class="p-2.5 text-[11px] max-w-[180px]">${dupCell}</td>
         <td class="p-2.5 text-[11px] space-y-0.5">${other}</td>`;
     }
     function vis(tr) {
@@ -1471,7 +1578,7 @@
     function fill(tr, r, idx) {
       tr.innerHTML = rowHtml(r, idx);
       tr.dataset.s = r.status; tr.dataset.w = r.wilayah || "(tanpa wilayah)";
-      tr.dataset.q = [r.nama, r.kontrak, r.idpic, r.wilayah, r.idcab, r.nmcab, r.reason, r.status, r.ai, r.ocr].join(" ").toLowerCase();
+      tr.dataset.q = [r.nama, r.kontrak, r.idpic, r.wilayah, r.idcab, r.nmcab, r.reason, r.status, r.ai, r.jenisFoto, r.statusDuplikat, r.ocr].join(" ").toLowerCase();
       vis(tr);
     }
     function shown() {
@@ -1561,9 +1668,27 @@
     /* ---------- Jalankan pemeriksaan ---------- */
     on("go", "click", async () => {
       const pasted = ($("urls") ? $("urls").value : "").match(new RegExp(URL_RE.source, "g")) || [];
+      const urlBuckets = new Map();
+      for (const r of rows) {
+        const k = r.url.trim();
+        if (!urlBuckets.has(k)) urlBuckets.set(k, []);
+        urlBuckets.get(k).push(r);
+      }
       let list = [];
-      if (pasted.length) list = pasted.map(u => rowMap.has(u) ? { ...rowMap.get(u) } : { file: "", tgl: "", wilayah: "", idcab: "", nmcab: "", kontrak: "", idpic: "", nama: "", url: u });
-      else if (rows.length) list = rows.map(r => ({ ...r }));
+      if (pasted.length) {
+        list = pasted.map(u => {
+          const b = urlBuckets.get(u);
+          if (b && b.length) return { ...b.shift() };
+          return rowMap.has(u) ? { ...rowMap.get(u) } : {
+            file: "", tgl: "", wilayah: "", idcab: "", nmcab: "", kontrak: "", idpic: "", nama: "",
+            jenisFoto: "", skorVariasiWarna: "", skorDetailObjek: "", statusDuplikat: "",
+            _hasSrcJenis: false, _hasSrcVarWarna: false, _hasSrcDetailObj: false, _hasSrcDupStatus: false,
+            url: u
+          };
+        });
+      } else if (rows.length) {
+        list = rows.map(r => ({ ...r }));
+      }
       if (!list.length) { notify(loadedFiles.length ? "Pilih Wilayah di Langkah 2 terlebih dahulu." : "Unggah file Excel, tempel URL, atau klik ✨ Muat Data Demo.", "warn"); return; }
 
       list = list.map((r, i) => ({ ...r, key: r.kontrak ? `${r.tgl}|${r.kontrak}|${r.idpic}` : "u" + i }));
@@ -1649,11 +1774,21 @@
       if (!results.length && !HIST) { notify("Belum ada data untuk diekspor.", "warn"); return; }
       if (typeof XLSX === "undefined") { notify("Library SheetJS (XLSX) belum termuat.", "bad"); return; }
       const fmt = d => d ? d.replace(/(\d{4})(\d{2})(\d{2})/, "$3/$2/$1") : "";
-      const FOTO_HDR = ["TGL PENUGASAN","CLUSTER","ID CABANG","NAMA CABANG","NO KONTRAK","ID PIC","NAMA PIC","FOTO KUNJUNGAN","KETERANGAN","VALIDITY","DETEKSI AI","SKOR AI","DUPLIKAT DENGAN","TGL URL","TGL STAMP","GPS STAMP","OCR STAMP","SUMBER FILE"];
-      const FOTO_W = [14,14,12,20,18,10,24,68,48,16,28,10,18,12,12,22,48,24];
+      const FOTO_HDR = [
+        "TGL PENUGASAN","CLUSTER","ID CABANG","NAMA CABANG","NO KONTRAK","ID PIC","NAMA PIC",
+        "FOTO KUNJUNGAN","KETERANGAN","VALIDITY","DETEKSI AI","SKOR AI",
+        "JENIS FOTO","SKOR VARIASI WARNA","SKOR DETAIL OBJEK","STATUS DUPLIKAT",
+        "DUPLIKAT DENGAN","TGL URL","TGL STAMP","GPS STAMP","OCR STAMP","SUMBER FILE"
+      ];
+      const FOTO_W = [14,14,12,20,18,10,24,68,48,16,28,10,34,20,20,30,18,12,12,22,48,24];
       const all = results.map(r => ({
         "TGL PENUGASAN": fmt(r.tgl), "CLUSTER": r.wilayah || "", "ID CABANG": r.idcab || "", "NAMA CABANG": r.nmcab || "", "NO KONTRAK": r.kontrak || "", "ID PIC": r.idpic || "", "NAMA PIC": r.nama || "",
-        "FOTO KUNJUNGAN": r.url || "", "KETERANGAN": (r.reason || "").toUpperCase(), "VALIDITY": r.status || "", "DETEKSI AI": r.ai || "", "SKOR AI": r.aiScore || "", "DUPLIKAT DENGAN": r.dup || "",
+        "FOTO KUNJUNGAN": r.url || "", "KETERANGAN": (r.reason || "").toUpperCase(), "VALIDITY": r.status || "", "DETEKSI AI": r.ai || "", "SKOR AI": r.aiScore || "",
+        "JENIS FOTO": r.jenisFoto || "",
+        "SKOR VARIASI WARNA": toNumOrBlank(r.skorVariasiWarna),
+        "SKOR DETAIL OBJEK": toNumOrBlank(r.skorDetailObjek),
+        "STATUS DUPLIKAT": r.statusDuplikat || (r.dup ? `Duplikat (sama dgn ${r.dup})` : "-"),
+        "DUPLIKAT DENGAN": r.dup || "",
         "TGL URL": r.urlDate || "", "TGL STAMP": r.stampDate || "", "GPS STAMP": r.gps || "", "OCR STAMP": r.ocr || "", "SUMBER FILE": r.file || ""
       }));
       const flagged = all.filter(r => r["VALIDITY"] !== "VALID");
@@ -1699,15 +1834,15 @@
     }
     function loadDemoData() {
       const U = (d, n) => `http://backend.sehati.co.id/api/getImage?module=collection&date=${d}&image=demo${n}.png`;
-      const mk = (o, thumbArgs) => ({ file: "Monitoring_LKP_Demo.xlsx", dup: "", ocr: "", stampDate: "", gps: "", ai: "", aiScore: "", ...o, thumb: makeDemoThumb(...thumbArgs) });
+      const mk = (o, thumbArgs) => ({ file: "Monitoring_LKP_Demo.xlsx", jenisFoto: "", skorVariasiWarna: "", skorDetailObjek: "", statusDuplikat: "", dup: "", ocr: "", stampDate: "", gps: "", ai: "", aiScore: "", ...o, thumb: makeDemoThumb(...thumbArgs) });
       results = [
-        mk({ tgl: "20260903", wilayah: "LOMBOK-1", idcab: "7086", nmcab: "KOPANG", kontrak: "7086250001494", idpic: "14644", nama: "SAMSUL RIZAL.S.PD", url: U("20260903", 1), status: "TIDAK VALID", reason: "FOTO JALAN", urlDate: "20260903", stampDate: "20260903", gps: "-8.634510, 116.345210", ai: "Foto jalan/lantai/motor tanpa orang", aiScore: "89.6%", ocr: "Kamis, 03 Sep 2026 10:15 -8.634510, 116.345210 Kopang" }, ["#be123c", "TIDAK VALID · Jalan", "LOMBOK-1 · 7086 KOPANG", "03 Sep 2026 10:15"]),
-        mk({ tgl: "20260903", wilayah: "LOMBOK-1", idcab: "7086", nmcab: "KOPANG", kontrak: "7086260000355", idpic: "13426", nama: "ASTIADI", url: U("20260903", 2), status: "TIDAK VALID", reason: "Foto sama dengan kontrak 7086260000351", urlDate: "20260903", stampDate: "20260903", gps: "-8.631120, 116.348900", ai: "Foto orang di depan rumah", aiScore: "78.4%", dup: "7086260000351" }, ["#9f1239", "TIDAK VALID · Duplikat", "LOMBOK-1 · 7086 KOPANG", "03 Sep 2026 11:02"]),
-        mk({ tgl: "20260903", wilayah: "LOMBOK-1", idcab: "7086", nmcab: "KOPANG", kontrak: "7087260000376", idpic: "4291", nama: "BAMBANG", url: U("20260903", 3), status: "TIDAK VALID", reason: "FOTO UANG", urlDate: "20260903", stampDate: "20260903", gps: "-8.629800, 116.351100", ai: "FOTO UANG", aiScore: "93.2%" }, ["#be123c", "TIDAK VALID · Uang", "LOMBOK-1 · 7086 KOPANG", "03 Sep 2026 13:20"]),
-        mk({ tgl: "20260904", wilayah: "LOMBOK-2", idcab: "7082", nmcab: "PRAYA", kontrak: "7082260000614", idpic: "8181", nama: "MUSMULIADI", url: U("20260904", 4), status: "TIDAK VALID", reason: "FOTO BLUR / TIDAK JELAS", urlDate: "20260904", stampDate: "20260904", gps: "-8.705194, 116.276321", ai: "FOTO BLUR / TIDAK JELAS", aiScore: "100.0%" }, ["#b45309", "Blur", "LOMBOK-2 · 7082 PRAYA", "04 Sep 2026 09:58"]),
-        mk({ tgl: "20260905", wilayah: "LOMBOK-3", idcab: "7088", nmcab: "BATUKLIANG", kontrak: "7088260000402", idpic: "12199", nama: "WAHYU HIDAYAT", url: U("20260905", 6), status: "GAGAL DOWNLOAD", reason: "Foto tidak ditemukan (404)", urlDate: "20260905", failed: true }, ["#475569", "GAGAL DOWNLOAD", "LOMBOK-3 · 7088 BATUKLIANG", "HTTP 404"]),
-        mk({ tgl: "20260905", wilayah: "LOMBOK-3", idcab: "7081", nmcab: "AIKMEL", kontrak: "7081260000211", idpic: "8991", nama: "RAHUL SANI", url: U("20260905", 7), status: "VALID", reason: "", urlDate: "20260905", stampDate: "20260905", gps: "-8.665937, 116.559796", ai: "Selfie PIC di depan rumah/bangunan", aiScore: "88.4%" }, ["#0f766e", "VALID · Selfie Rumah", "LOMBOK-3 · 7081 AIKMEL", "05 Sep 2026 10:15"]),
-        mk({ tgl: "20260905", wilayah: "LOMBOK-3", idcab: "7084", nmcab: "PRINGGABAYA", kontrak: "7084260000318", idpic: "12723", nama: "AHMAD FATONI", url: U("20260905", 8), status: "VALID", reason: "", urlDate: "20260905", stampDate: "20260905", gps: "-8.523100, 116.642300", ai: "Selfie PIC di warung/toko", aiScore: "91.2%" }, ["#047857", "VALID · Warung/Toko", "LOMBOK-3 · 7084 PRINGGABAYA", "05 Sep 2026 11:30"])
+        mk({ tgl: "20260903", wilayah: "LOMBOK-1", idcab: "7086", nmcab: "KOPANG", kontrak: "7086250001494", idpic: "14644", nama: "SAMSUL RIZAL.S.PD", url: U("20260903", 1), status: "TIDAK VALID", reason: "FOTO JALAN", urlDate: "20260903", stampDate: "20260903", gps: "-8.634510, 116.345210", ai: "Foto jalan/lantai/motor tanpa orang", aiScore: "89.6%", jenisFoto: "Berobjek - Minim Subjek Tengah", skorVariasiWarna: 44.8, skorDetailObjek: 3.64, statusDuplikat: "Unik", ocr: "Kamis, 03 Sep 2026 10:15 -8.634510, 116.345210 Kopang" }, ["#be123c", "TIDAK VALID · Jalan", "LOMBOK-1 · 7086 KOPANG", "03 Sep 2026 10:15"]),
+        mk({ tgl: "20260903", wilayah: "LOMBOK-1", idcab: "7086", nmcab: "KOPANG", kontrak: "7086260000355", idpic: "13426", nama: "ASTIADI", url: U("20260903", 2), status: "TIDAK VALID", reason: "Foto sama dengan kontrak 7086260000351", urlDate: "20260903", stampDate: "20260903", gps: "-8.631120, 116.348900", ai: "Foto orang di depan rumah", aiScore: "78.4%", jenisFoto: "Berobjek - Ada Subjek Utama", skorVariasiWarna: 53.0, skorDetailObjek: 17.17, statusDuplikat: "Duplikat (sama dgn Baris #2114)", dup: "7086260000351" }, ["#9f1239", "TIDAK VALID · Duplikat", "LOMBOK-1 · 7086 KOPANG", "03 Sep 2026 11:02"]),
+        mk({ tgl: "20260903", wilayah: "LOMBOK-1", idcab: "7086", nmcab: "KOPANG", kontrak: "7087260000376", idpic: "4291", nama: "BAMBANG", url: U("20260903", 3), status: "TIDAK VALID", reason: "FOTO UANG", urlDate: "20260903", stampDate: "20260903", gps: "-8.629800, 116.351100", ai: "FOTO UANG", aiScore: "93.2%", jenisFoto: "Berobjek - Ada Subjek Utama", skorVariasiWarna: 49.6, skorDetailObjek: 13.30, statusDuplikat: "Unik" }, ["#be123c", "TIDAK VALID · Uang", "LOMBOK-1 · 7086 KOPANG", "03 Sep 2026 13:20"]),
+        mk({ tgl: "20260904", wilayah: "LOMBOK-2", idcab: "7082", nmcab: "PRAYA", kontrak: "7082260000614", idpic: "8181", nama: "MUSMULIADI", url: U("20260904", 4), status: "TIDAK VALID", reason: "FOTO BLUR / TIDAK JELAS", urlDate: "20260904", stampDate: "20260904", gps: "-8.705194, 116.276321", ai: "FOTO BLUR / TIDAK JELAS", aiScore: "100.0%", jenisFoto: "Tidak Ada Objek (Tembok Polos / Blur)", skorVariasiWarna: 28.1, skorDetailObjek: 1.04, statusDuplikat: "Unik" }, ["#b45309", "Blur", "LOMBOK-2 · 7082 PRAYA", "04 Sep 2026 09:58"]),
+        mk({ tgl: "20260905", wilayah: "LOMBOK-3", idcab: "7088", nmcab: "BATUKLIANG", kontrak: "7088260000402", idpic: "12199", nama: "WAHYU HIDAYAT", url: U("20260905", 6), status: "GAGAL DOWNLOAD", reason: "Foto tidak ditemukan (404)", urlDate: "20260905", jenisFoto: "Gagal Akses / Timeout", skorVariasiWarna: 0, skorDetailObjek: 0, statusDuplikat: "-", failed: true }, ["#475569", "GAGAL DOWNLOAD", "LOMBOK-3 · 7088 BATUKLIANG", "HTTP 404"]),
+        mk({ tgl: "20260905", wilayah: "LOMBOK-3", idcab: "7081", nmcab: "AIKMEL", kontrak: "7081260000211", idpic: "8991", nama: "RAHUL SANI", url: U("20260905", 7), status: "VALID", reason: "", urlDate: "20260905", stampDate: "20260905", gps: "-8.665937, 116.559796", ai: "Selfie PIC di depan rumah/bangunan", aiScore: "88.4%", jenisFoto: "Berobjek - Ada Subjek Utama", skorVariasiWarna: 61.9, skorDetailObjek: 15.88, statusDuplikat: "Unik" }, ["#0f766e", "VALID · Selfie Rumah", "LOMBOK-3 · 7081 AIKMEL", "05 Sep 2026 10:15"]),
+        mk({ tgl: "20260905", wilayah: "LOMBOK-3", idcab: "7084", nmcab: "PRINGGABAYA", kontrak: "7084260000318", idpic: "12723", nama: "AHMAD FATONI", url: U("20260905", 8), status: "VALID", reason: "", urlDate: "20260905", stampDate: "20260905", gps: "-8.523100, 116.642300", ai: "Selfie PIC di warung/toko", aiScore: "91.2%", jenisFoto: "Berobjek - Ada Subjek Utama", skorVariasiWarna: 59.3, skorDetailObjek: 16.74, statusDuplikat: "Unik" }, ["#047857", "VALID · Warung/Toko", "LOMBOK-3 · 7084 PRINGGABAYA", "05 Sep 2026 11:30"])
       ];
       TOTAL = results.length;
       monRows = [
@@ -1736,7 +1871,7 @@
       updateWilayahUI(); rebuildFotoTable(); summary(); renderBreak(); buildHistory();
       if ($("pb")) $("pb").style.width = "100%";
       if ($("exp")) $("exp").classList.remove("hidden");
-      if ($("st")) $("st").textContent = "Mode Demo aktif: 6 foto & 6 PIC History dimuat.";
+      if ($("st")) $("st").textContent = "Mode Demo aktif: 7 foto & 6 PIC History dimuat.";
       switchTab("foto");
       notify("Data Demo dimuat! Coba klik thumbnail foto, tab Kualitas LKP History, atau Download Excel (.xlsx).", "ok");
     }

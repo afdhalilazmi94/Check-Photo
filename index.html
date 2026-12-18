@@ -552,7 +552,6 @@
         <!-- TAB 1 (DEFAULT): FOLDER DRIVE VIA APPS SCRIPT / LINK (TANPA API KEY & TANPA OAUTH) -->
         <div id="gdTab-link" class="space-y-4">
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
-            <!-- Google Apps Script Web App URL (Zero API Key, Zero OAuth, Zero CORS) -->
             <div class="p-3 rounded-xl bg-white dark:bg-slate-900/80 border border-emerald-200 dark:border-emerald-800/70 space-y-2">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <label for="gdScriptUrl" class="font-bold text-[11px]">⚡ Google Apps Script Web App URL <span class="text-emerald-600 dark:text-emerald-400">(Tanpa API Key · Tanpa OAuth · Bebas CORS)</span></label>
@@ -574,7 +573,6 @@
               </details>
             </div>
 
-            <!-- Folder Link / ID + Open Button -->
             <div>
               <label for="gdPubFolderUrl" class="block font-bold mb-1">📂 Link atau ID Folder Google Drive <span class="font-normal text-slate-400">(kosongkan untuk membuka folder default dari Apps Script)</span></label>
               <div class="flex gap-2">
@@ -583,7 +581,6 @@
               </div>
             </div>
 
-            <!-- Optional fallback: Google Drive API Key (collapsed) -->
             <details class="text-[11px] text-slate-500 dark:text-slate-400">
               <summary class="cursor-pointer font-semibold hover:text-blue-600 dark:hover:text-[#FF9900] select-none">▸ Opsi alternatif: Google Drive API Key (<span id="gdApiKeyBadge" class="font-mono">Opsional</span>)</summary>
               <div class="mt-2 p-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 space-y-1.5">
@@ -592,7 +589,6 @@
               </div>
             </details>
 
-            <!-- Distinct error banners: CORS vs Private -->
             <div id="gdPubCorsBanner" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-[11px] text-amber-900 dark:text-amber-200 space-y-1.5">
               <div class="font-bold">⚠️ Proxy publik diblokir CORS oleh Google Drive (bukan karena folder Anda privat).</div>
               <div>Tempel <b>Google Apps Script Web App URL</b> (<code class="font-mono">.../exec</code>) di kolom paling atas agar folder &amp; file terbuka langsung tanpa CORS, tanpa API Key, dan tanpa login OAuth.</div>
@@ -635,7 +631,6 @@
             <div id="gdPubStatus" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-h-[14px]"></div>
           </div>
 
-          <!-- Sub-section B: Tempel Link File / Google Sheets Langsung -->
           <details class="p-4 rounded-xl bg-slate-50/70 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
             <summary class="cursor-pointer font-bold text-slate-700 dark:text-slate-200 select-none">▸ Atau tempel link file Excel / Google Sheets secara langsung (1 per baris)</summary>
             <div class="mt-3 space-y-3">
@@ -697,7 +692,6 @@
           </div>
 
           <div id="gdBrowserWrap" class="hidden space-y-2.5">
-            <!-- Pinned Target Folder Bar -->
             <div class="p-3 rounded-xl bg-blue-50/70 dark:bg-slate-900/80 border border-blue-200 dark:border-slate-700 space-y-2">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <label for="gdTargetFolder" class="text-[11px] font-bold text-blue-900 dark:text-[#FF9900]">📌 Folder Target (Hanya menampilkan isi folder ini)</label>
@@ -1609,7 +1603,6 @@
     let gdItems = [], gdNextPageToken = "", gdPendingFolderId = "";
     const gdSelectedFiles = new Map();
 
-    // Public / Apps Script folder explorer state
     let gdPubPath = [], gdPubItems = [];
     const gdPubSelected = new Map();
 
@@ -1847,13 +1840,11 @@
     }
 
     async function downloadPublicDriveItem(item) {
-      // 1. Best path: Google Apps Script Web App (zero API key, zero OAuth, zero CORS)
       const scriptUrl = getGdScriptUrl();
       if (scriptUrl) {
         return downloadViaAppsScript(item, scriptUrl);
       }
 
-      // 2. Second path: Google Drive API Key (native CORS)
       const apiKey = getGdApiKey();
       if (apiKey) {
         const directUrl = item.isSheet
@@ -1876,7 +1867,6 @@
         }
       }
 
-      // 3. Fallback via public download URLs + proxy routes
       const targets = item.isSheet
         ? [`https://docs.google.com/spreadsheets/d/${item.id}/export?format=xlsx`]
         : [
@@ -2097,7 +2087,6 @@
 
       let parsed = null, sawPrivate = false, lastErr = "";
 
-      // Path 1 (Recommended): Google Apps Script Web App URL (zero API key, zero OAuth, zero CORS)
       const scriptUrl = getGdScriptUrl();
       if (scriptUrl) {
         try {
@@ -2110,7 +2099,6 @@
         }
       }
 
-      // Path 2: Google Drive API Key (native CORS)
       if (!parsed) {
         const apiKey = getGdApiKey();
         if (apiKey && folderId) {
@@ -2126,7 +2114,6 @@
         }
       }
 
-      // Path 3: Fallback via Custom Proxy / public CORS proxies
       if (!parsed && !sawPrivate && folderId) {
         const targetUrl = `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(folderId)}#list`;
         const p = $("proxy") ? $("proxy").value.trim() : "";
@@ -2774,7 +2761,24 @@
       });
     }
 
-    /* ---------- Photo fetching ---------- */
+    /* ---------- Photo fetching (optimized) ---------- */
+    const deadRoutes = new Set();
+    let activeAbort = null;
+    let cachedAI = null;
+    let cachedOcr = null;
+    let cachedOcrWorkers = 0;
+
+    function createSemaphore(max) {
+      let active = 0;
+      const q = [];
+      return async fn => {
+        if (active >= max) await new Promise(r => q.push(r));
+        active++;
+        try { return await fn(); }
+        finally { active--; if (q.length) q.shift()(); }
+      };
+    }
+
     function candidates(u) {
       const p = $("proxy") ? $("proxy").value.trim() : "";
       if (p) return [{ kind: "proxy", via: "fetch", src: p + encodeURIComponent(u) }];
@@ -2790,33 +2794,85 @@
       if (preferred) c.sort((x, y) => (y.kind === preferred) - (x.kind === preferred));
       return c;
     }
-    async function viaImg(src) {
-      const img = await new Promise((ok, no) => {
-        const i = new Image(); i.crossOrigin = "Anonymous";
-        const t = setTimeout(() => no(new Error("timeout")), 12000);
-        i.onload = () => { clearTimeout(t); ok(i); };
-        i.onerror = () => { clearTimeout(t); no(new Error("img")); };
+
+    function viaImg(src, signal, timeoutMs = 10000) {
+      return new Promise((ok, no) => {
+        if (signal && signal.aborted) { no(new Error("abort")); return; }
+        const i = new Image();
+        i.crossOrigin = "Anonymous";
+        let done = false;
+        const finish = (fn, val) => {
+          if (done) return;
+          done = true;
+          clearTimeout(t);
+          if (signal) signal.removeEventListener("abort", onAbort);
+          fn(val);
+        };
+        const onAbort = () => { i.src = ""; finish(no, new Error("abort")); };
+        const t = setTimeout(() => { i.src = ""; finish(no, new Error("timeout")); }, timeoutMs);
+        if (signal) signal.addEventListener("abort", onAbort, { once: true });
+        i.onload = async () => {
+          try {
+            const bmp = await createImageBitmap(i);
+            finish(ok, { bmp });
+          } catch (e) { finish(no, e); }
+        };
+        i.onerror = () => finish(no, new Error("img"));
         i.src = src;
       });
-      const bmp = await createImageBitmap(img);
-      const c = document.createElement("canvas"); c.width = bmp.width; c.height = bmp.height;
-      c.getContext("2d").drawImage(bmp, 0, 0);
-      return { bmp, blob: await new Promise(r => c.toBlob(r, "image/jpeg", 0.92)) };
     }
-    async function fetchPhoto(c) {
+
+    async function fetchPhoto(c, signal, timeoutMs = 12000) {
       if (c.via === "fetch") {
+        if (signal && signal.aborted) throw new Error("abort");
         const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 15000);
+        const onAbort = () => ctrl.abort();
+        if (signal) signal.addEventListener("abort", onAbort, { once: true });
+        const t = setTimeout(() => ctrl.abort(), timeoutMs);
         try {
           const resp = await fetch(c.src, { signal: ctrl.signal });
           if (!resp.ok) { const e = new Error("HTTP " + resp.status); e.status = resp.status; throw e; }
           const blob = await resp.blob();
           if (!blob.type.startsWith("image/") && blob.size < 1000) throw new Error("Bukan gambar");
-          return { bmp: await createImageBitmap(blob), blob };
-        } finally { clearTimeout(t); }
+          return { bmp: await createImageBitmap(blob) };
+        } finally {
+          clearTimeout(t);
+          if (signal) signal.removeEventListener("abort", onAbort);
+        }
       }
-      return viaImg(c.src);
+      return viaImg(c.src, signal, timeoutMs);
     }
+
+    async function raceFetch(cands, signal, timeoutMs) {
+      if (!cands.length) throw new Error("no candidates");
+      const inner = new AbortController();
+      const onOuter = () => inner.abort();
+      if (signal) {
+        if (signal.aborted) { inner.abort(); throw new Error("abort"); }
+        signal.addEventListener("abort", onOuter, { once: true });
+      }
+      let settled = false, n404 = 0;
+      try {
+        return await Promise.any(cands.map(c =>
+          fetchPhoto(c, inner.signal, timeoutMs).then(g => {
+            if (settled) { try { g.bmp.close(); } catch {} throw new Error("late"); }
+            settled = true;
+            inner.abort();
+            return { ...g, kind: c.kind };
+          }, err => {
+            if (err && (err.status === 404 || err.status === 410)) n404++;
+            throw err;
+          })
+        ));
+      } catch {
+        const e = new Error("all failed");
+        e.n404 = n404;
+        throw e;
+      } finally {
+        if (signal) signal.removeEventListener("abort", onOuter);
+      }
+    }
+
     const testImg = (src, cors) => new Promise(ok => {
       const i = new Image(); if (cors) i.crossOrigin = "Anonymous";
       const t = setTimeout(() => ok(false), 8000);
@@ -2824,6 +2880,7 @@
       i.onerror = () => { clearTimeout(t); ok(false); };
       i.src = src + (src.includes("?") ? "&" : "?") + "_t=" + Date.now();
     });
+
     async function diagnose(u) {
       if ($("proxy") && $("proxy").value.trim()) return "Custom Proxy URL tidak bisa dijangkau / salah alamat.";
       const h = u.replace(/^http:/, "https:");
@@ -2832,22 +2889,104 @@
       const why = (c || d) ? "Pembacaan piksel bisa (seharusnya berhasil, coba lagi)." : (a || b) ? "Server foto tidak mengirim izin CORS, dan semua fallback proxy publik gagal menjangkau server foto." : "Foto tidak bisa dimuat sama sekali (diblokir browser, butuh login/VPN, atau URL salah).";
       return `${why}\n\nHalaman: ${location.origin}\n- http, tampil saja: ${y(a)}\n- https, tampil saja: ${y(b)}\n- http, baca piksel (CORS): ${y(c)}\n- https, baca piksel (CORS): ${y(d)}`;
     }
-    async function canFetchAny(urls) {
-      for (const u of urls) for (const c of candidates(u)) {
-        try { const g = await fetchPhoto(c); g.bmp.close(); preferred = c.kind; return true; } catch {}
+
+    async function canFetchAny(urls, signal) {
+      deadRoutes.clear();
+      const hasProxy = !!($("proxy") && $("proxy").value.trim());
+      for (const u of urls) {
+        if (signal && signal.aborted) return false;
+        const all = candidates(u);
+        if (hasProxy) {
+          try { const g = await fetchPhoto(all[0], signal, 10000); g.bmp.close(); preferred = all[0].kind; return true; } catch {}
+          continue;
+        }
+        const directCands = all.filter(c => c.via === "img");
+        const proxyCands = all.filter(c => c.via === "fetch");
+        if (directCands.length) {
+          try {
+            const g = await raceFetch(directCands, signal, 4000);
+            g.bmp.close();
+            preferred = g.kind;
+            return true;
+          } catch {}
+        }
+        if (proxyCands.length) {
+          try {
+            const g = await raceFetch(proxyCands, signal, 10000);
+            g.bmp.close();
+            directCands.forEach(c => deadRoutes.add(c.kind));
+            preferred = g.kind;
+            return true;
+          } catch {}
+        }
       }
+      deadRoutes.clear();
       return false;
     }
-    async function getPhoto(url) {
+
+    async function getPhoto(url, signal, isRetry = false) {
+      if (signal && signal.aborted) return { err: "abort" };
+      const all = candidates(url);
+      const filtered = all.filter(c => !deadRoutes.has(c.kind));
+      const cands = filtered.length ? filtered : all;
       let n404 = 0;
-      for (const c of candidates(url)) {
-        try { const g = await fetchPhoto(c); preferred = c.kind; return g; }
-        catch (e) { if (e && e.status === 404) n404++; }
+
+      try {
+        const g = await fetchPhoto(cands[0], signal, isRetry ? 14000 : 11000);
+        preferred = cands[0].kind;
+        return g;
+      } catch (e) {
+        if (signal && signal.aborted) return { err: "abort" };
+        if (e && (e.status === 404 || e.status === 410)) {
+          n404++;
+          if (cands.length > 1) {
+            try {
+              const g2 = await fetchPhoto(cands[1], signal, 8000);
+              preferred = cands[1].kind;
+              return g2;
+            } catch (e2) {
+              if (signal && signal.aborted) return { err: "abort" };
+              if (e2 && (e2.status === 404 || e2.status === 410)) n404++;
+            }
+          }
+          return { err: n404 >= 2 ? "404" : "fail" };
+        }
+      }
+
+      const rest = cands.slice(1);
+      if (rest.length) {
+        try {
+          const g = await raceFetch(rest, signal, isRetry ? 12000 : 9000);
+          preferred = g.kind;
+          return g;
+        } catch (e) {
+          if (signal && signal.aborted) return { err: "abort" };
+          n404 += (e && e.n404) || 0;
+        }
       }
       return { err: n404 >= 2 ? "404" : "fail" };
     }
 
-    /* ---------- Image utilities ---------- */
+    /* ---------- Image utilities (reusable canvases + willReadFrequently) ---------- */
+    const _thumbCanvas = document.createElement("canvas");
+    _thumbCanvas.width = _thumbCanvas.height = 64;
+    const _thumbCtx = _thumbCanvas.getContext("2d");
+
+    const _dhashCanvas = document.createElement("canvas");
+    _dhashCanvas.width = 9; _dhashCanvas.height = 8;
+    const _dhashCtx = _dhashCanvas.getContext("2d", { willReadFrequently: true });
+
+    const _qualCanvas = document.createElement("canvas");
+    _qualCanvas.width = 120; _qualCanvas.height = 90;
+    const _qualCtx = _qualCanvas.getContext("2d", { willReadFrequently: true });
+    const _qualGray = new Float32Array(120 * 90);
+
+    const _clipCanvas = document.createElement("canvas");
+    _clipCanvas.width = _clipCanvas.height = 224;
+    const _clipCtx = _clipCanvas.getContext("2d", { willReadFrequently: true });
+    _clipCtx.imageSmoothingEnabled = true;
+    _clipCtx.imageSmoothingQuality = "high";
+
     function cropCanvas(bmp) {
       const sx = isOn("t_sx") ? Math.floor(bmp.width * +$("sx").value) : 0;
       const sy = isOn("t_sy") ? Math.floor(bmp.height * +$("sy").value) : 0;
@@ -2857,16 +2996,19 @@
       c.getContext("2d").drawImage(bmp, sx, sy, sw, sh, 0, 0, c.width, c.height);
       return c;
     }
+
     function thumb(bmp) {
-      const c = document.createElement("canvas"); c.width = c.height = 64;
       const s = Math.max(64 / bmp.width, 64 / bmp.height);
-      c.getContext("2d").drawImage(bmp, (64 - bmp.width * s) / 2, (64 - bmp.height * s) / 2, bmp.width * s, bmp.height * s);
-      return c.toDataURL("image/jpeg", 0.7);
+      _thumbCtx.clearRect(0, 0, 64, 64);
+      _thumbCtx.drawImage(bmp, (64 - bmp.width * s) / 2, (64 - bmp.height * s) / 2, bmp.width * s, bmp.height * s);
+      return _thumbCanvas.toDataURL("image/jpeg", 0.7);
     }
+
     function dhash(bmp) {
-      const c = document.createElement("canvas"); c.width = 9; c.height = 8;
-      const x = c.getContext("2d"); x.drawImage(bmp, 0, 0, 9, 8);
-      const d = x.getImageData(0, 0, 9, 8).data, g = i => d[i * 4] * 0.299 + d[i * 4 + 1] * 0.587 + d[i * 4 + 2] * 0.114;
+      _dhashCtx.clearRect(0, 0, 9, 8);
+      _dhashCtx.drawImage(bmp, 0, 0, 9, 8);
+      const d = _dhashCtx.getImageData(0, 0, 9, 8).data;
+      const g = i => d[i * 4] * 0.299 + d[i * 4 + 1] * 0.587 + d[i * 4 + 2] * 0.114;
       let hi = 0, lo = 0, n = 0;
       for (let y = 0; y < 8; y++) for (let xx = 0; xx < 8; xx++) {
         const bit = g(y * 9 + xx + 1) > g(y * 9 + xx) ? 1 : 0;
@@ -2875,6 +3017,45 @@
       }
       return [hi, lo];
     }
+
+    function extractClipRgb224(bmp) {
+      const s = Math.min(bmp.width, bmp.height);
+      const sx = Math.floor((bmp.width - s) / 2);
+      const sy = Math.floor((bmp.height - s) / 2);
+      _clipCtx.clearRect(0, 0, 224, 224);
+      _clipCtx.drawImage(bmp, sx, sy, s, s, 0, 0, 224, 224);
+      const rgba = _clipCtx.getImageData(0, 0, 224, 224).data;
+      const rgb = new Uint8Array(224 * 224 * 3);
+      for (let i = 0, j = 0; i < rgba.length; i += 4, j += 3) {
+        rgb[j] = rgba[i];
+        rgb[j + 1] = rgba[i + 1];
+        rgb[j + 2] = rgba[i + 2];
+      }
+      return rgb;
+    }
+
+    function rotRgb224(src, deg) {
+      const N = 224, dst = new Uint8Array(N * N * 3);
+      if (deg === 90) {
+        for (let y = 0; y < N; y++) {
+          const row = y * N, dx = N - 1 - y;
+          for (let x = 0; x < N; x++) {
+            const si = (row + x) * 3, di = (x * N + dx) * 3;
+            dst[di] = src[si]; dst[di + 1] = src[si + 1]; dst[di + 2] = src[si + 2];
+          }
+        }
+      } else {
+        for (let y = 0; y < N; y++) {
+          const row = y * N;
+          for (let x = 0; x < N; x++) {
+            const si = (row + x) * 3, di = ((N - 1 - x) * N + y) * 3;
+            dst[di] = src[si]; dst[di + 1] = src[si + 1]; dst[di + 2] = src[si + 2];
+          }
+        }
+      }
+      return dst;
+    }
+
     function pop(x) { x = x >>> 0; x = x - ((x >>> 1) & 0x55555555); x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return Math.imul((x + (x >>> 4)) & 0x0f0f0f0f, 0x01010101) >>> 24; }
 
     /* ---------- Stamp OCR parsing ---------- */
@@ -2906,11 +3087,11 @@
 
     /* ---------- Image quality + fallback skor variasi warna & detail objek ---------- */
     function checkImageQuality(bmp) {
-      const w = 120, h = 90, c = document.createElement("canvas"); c.width = w; c.height = h;
-      const ctx = c.getContext("2d");
+      const w = 120, h = 90;
       const sx = Math.floor(bmp.width * 0.10), sy = Math.floor(bmp.height * 0.10), sw = Math.max(1, Math.floor(bmp.width * 0.80)), sh = Math.max(1, Math.floor(bmp.height * 0.65));
-      ctx.drawImage(bmp, sx, sy, sw, sh, 0, 0, w, h);
-      const d = ctx.getImageData(0, 0, w, h).data, n = w * h, gray = new Float32Array(n);
+      _qualCtx.clearRect(0, 0, w, h);
+      _qualCtx.drawImage(bmp, sx, sy, sw, sh, 0, 0, w, h);
+      const d = _qualCtx.getImageData(0, 0, w, h).data, n = w * h, gray = _qualGray;
       let rS = 0, gS = 0, bS = 0, bright = 0, dark = 0;
       for (let i = 0, p = 0; i < d.length; i += 4, p++) {
         const r = d[i], g = d[i + 1], b = d[i + 2];
@@ -2959,19 +3140,175 @@
     }
 
     /* ---------- AI (halaman utama - cadangan) ---------- */
-    async function rotatedBlob(bmp, deg) {
-      const c = document.createElement("canvas"), swap = deg === 90 || deg === 270;
-      c.width = swap ? bmp.height : bmp.width; c.height = swap ? bmp.width : bmp.height;
-      const ctx = c.getContext("2d");
-      ctx.translate(c.width / 2, c.height / 2); ctx.rotate(deg * Math.PI / 180); ctx.drawImage(bmp, -bmp.width / 2, -bmp.height / 2);
-      return new Promise(r => c.toBlob(r, "image/jpeg", 0.9));
-    }
-    async function classifyWithRotation(clip, bmp, blob) {
+    async function classifyWithRotation(clipFn, rgb) {
       const texts = LABELS.map(l => l[0]);
-      const run = async b => {
-        const u = URL.createObjectURL(b);
+      const run = async pixels => {
+        const out = await clipFn(pixels, texts, { hypothesis_template: "{}" });
+        let okSum = 0, badSum = 0, topOk = null;
+        for (const it of out) {
+          const L = LABELS.find(l => l[0] === it.label); if (!L) continue;
+          if (L[1] === "Sesuai") { okSum += it.score; if (!topOk) topOk = { label: L[2], score: it.score }; } else badSum += it.score;
+        }
+        const top = out[0], L = LABELS.find(l => l[0] === top.label); if (!L) return null;
+        if (okSum >= 0.50 && topOk) return { status: "Sesuai", label: topOk.label, score: okSum, okSum, badSum };
+        return { status: L[1], label: L[2], score: top.score, okSum, badSum };
+      };
+      let best = await run(rgb);
+      if (best && best.status === "Tidak Sesuai" && !(best.label === "FOTO UANG" && best.score >= 0.55)) {
+        for (const deg of [90, 270]) {
+          const alt = await run(rotRgb224(rgb, deg));
+          if (alt && (alt.status === "Sesuai" || alt.okSum > best.okSum)) { best = alt; if (alt.status === "Sesuai") break; }
+        }
+      }
+      return best;
+    }
+
+    async function loadClip() {
+      const T = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2");
+      T.env.allowLocalModels = false;
+      const id = "Xenova/clip-vit-base-patch32";
+      try {
+        const tok = await T.AutoTokenizer.from_pretrained(id), tm = await T.CLIPTextModelWithProjection.from_pretrained(id);
+        const proc = await T.AutoProcessor.from_pretrained(id), vm = await T.CLIPVisionModelWithProjection.from_pretrained(id);
+        const { text_embeds } = await tm(tok(LABELS.map(l => l[0]), { padding: true, truncation: true }));
+        const D = text_embeds.dims[1], raw = Array.from(text_embeds.data), tv = [];
+        for (let i = 0; i < LABELS.length; i++) { const v = raw.slice(i * D, (i + 1) * D), n = Math.hypot(...v) || 1; tv.push(v.map(x => x / n)); }
+        try { if (tm.dispose) await tm.dispose(); } catch {}
+        const fast = async rgb => {
+          const { image_embeds } = await vm(await proc(new T.RawImage(rgb, 224, 224, 3)));
+          const e = image_embeds.data;
+          let normSq = 0; for (let i = 0; i < e.length; i++) normSq += e[i] * e[i];
+          const invN = 1 / (Math.sqrt(normSq) || 1);
+          const lg = new Float64Array(tv.length); let m = -Infinity;
+          for (let k = 0; k < tv.length; k++) {
+            const t = tv[k]; let dot = 0;
+            for (let i = 0; i < t.length; i++) dot += t[i] * e[i];
+            const val = 100 * dot * invN; lg[k] = val; if (val > m) m = val;
+          }
+          let sum = 0; const ex = new Float64Array(tv.length);
+          for (let k = 0; k < tv.length; k++) { ex[k] = Math.exp(lg[k] - m); sum += ex[k]; }
+          return LABELS.map((l, i) => ({ label: l[0], score: ex[i] / sum })).sort((a, b) => b.score - a.score);
+        };
+        const o = await fast(new Uint8Array(224 * 224 * 3).fill(128));
+        if (!Array.isArray(o) || o.length !== LABELS.length || !Number.isFinite(o[0].score)) throw new Error("hasil uji tidak valid");
+        return { fn: rgb => fast(rgb), mode: "cepat" };
+      } catch (e) { console.warn("Mode cepat gagal, memakai pipeline standar:", e); }
+      const pl = await T.pipeline("zero-shot-image-classification", id);
+      return { fn: (rgb, t, o) => pl(new T.RawImage(rgb, 224, 224, 3), t, o), mode: "standar" };
+    }
+
+    /* ---------- PERCEPATAN: WebGPU + Multi-Worker Pool + Zero-Copy 224x224 RGB ---------- */
+    function clipWorkerMain(T) {
+      T.env.allowLocalModels = false;
+      const id = "Xenova/clip-vit-base-patch32";
+      let LABELS = [], tv = null, clip = null;
+
+      function rotRgb224(src, deg) {
+        const N = 224, dst = new Uint8Array(N * N * 3);
+        if (deg === 90) {
+          for (let y = 0; y < N; y++) {
+            const row = y * N, dx = N - 1 - y;
+            for (let x = 0; x < N; x++) {
+              const si = (row + x) * 3, di = (x * N + dx) * 3;
+              dst[di] = src[si]; dst[di + 1] = src[si + 1]; dst[di + 2] = src[si + 2];
+            }
+          }
+        } else {
+          for (let y = 0; y < N; y++) {
+            const row = y * N;
+            for (let x = 0; x < N; x++) {
+              const si = (row + x) * 3, di = ((N - 1 - x) * N + y) * 3;
+              dst[di] = src[si]; dst[di + 1] = src[si + 1]; dst[di + 2] = src[si + 2];
+            }
+          }
+        }
+        return dst;
+      }
+
+      async function scoreEmbeds(vm, proc, rgb) {
+        const { image_embeds } = await vm(await proc(new T.RawImage(rgb, 224, 224, 3)));
+        const e = image_embeds.data;
+        if (e instanceof Uint16Array) throw new Error("fp16 uint16 output tidak didukung");
+        let normSq = 0;
+        for (let i = 0; i < e.length; i++) normSq += e[i] * e[i];
+        const invN = 1 / (Math.sqrt(normSq) || 1);
+        const lg = new Float64Array(tv.length);
+        let m = -Infinity;
+        for (let k = 0; k < tv.length; k++) {
+          const t = tv[k];
+          let dot = 0;
+          for (let i = 0; i < t.length; i++) dot += t[i] * e[i];
+          const val = 100 * dot * invN;
+          lg[k] = val;
+          if (val > m) m = val;
+        }
+        let sum = 0;
+        const ex = new Float64Array(tv.length);
+        for (let k = 0; k < tv.length; k++) { ex[k] = Math.exp(lg[k] - m); sum += ex[k]; }
+        return LABELS.map((l, i) => ({ label: l[0], score: ex[i] / sum })).sort((a, b) => b.score - a.score);
+      }
+
+      async function init(cfg) {
+        LABELS = cfg.labels;
+        tv = cfg.tv || null;
         try {
-          const out = await clip(u, texts, { hypothesis_template: "{}" });
+          if (T.env && T.env.backends && T.env.backends.onnx && T.env.backends.onnx.wasm) {
+            T.env.backends.onnx.wasm.numThreads = cfg.wasmThreads || 1;
+          }
+        } catch {}
+
+        try {
+          if (!tv) {
+            const tok = await T.AutoTokenizer.from_pretrained(id);
+            const tm = await T.CLIPTextModelWithProjection.from_pretrained(id);
+            const { text_embeds } = await tm(tok(LABELS.map(l => l[0]), { padding: true, truncation: true }));
+            const D = text_embeds.dims[1], raw = Array.from(text_embeds.data);
+            tv = [];
+            for (let i = 0; i < LABELS.length; i++) {
+              const v = raw.slice(i * D, (i + 1) * D), n = Math.hypot(...v) || 1;
+              tv.push(v.map(x => x / n));
+            }
+            try { if (tm.dispose) await tm.dispose(); } catch {}
+          }
+
+          const proc = await T.AutoProcessor.from_pretrained(id);
+          const testRgb = new Uint8Array(224 * 224 * 3).fill(128);
+
+          if (cfg.useWebGPU && typeof navigator !== "undefined" && navigator.gpu) {
+            try {
+              const adapter = await navigator.gpu.requestAdapter();
+              if (adapter) {
+                const hasF16 = !!(adapter.features && adapter.features.has("shader-f16"));
+                const dtype = hasF16 ? "fp16" : "fp32";
+                const vmGpu = await T.CLIPVisionModelWithProjection.from_pretrained(id, { device: "webgpu", dtype });
+                try {
+                  const o = await scoreEmbeds(vmGpu, proc, testRgb);
+                  if (Array.isArray(o) && o.length === LABELS.length && o.every(x => Number.isFinite(x.score)) && (o[0].score - o[o.length - 1].score) > 0.005) {
+                    clip = rgb => scoreEmbeds(vmGpu, proc, rgb);
+                    return { mode: "WebGPU " + dtype, tv, usedWebGPU: true };
+                  }
+                } catch {}
+                try { if (vmGpu.dispose) await vmGpu.dispose(); } catch {}
+              }
+            } catch {}
+          }
+
+          const vm = await T.CLIPVisionModelWithProjection.from_pretrained(id);
+          const o = await scoreEmbeds(vm, proc, testRgb);
+          if (!Array.isArray(o) || o.length !== LABELS.length || !Number.isFinite(o[0].score)) throw new Error("hasil uji tidak valid");
+          clip = rgb => scoreEmbeds(vm, proc, rgb);
+          return { mode: "cepat", tv, usedWebGPU: false };
+        } catch {}
+
+        const pl = await T.pipeline("zero-shot-image-classification", id);
+        clip = (rgb, t, o) => pl(new T.RawImage(rgb, 224, 224, 3), t, o);
+        return { mode: "standar", tv: null, usedWebGPU: false };
+      }
+
+      async function classify(rgb) {
+        const texts = LABELS.map(l => l[0]);
+        const run = async pixels => {
+          const out = await clip(pixels, texts, { hypothesis_template: "{}" });
           let okSum = 0, badSum = 0, topOk = null;
           for (const it of out) {
             const L = LABELS.find(l => l[0] === it.label); if (!L) continue;
@@ -2980,184 +3317,175 @@
           const top = out[0], L = LABELS.find(l => l[0] === top.label); if (!L) return null;
           if (okSum >= 0.50 && topOk) return { status: "Sesuai", label: topOk.label, score: okSum, okSum, badSum };
           return { status: L[1], label: L[2], score: top.score, okSum, badSum };
-        } finally { URL.revokeObjectURL(u); }
-      };
-      let best = await run(blob);
-      if (best && best.status === "Tidak Sesuai" && !(best.label === "FOTO UANG" && best.score >= 0.55)) {
-        for (const deg of [90, 270]) {
-          const alt = await run(await rotatedBlob(bmp, deg));
-          if (alt && (alt.status === "Sesuai" || alt.okSum > best.okSum)) { best = alt; if (alt.status === "Sesuai") break; }
-        }
-      }
-      return best;
-    }
-    async function loadClip() {
-      const T = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2");
-      const id = "Xenova/clip-vit-base-patch32";
-      try {
-        const tok = await T.AutoTokenizer.from_pretrained(id), tm = await T.CLIPTextModelWithProjection.from_pretrained(id);
-        const proc = await T.AutoProcessor.from_pretrained(id), vm = await T.CLIPVisionModelWithProjection.from_pretrained(id);
-        const { text_embeds } = await tm(tok(LABELS.map(l => l[0]), { padding: true, truncation: true }));
-        const D = text_embeds.dims[1], raw = Array.from(text_embeds.data), tv = [];
-        for (let i = 0; i < LABELS.length; i++) { const v = raw.slice(i * D, (i + 1) * D), n = Math.hypot(...v); tv.push(v.map(x => x / n)); }
-        const fast = async u => {
-          const { image_embeds } = await vm(await proc(await T.RawImage.read(u)));
-          const e = Array.from(image_embeds.data), n = Math.hypot(...e);
-          const lg = tv.map(t => 100 * t.reduce((a, x, i) => a + x * e[i] / n, 0));
-          const m = Math.max(...lg), ex = lg.map(x => Math.exp(x - m)), sum = ex.reduce((a, b) => a + b, 0);
-          return LABELS.map((l, i) => ({ label: l[0], score: ex[i] / sum })).sort((a, b) => b.score - a.score);
         };
-        const c = document.createElement("canvas"); c.width = c.height = 64;
-        const x = c.getContext("2d"); x.fillStyle = "#888"; x.fillRect(0, 0, 64, 64);
-        const tu = URL.createObjectURL(await new Promise(r => c.toBlob(r)));
-        try { const o = await fast(tu); if (!Array.isArray(o) || o.length !== LABELS.length || !isFinite(o[0].score)) throw new Error("hasil uji tidak valid"); } finally { URL.revokeObjectURL(tu); }
-        return { fn: u => fast(u), mode: "cepat" };
-      } catch (e) { console.warn("Mode cepat gagal, memakai pipeline standar:", e); }
-      const pl = await T.pipeline("zero-shot-image-classification", id);
-      return { fn: (u, t, o) => pl(u, t, o), mode: "standar" };
-    }
-
-    /* ---------- PERCEPATAN: model AI di beberapa Web Worker ---------- */
-    function clipWorkerMain(T) {
-      T.env.allowLocalModels = false;
-      const id = "Xenova/clip-vit-base-patch32";
-      let LABELS = [], clip = null;
-      async function init(labels) {
-        LABELS = labels;
-        try {
-          const tok = await T.AutoTokenizer.from_pretrained(id);
-          const tm = await T.CLIPTextModelWithProjection.from_pretrained(id);
-          const proc = await T.AutoProcessor.from_pretrained(id);
-          const vm = await T.CLIPVisionModelWithProjection.from_pretrained(id);
-          const { text_embeds } = await tm(tok(LABELS.map(l => l[0]), { padding: true, truncation: true }));
-          const D = text_embeds.dims[1], raw = Array.from(text_embeds.data), tv = [];
-          for (let i = 0; i < LABELS.length; i++) { const v = raw.slice(i * D, (i + 1) * D), n = Math.hypot(...v); tv.push(v.map(x => x / n)); }
-          const fast = async u => {
-            const { image_embeds } = await vm(await proc(await T.RawImage.read(u)));
-            const e = Array.from(image_embeds.data), n = Math.hypot(...e);
-            const lg = tv.map(t => 100 * t.reduce((a, x, i) => a + x * e[i] / n, 0));
-            const m = Math.max(...lg), ex = lg.map(x => Math.exp(x - m)), sum = ex.reduce((a, b) => a + b, 0);
-            return LABELS.map((l, i) => ({ label: l[0], score: ex[i] / sum })).sort((a, b) => b.score - a.score);
-          };
-          const c = new OffscreenCanvas(64, 64), x = c.getContext("2d");
-          x.fillStyle = "#888"; x.fillRect(0, 0, 64, 64);
-          const tu = URL.createObjectURL(await c.convertToBlob());
-          try { const o = await fast(tu); if (!Array.isArray(o) || o.length !== LABELS.length || !isFinite(o[0].score)) throw new Error("hasil uji tidak valid"); } finally { URL.revokeObjectURL(tu); }
-          clip = fast;
-          return "cepat";
-        } catch (e) { /* lanjut ke pipeline standar */ }
-        const pl = await T.pipeline("zero-shot-image-classification", id);
-        clip = (u, t, o) => pl(u, t, o);
-        return "standar";
-      }
-      async function rotated(bmp, deg) {
-        const swap = deg === 90 || deg === 270;
-        const c = new OffscreenCanvas(swap ? bmp.height : bmp.width, swap ? bmp.width : bmp.height);
-        const ctx = c.getContext("2d");
-        ctx.translate(c.width / 2, c.height / 2); ctx.rotate(deg * Math.PI / 180); ctx.drawImage(bmp, -bmp.width / 2, -bmp.height / 2);
-        return c.convertToBlob({ type: "image/jpeg", quality: 0.9 });
-      }
-      async function classify(bmp, blob) {
-        const texts = LABELS.map(l => l[0]);
-        const run = async b => {
-          const u = URL.createObjectURL(b);
-          try {
-            const out = await clip(u, texts, { hypothesis_template: "{}" });
-            let okSum = 0, badSum = 0, topOk = null;
-            for (const it of out) {
-              const L = LABELS.find(l => l[0] === it.label); if (!L) continue;
-              if (L[1] === "Sesuai") { okSum += it.score; if (!topOk) topOk = { label: L[2], score: it.score }; } else badSum += it.score;
-            }
-            const top = out[0], L = LABELS.find(l => l[0] === top.label); if (!L) return null;
-            if (okSum >= 0.50 && topOk) return { status: "Sesuai", label: topOk.label, score: okSum, okSum, badSum };
-            return { status: L[1], label: L[2], score: top.score, okSum, badSum };
-          } finally { URL.revokeObjectURL(u); }
-        };
-        let best = await run(blob);
+        let best = await run(rgb);
         if (best && best.status === "Tidak Sesuai" && !(best.label === "FOTO UANG" && best.score >= 0.55)) {
           for (const deg of [90, 270]) {
-            const alt = await run(await rotated(bmp, deg));
+            const alt = await run(rotRgb224(rgb, deg));
             if (alt && (alt.status === "Sesuai" || alt.okSum > best.okSum)) { best = alt; if (alt.status === "Sesuai") break; }
           }
         }
         return best;
       }
+
       self.onmessage = async e => {
         const m = e.data;
         if (m.t === "init") {
-          try { self.postMessage({ t: "ready", mode: await init(m.labels) }); }
-          catch (err) { self.postMessage({ t: "error", msg: String((err && err.message) || err) }); }
+          try {
+            const r = await init(m.cfg);
+            self.postMessage({ t: "ready", mode: r.mode, tv: r.tv, usedWebGPU: r.usedWebGPU });
+          } catch (err) {
+            self.postMessage({ t: "error", msg: String((err && err.message) || err) });
+          }
         } else if (m.t === "job") {
           try {
-            const best = await classify(m.bmp, m.blob);
-            try { m.bmp.close(); } catch (_) {}
+            const best = await classify(m.rgb);
             self.postMessage({ t: "done", id: m.id, best });
-          } catch (err) { self.postMessage({ t: "done", id: m.id, err: String((err && err.message) || err) }); }
+          } catch (err) {
+            self.postMessage({ t: "done", id: m.id, err: String((err && err.message) || err) });
+          }
         }
       };
     }
 
-    async function createClipPool(n) {
+    async function createClipPool(n, allowWebGPU) {
       const src = 'import * as T from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2";\n(' + clipWorkerMain.toString() + ")(T);";
       const url = URL.createObjectURL(new Blob([src], { type: "text/javascript" }));
       const alive = [], free = [], queue = [], jobs = new Map();
-      let nid = 1, mode = "";
+      let nid = 1, mode = "", usedWebGPU = false;
+
       const dropWorker = (w, err) => {
         const a = alive.indexOf(w); if (a >= 0) alive.splice(a, 1);
         const f = free.indexOf(w); if (f >= 0) free.splice(f, 1);
         for (const [id, e] of jobs) if (e.w === w) { jobs.delete(id); e.j.no(err); }
-        if (!alive.length) while (queue.length) queue.shift().no(err);
+        if (!alive.length) {
+          cachedAI = null;
+          while (queue.length) queue.shift().no(err);
+        }
       };
+
       const pump = () => {
         while (free.length && queue.length) {
           const w = free.pop(), j = queue.shift();
           jobs.set(j.id, { j, w });
-          try { w.postMessage({ t: "job", id: j.id, bmp: j.bmp, blob: j.blob }, [j.bmp]); }
+          try { w.postMessage({ t: "job", id: j.id, rgb: j.rgb }, [j.rgb.buffer]); }
           catch (err) { jobs.delete(j.id); free.push(w); j.no(err); }
         }
       };
-      const start = () => new Promise((ok, no) => {
+
+      const start = cfg => new Promise((ok, no) => {
         const w = new Worker(url, { type: "module" });
         let ready = false;
         const timer = setTimeout(() => { w.terminate(); no(new Error("worker timeout")); }, 240000);
         w.onmessage = e => {
           const m = e.data;
-          if (m.t === "ready") { ready = true; clearTimeout(timer); mode = m.mode; alive.push(w); free.push(w); ok(w); pump(); }
-          else if (m.t === "error") { clearTimeout(timer); w.terminate(); no(new Error(m.msg)); }
-          else if (m.t === "done") {
+          if (m.t === "ready") {
+            ready = true; clearTimeout(timer);
+            mode = m.mode; usedWebGPU = !!m.usedWebGPU;
+            alive.push(w); free.push(w);
+            ok(m); pump();
+          } else if (m.t === "error") {
+            clearTimeout(timer); w.terminate(); no(new Error(m.msg));
+          } else if (m.t === "done") {
             const e2 = jobs.get(m.id); jobs.delete(m.id); free.push(w);
             if (e2) { if (m.err) e2.j.no(new Error(m.err)); else e2.j.ok(m.best); }
             pump();
           }
         };
-        w.onerror = ev => { const err = new Error(ev.message || "worker error"); if (!ready) { clearTimeout(timer); no(err); } else dropWorker(w, err); };
-        w.postMessage({ t: "init", labels: LABELS });
+        w.onerror = ev => {
+          const err = new Error(ev.message || "worker error");
+          if (!ready) { clearTimeout(timer); no(err); } else dropWorker(w, err);
+        };
+        w.postMessage({ t: "init", cfg });
       });
-      try { await start(); } catch (e) { URL.revokeObjectURL(url); throw e; }
-      await Promise.allSettled(Array.from({ length: n - 1 }, () => start()));
+
+      let first;
+      try {
+        first = await start({ labels: LABELS, tv: null, useWebGPU: allowWebGPU, wasmThreads: 1 });
+      } catch (e) {
+        URL.revokeObjectURL(url);
+        throw e;
+      }
+
+      if (!first.usedWebGPU && n > 1) {
+        await Promise.allSettled(
+          Array.from({ length: n - 1 }, () => start({ labels: LABELS, tv: first.tv, useWebGPU: false, wasmThreads: 1 }))
+        );
+      }
+
       return {
-        size: alive.length, mode,
-        run: (bmp, blob) => new Promise((ok, no) => {
+        size: alive.length,
+        mode: first.usedWebGPU ? mode : `paralel ×${alive.length} · ${mode}`,
+        usedWebGPU: first.usedWebGPU,
+        isAlive: () => alive.length > 0,
+        run: rgb => new Promise((ok, no) => {
           if (!alive.length) { no(new Error("tidak ada worker aktif")); return; }
-          queue.push({ id: nid++, bmp, blob, ok, no }); pump();
+          queue.push({ id: nid++, rgb, ok, no }); pump();
         }),
-        close() { alive.slice().forEach(w => w.terminate()); URL.revokeObjectURL(url); }
+        close() { alive.slice().forEach(w => w.terminate()); alive.length = 0; URL.revokeObjectURL(url); }
       };
     }
 
-    async function loadAI() {
-      const hc = navigator.hardwareConcurrency || 4, n = Math.max(1, Math.min(3, hc - 1));
-      if (typeof Worker !== "undefined" && typeof OffscreenCanvas !== "undefined") {
+    async function loadAI(totalPhotos = 0) {
+      if (cachedAI && cachedAI.isAlive()) return cachedAI;
+      cachedAI = null;
+
+      let allowWebGPU = false;
+      try {
+        if (typeof navigator !== "undefined" && navigator.gpu) {
+          const ad = await navigator.gpu.requestAdapter();
+          if (ad) {
+            const hasF16 = !!(ad.features && ad.features.has("shader-f16"));
+            allowWebGPU = hasF16 || totalPhotos >= 40;
+          }
+        }
+      } catch {}
+
+      const hc = navigator.hardwareConcurrency || 4;
+      const n = Math.max(1, Math.min(4, hc - 1));
+      if (typeof Worker !== "undefined") {
         try {
-          const pool = await createClipPool(n);
-          return { classify: (bmp, blob) => pool.run(bmp, blob), lanes: pool.size + 1, mode: `paralel ×${pool.size} · ${pool.mode}`, close: () => pool.close() };
+          const pool = await createClipPool(n, allowWebGPU);
+          cachedAI = {
+            classify: rgb => pool.run(rgb),
+            mode: pool.mode,
+            usedWebGPU: pool.usedWebGPU,
+            size: pool.size,
+            isAlive: () => pool.isAlive(),
+            close: () => pool.close()
+          };
+          return cachedAI;
         } catch (e) { console.warn("Mode paralel gagal, memakai halaman utama:", e); }
       }
       const L = await loadClip();
       let chain = Promise.resolve();
-      const classify = (bmp, blob) => { const p = chain.then(() => classifyWithRotation(L.fn, bmp, blob)); chain = p.catch(() => {}); return p; };
-      return { classify, lanes: 2, mode: L.mode, close() {} };
+      const classify = rgb => { const p = chain.then(() => classifyWithRotation(L.fn, rgb)); chain = p.catch(() => {}); return p; };
+      cachedAI = { classify, mode: L.mode, usedWebGPU: false, size: 1, isAlive: () => true, close() {} };
+      return cachedAI;
     }
+
+    async function loadOcrScheduler() {
+      if (cachedOcr) return cachedOcr;
+      const hc = navigator.hardwareConcurrency || 4;
+      const nOcr = Math.max(1, Math.min(2, Math.floor(hc / 2)));
+      const sched = Tesseract.createScheduler();
+      const settled = await Promise.allSettled(
+        Array.from({ length: nOcr }, () => Tesseract.createWorker("eng"))
+      );
+      let added = 0;
+      for (const s of settled) {
+        if (s.status === "fulfilled" && s.value) { sched.addWorker(s.value); added++; }
+      }
+      if (!added) throw new Error("Tidak ada OCR worker yang berhasil dimuat");
+      cachedOcr = sched;
+      cachedOcrWorkers = added;
+      return cachedOcr;
+    }
+
+    window.addEventListener("beforeunload", () => {
+      try { if (cachedAI) cachedAI.close(); } catch {}
+      try { if (cachedOcr) cachedOcr.terminate(); } catch {}
+    });
 
     async function runLanes({ total, lanes, task, isStopped, onFlush, onProgress }) {
       const out = new Array(total);
@@ -3167,16 +3495,19 @@
         while (!isStopped()) {
           const i = next++;
           if (i >= total) break;
-          out[i] = await task(i);
+          const r = await task(i);
+          if (!r) continue;
+          out[i] = r;
           finished++;
-          while (out[flushed]) { onFlush(out[flushed], flushed); flushed++; }
+          while (flushed < total && out[flushed]) { onFlush(out[flushed], flushed); flushed++; }
           onProgress(finished, Math.round((Date.now() - t0) / finished * (total - finished) / 1000));
         }
       };
-      await Promise.all(Array.from({ length: lanes }, lane));
+      await Promise.all(Array.from({ length: Math.min(lanes, Math.max(1, total)) }, lane));
+      for (let i = flushed; i < total; i++) if (out[i]) onFlush(out[i], i);
     }
 
-    /* ---------- Verdict ---------- */
+    /* ---------- Verdict & Fast Duplicate Detection ---------- */
     function verdict(r) {
       if (r.failed) return;
       const hard = [], warn = [];
@@ -3205,24 +3536,45 @@
       r.status = hard.length ? "TIDAK VALID" : warn.length ? "PERLU CEK" : "VALID";
       r.reason = [...hard, ...warn].join(" | ");
     }
+
     function findDups(list) {
+      const changed = [];
       if (!isOn("t_ham")) {
-        for (const a of list) {
+        for (let i = 0; i < list.length; i++) {
+          const a = list[i];
+          const prevDup = a.dup, prevSt = a.statusDuplikat;
           a.dup = "";
           if (!a._hasSrcDupStatus) a.statusDuplikat = "-";
+          if (a.dup !== prevDup || a.statusDuplikat !== prevSt) changed.push(i);
         }
-        return;
+        return changed;
       }
-      const th = +$("ham").value, idx = list.filter(r => r.hash);
-      for (const a of list) {
+      const th = +$("ham").value;
+      const idxPos = [];
+      for (let i = 0; i < list.length; i++) {
+        const a = list[i];
+        a._prevDup = a.dup;
+        a._prevStDup = a.statusDuplikat;
         a.dup = "";
         if (!a._hasSrcDupStatus) a.statusDuplikat = a.failed ? "-" : "Unik";
+        if (a.hash) idxPos.push(i);
       }
-      for (const a of idx) {
+      const m = idxPos.length;
+      const his = new Uint32Array(m), los = new Uint32Array(m);
+      for (let p = 0; p < m; p++) {
+        const h = list[idxPos[p]].hash;
+        his[p] = h[0]; los[p] = h[1];
+      }
+      for (let p = 0; p < m; p++) {
+        const a = list[idxPos[p]], ah = his[p], al = los[p], ak = a.key;
         const refs = [];
-        for (const b of idx) {
-          if (a === b || a.key === b.key) continue;
-          if (pop(a.hash[0] ^ b.hash[0]) + pop(a.hash[1] ^ b.hash[1]) <= th) refs.push(b.kontrak || b.url.slice(-12));
+        for (let q = 0; q < m; q++) {
+          if (p === q) continue;
+          if (pop(ah ^ his[q]) + pop(al ^ los[q]) <= th) {
+            const b = list[idxPos[q]];
+            if (ak === b.key) continue;
+            refs.push(b.kontrak || b.url.slice(-12));
+          }
         }
         a.dup = refs.slice(0, 3).join(", ") + (refs.length > 3 ? ` (+${refs.length - 3})` : "");
         if (refs.length) {
@@ -3233,16 +3585,71 @@
           a.statusDuplikat = "Unik";
         }
       }
+      for (let i = 0; i < list.length; i++) {
+        const a = list[i];
+        if (a.dup !== a._prevDup || a.statusDuplikat !== a._prevStDup) changed.push(i);
+        delete a._prevDup; delete a._prevStDup;
+      }
+      return changed;
     }
 
-    /* ---------- Proses satu foto ---------- */
-    async function processRow(r, ocr, classify, pre) {
+    /* ---------- Proses satu foto (dedup URL + paralel OCR & AI) ---------- */
+    async function analyzeUrlOnce(url, dlSem, ocr, classify, signal, isRetry) {
+      const got = await dlSem(() => getPhoto(url, signal, isRetry));
+      if (!got || got.err) return got || { err: "fail" };
+
+      const { bmp } = got;
+      const th = thumb(bmp);
+      const hash = isOn("t_ham") ? dhash(bmp) : null;
+      const q = checkImageQuality(bmp);
+      const bad = q.bad;
+      const needAi = !!classify && (!bad || bad === "FOTO TERLALU TERANG / TIDAK JELAS");
+      const rgb224 = needAi ? extractClipRgb224(bmp) : null;
+      const stampCanvas = ocr ? cropCanvas(bmp) : null;
+      try { bmp.close(); } catch {}
+
+      const ocrTask = stampCanvas
+        ? ocr.addJob("recognize", stampCanvas).then(({ data: { text } }) => {
+            const clean = text.replace(/\n+/g, " ").trim();
+            const sd = stampDate(clean);
+            const g = stampCoords(clean);
+            return { ocr: clean, stampDate: sd, gps: g ? g[0].toFixed(6) + ", " + g[1].toFixed(6) : "" };
+          }).catch(() => ({ ocr: "", stampDate: "", gps: "" }))
+        : Promise.resolve({ ocr: "", stampDate: "", gps: "" });
+
+      const aiTask = rgb224
+        ? classify(rgb224).catch(e => { console.warn("AI error:", e); return null; })
+        : Promise.resolve(undefined);
+
+      const [ocrRes, best] = await Promise.all([ocrTask, aiTask]);
+      let ai = "", aiStatus = "", aiScore = "", aiErr = false;
+      const setBad = () => { aiStatus = "Tidak Sesuai"; ai = bad; aiScore = "100.0%"; };
+      const setBest = b => { aiStatus = b.status; ai = b.label; aiScore = (b.score * 100).toFixed(1) + "%"; };
+
+      if (bad && bad !== "FOTO TERLALU TERANG / TIDAK JELAS") setBad();
+      else if (classify) {
+        if (best && best.status === "Sesuai") setBest(best);
+        else if (bad) setBad();
+        else if (best) setBest(best);
+        else aiErr = true;
+      } else if (bad) setBad();
+
+      return {
+        thumb: th, hash,
+        ocr: ocrRes.ocr, stampDate: ocrRes.stampDate, gps: ocrRes.gps,
+        colorVar: q.colorVar, detailScore: q.detailScore,
+        ai, aiStatus, aiScore, aiErr,
+        jenisFoto: inferJenisFoto(bad, ai, q.detailScore)
+      };
+    }
+
+    async function processRow(r, { dlSem, ocr, classify, signal, isRetry, urlCache, urlInflight }) {
       const res = {
         ...r,
         jenisFoto: r.jenisFoto || "",
         skorVariasiWarna: hasVal(r.skorVariasiWarna) ? r.skorVariasiWarna : "",
         skorDetailObjek: hasVal(r.skorDetailObjek) ? r.skorDetailObjek : "",
-        statusDuplikat: r.statusDuplikat || "",
+        statusDuplikat: r.statusDuplikat || (!r._hasSrcDupStatus && !isOn("t_ham") ? "-" : ""),
         status: "", reason: "", urlDate: "", stampDate: "", gps: "", ai: "", aiStatus: "", aiScore: "", ocr: "", hash: null, thumb: "", dup: "", failed: false
       };
       const fail = (m, is404 = false) => {
@@ -3256,39 +3663,42 @@
       try { res.urlDate = new URL(r.url).searchParams.get("date") || ""; } catch { return fail("URL tidak valid"); }
       if (!res.tgl && res.urlDate) res.tgl = res.urlDate;
 
-      let got = pre ? await pre : null;
-      if (!got || (got.err && got.err !== "404")) got = await getPhoto(r.url);
-      if (!got || got.err) {
-        const is404 = !!(got && got.err === "404");
+      const cacheKey = r.url.trim();
+      let info = urlCache && urlCache.get(cacheKey);
+      if (!info) {
+        let p = urlInflight && urlInflight.get(cacheKey);
+        if (!p) {
+          p = analyzeUrlOnce(r.url, dlSem, ocr, classify, signal, isRetry).then(out => {
+            if (urlInflight) urlInflight.delete(cacheKey);
+            if (out && !out.err && urlCache) urlCache.set(cacheKey, out);
+            return out;
+          }, err => {
+            if (urlInflight) urlInflight.delete(cacheKey);
+            throw err;
+          });
+          if (urlInflight) urlInflight.set(cacheKey, p);
+        }
+        info = await p;
+      }
+
+      if (!info || info.err) {
+        if (info && info.err === "abort") return null;
+        const is404 = !!(info && info.err === "404");
         return fail(is404 ? "Foto tidak ditemukan (404)" : "Foto tidak bisa dimuat (timeout / CORS / proxy gagal).", is404);
       }
 
-      const { bmp, blob } = got;
-      res.thumb = thumb(bmp);
-      if (isOn("t_ham")) res.hash = dhash(bmp);
-      if (ocr) {
-        try { const { data: { text } } = await ocr.recognize(cropCanvas(bmp)); res.ocr = text.replace(/\n+/g, " ").trim(); } catch {}
-        res.stampDate = stampDate(res.ocr);
-        const g = stampCoords(res.ocr);
-        res.gps = g ? g[0].toFixed(6) + ", " + g[1].toFixed(6) : "";
-      }
-      const q = checkImageQuality(bmp);
-      const bad = q.bad;
-      if (!res._hasSrcVarWarna) res.skorVariasiWarna = q.colorVar;
-      if (!res._hasSrcDetailObj) res.skorDetailObjek = q.detailScore;
-      const setBad = () => { res.aiStatus = "Tidak Sesuai"; res.ai = bad; res.aiScore = "100.0%"; };
-      const setBest = b => { res.aiStatus = b.status; res.ai = b.label; res.aiScore = (b.score * 100).toFixed(1) + "%"; };
-      if (bad && bad !== "FOTO TERLALU TERANG / TIDAK JELAS") setBad();
-      else if (classify) {
-        let best = null;
-        try { best = await classify(bmp, blob); } catch (e) { console.warn("AI error:", e); }
-        if (best && best.status === "Sesuai") setBest(best);
-        else if (bad) setBad();
-        else if (best) setBest(best);
-        else res.aiErr = true;
-      } else if (bad) setBad();
-      if (!res._hasSrcJenis) res.jenisFoto = inferJenisFoto(bad, res.ai, q.detailScore);
-      try { bmp.close(); } catch {}
+      res.thumb = info.thumb;
+      res.hash = info.hash;
+      res.ocr = info.ocr;
+      res.stampDate = info.stampDate;
+      res.gps = info.gps;
+      res.ai = info.ai;
+      res.aiStatus = info.aiStatus;
+      res.aiScore = info.aiScore;
+      if (info.aiErr) res.aiErr = true;
+      if (!res._hasSrcVarWarna) res.skorVariasiWarna = info.colorVar;
+      if (!res._hasSrcDetailObj) res.skorDetailObjek = info.detailScore;
+      if (!res._hasSrcJenis) res.jenisFoto = info.jenisFoto;
       return res;
     }
 
@@ -3634,9 +4044,42 @@
         $("namaFilterFoto").innerHTML = `<option value="">Semua Nama Outlet</option>` + Object.keys(nc).sort().map(n => `<option value="${esc(n)}"${n === cur ? " selected" : ""}>${esc(n)} (${nc[n]})</option>`).join("");
       }
     }
-    function summary() {
-      const c = s => results.filter(r => r.status === s).length;
-      const cv = c("VALID"), cc = c("PERLU CEK"), cx = c("TIDAK VALID"), cf = c("GAGAL DOWNLOAD");
+
+    let _uiRaf = 0, _pendingRows = [], _lastBreakAt = 0, _lastShownAt = 0;
+
+    function flushPendingRows() {
+      if (!_pendingRows.length) return;
+      const tb = $("body"); if (!tb) { _pendingRows.length = 0; return; }
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < _pendingRows.length; i++) {
+        const { r, idx } = _pendingRows[i];
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-blue-50/50 dark:hover:bg-slate-800/60 transition";
+        fill(tr, r, idx);
+        frag.appendChild(tr);
+      }
+      _pendingRows.length = 0;
+      tb.appendChild(frag);
+    }
+
+    function scheduleUiFlush() {
+      if (_uiRaf) return;
+      _uiRaf = requestAnimationFrame(() => {
+        _uiRaf = 0;
+        flushPendingRows();
+        summary(false);
+      });
+    }
+
+    function summary(forceBreak = true) {
+      let cv = 0, cc = 0, cx = 0, cf = 0;
+      for (let i = 0; i < results.length; i++) {
+        const s = results[i].status;
+        if (s === "VALID") cv++;
+        else if (s === "PERLU CEK") cc++;
+        else if (s === "TIDAK VALID") cx++;
+        else if (s === "GAGAL DOWNLOAD") cf++;
+      }
       const tt = results.length || 1, pc = n => (n / tt * 100).toFixed(1) + "%";
       if ($("badgeFoto")) $("badgeFoto").textContent = results.length;
       if ($("nT")) $("nT").textContent = results.length;
@@ -3647,9 +4090,22 @@
       if ($("exp2")) $("exp2").disabled = !results.length;
       if ($("pb")) $("pb").style.width = (TOTAL ? Math.min(100, results.length / TOTAL * 100) : 0) + "%";
       if (results.length) { if ($("emptyFoto")) $("emptyFoto").classList.add("hidden"); if ($("fotoContent")) $("fotoContent").classList.remove("hidden"); }
-      shown();
-      if (results.length % 10 === 0 || (TOTAL && results.length >= TOTAL)) renderBreak();
+
+      const now = Date.now();
+      if ($("shown")) {
+        if (!FILT && !WIL_FILT && !KODE_FILT && !NAMA_FILT && !QRY) {
+          $("shown").textContent = `Menampilkan ${results.length} dari ${results.length}`;
+        } else if (forceBreak || (now - _lastShownAt >= 300)) {
+          _lastShownAt = now;
+          shown();
+        }
+      }
+      if (forceBreak || (now - _lastBreakAt >= 1500)) {
+        _lastBreakAt = now;
+        renderBreak();
+      }
     }
+
     function resetKpiHighlight() {
       document.querySelectorAll(".kpi-foto").forEach((x, i) => {
         x.classList.toggle("border-blue-600", i === 0); x.classList.toggle("dark:border-[#FF9900]", i === 0);
@@ -3677,9 +4133,13 @@
       if ($("namaFilterFoto")) $("namaFilterFoto").value = "";
       resetKpiHighlight(); applyFotoFilters();
     });
-    on("stop", "click", () => { stopFlag = true; if ($("st")) $("st").textContent = "Menghentikan..."; });
+    on("stop", "click", () => {
+      stopFlag = true;
+      if (activeAbort) { try { activeAbort.abort(); } catch {} }
+      if ($("st")) $("st").textContent = "Menghentikan...";
+    });
 
-    /* ---------- Jalankan pemeriksaan ---------- */
+    /* ---------- Jalankan pemeriksaan (optimized pipeline) ---------- */
     on("go", "click", async () => {
       const pasted = ($("urls") ? $("urls").value : "").match(new RegExp(URL_RE.source, "g")) || [];
       const urlBuckets = new Map();
@@ -3706,7 +4166,12 @@
       if (!list.length) { notify(loadedFiles.length ? "Pilih Wilayah, Kode Outlet, atau Nama Outlet di Langkah 2 terlebih dahulu." : "Unggah file Excel, tempel URL, atau klik ✨ Muat Data Demo.", "warn"); return; }
 
       list = list.map((r, i) => ({ ...r, key: r.kontrak ? `${r.tgl}|${r.kontrak}|${r.idpic}` : "u" + i }));
-      results = []; stopFlag = false; TOTAL = list.length; FILT = ""; QRY = ""; WIL_FILT = ""; KODE_FILT = ""; NAMA_FILT = ""; if ($("wilFilterFoto")) $("wilFilterFoto").value = ""; if ($("kodeFilterFoto")) $("kodeFilterFoto").value = ""; if ($("namaFilterFoto")) $("namaFilterFoto").value = "";
+      results = []; stopFlag = false; TOTAL = list.length; FILT = ""; QRY = ""; WIL_FILT = ""; KODE_FILT = ""; NAMA_FILT = "";
+      _pendingRows.length = 0; _lastBreakAt = 0; _lastShownAt = 0;
+      if (_uiRaf) { cancelAnimationFrame(_uiRaf); _uiRaf = 0; }
+      if ($("wilFilterFoto")) $("wilFilterFoto").value = "";
+      if ($("kodeFilterFoto")) $("kodeFilterFoto").value = "";
+      if ($("namaFilterFoto")) $("namaFilterFoto").value = "";
       if ($("q")) $("q").value = "";
       if ($("body")) $("body").innerHTML = "";
       resetKpiHighlight();
@@ -3714,65 +4179,108 @@
       if ($("exp")) $("exp").classList.add("hidden");
       if ($("go")) $("go").disabled = true;
       if ($("stop")) $("stop").classList.remove("hidden");
-      summary();
+      summary(true);
 
+      activeAbort = new AbortController();
+      const signal = activeAbort.signal;
       preferred = null;
       if ($("st")) $("st").textContent = "Mengetes koneksi ke server foto...";
-      if (!(await canFetchAny(list.slice(0, 3).map(r => r.url)))) {
-        const diag = await diagnose(list[0].url);
-        notify("Diagnosa: " + diag + "\n\nSolusi: isi Custom Proxy URL di Langkah 3 atau jalankan local_server.py.", "bad");
+      if (!(await canFetchAny(list.slice(0, 3).map(r => r.url), signal))) {
+        if (!stopFlag) {
+          const diag = await diagnose(list[0].url);
+          notify("Diagnosa: " + diag + "\n\nSolusi: isi Custom Proxy URL di Langkah 3 atau jalankan local_server.py.", "bad");
+        }
         if ($("go")) $("go").disabled = false;
         if ($("stop")) $("stop").classList.add("hidden");
-        if ($("st")) $("st").textContent = "Koneksi gagal.";
+        if ($("st")) $("st").textContent = stopFlag ? "Dihentikan." : "Koneksi gagal.";
         return;
       }
 
       const needOcr = ["t_sx", "t_sy", "t_lat0", "t_lat1", "t_lon0", "t_lon1"].some(isOn);
-      let ocr = null;
-      if (needOcr) {
-        if ($("st")) $("st").textContent = `Terhubung via [${preferred}]. Memuat OCR...`;
-        try { ocr = await Tesseract.createWorker("eng"); } catch (e) { notify("OCR gagal dimuat: " + e.message, "warn"); }
-      }
+      if ($("st")) $("st").textContent = `Terhubung via [${preferred}]. Memuat ${cachedAI ? "engine siap pakai" : "model AI (±90 MB pertama kali)"}${needOcr ? " & OCR" : ""}...`;
+      const [ocrRes, aiRes] = await Promise.allSettled([
+        needOcr ? loadOcrScheduler() : Promise.resolve(null),
+        loadAI(list.length)
+      ]);
+      const ocr = ocrRes.status === "fulfilled" ? ocrRes.value : null;
+      if (needOcr && ocrRes.status === "rejected") notify("OCR gagal dimuat: " + ocrRes.reason.message, "warn");
+      const ai = aiRes.status === "fulfilled" ? aiRes.value : null;
+      if (aiRes.status === "rejected") notify("Model AI gagal dimuat, pemeriksaan isi foto dilewati: " + aiRes.reason.message, "warn");
+      if (ai && $("st")) $("st").textContent = `Model AI siap (${ai.mode})${ocr ? ` · OCR ×${cachedOcrWorkers}` : ""}.`;
 
-      if ($("st")) $("st").textContent = `Terhubung via [${preferred}]. Memuat model AI (±90 MB pertama kali)...`;
-      let ai = null;
-      try { ai = await loadAI(); if ($("st")) $("st").textContent = `Model AI siap (mode ${ai.mode}).`; }
-      catch (e) { notify("Model AI gagal dimuat, pemeriksaan isi foto dilewati: " + e.message, "warn"); }
       const classify = ai ? ai.classify : null;
+      const hasCustomProxy = !!($("proxy") && $("proxy").value.trim());
+      const dlConcurrency = hasCustomProxy ? 10 : 8;
+      const maxPrefetch = Math.max(12, dlConcurrency * 2);
+      const dlSem = createSemaphore(dlConcurrency);
+      const urlCache = new Map();
+      const urlInflight = new Map();
 
       await runLanes({
         total: list.length,
-        lanes: ai ? ai.lanes : 2,
-        task: async i => { const r = await processRow(list[i], ocr, classify); verdict(r); return r; },
+        lanes: maxPrefetch,
+        task: async i => {
+          const r = await processRow(list[i], { dlSem, ocr, classify, signal, isRetry: false, urlCache, urlInflight });
+          if (r) verdict(r);
+          return r;
+        },
         isStopped: () => stopFlag,
-        onFlush: r => { results.push(r); addRow(r, results.length - 1); },
+        onFlush: r => {
+          results.push(r);
+          _pendingRows.push({ r, idx: results.length - 1 });
+          scheduleUiFlush();
+        },
         onProgress: (n, eta) => {
-          summary();
-          if ($("st")) $("st").textContent = `Memeriksa ${n} / ${list.length}` + (ai ? ` · ${ai.lanes} jalur paralel` : "") + (eta ? ` · sisa ±${eta >= 60 ? Math.round(eta / 60) + " menit" : eta + " dtk"}` : "");
+          if ($("st")) $("st").textContent = `Memeriksa ${n} / ${list.length} · ${dlConcurrency} unduh paralel${ai ? ` · AI (${ai.mode})` : ""}` + (eta ? ` · sisa ±${eta >= 60 ? Math.round(eta / 60) + " menit" : eta + " dtk"}` : "");
         }
       });
 
-      /* 3 ronde cek ulang untuk GAGAL DOWNLOAD (404 dicoba ulang di ronde 1) */
+      if (_uiRaf) { cancelAnimationFrame(_uiRaf); _uiRaf = 0; }
+      flushPendingRows();
+      summary(true);
+
+      /* 3 ronde cek ulang paralel untuk GAGAL DOWNLOAD (404 dicoba ulang di ronde 1) */
       for (let round = 1; round <= 3 && !stopFlag; round++) {
         const idxs = [];
         results.forEach((r, i) => {
           if (r.status === "GAGAL DOWNLOAD" && r.reason !== "URL tidak valid" && (r.reason !== "Foto tidak ditemukan (404)" || round === 1)) idxs.push(i);
         });
         if (!idxs.length) break;
-        for (let k = 0; k < idxs.length && !stopFlag; k++) {
-          if ($("st")) $("st").textContent = `Cek ulang gagal download — ronde ${round}/3 (${k + 1} / ${idxs.length})`;
-          const r = await processRow(list[idxs[k]], ocr, classify);
-          verdict(r); results[idxs[k]] = r; updateRow(idxs[k], r); summary();
+        const retrySem = createSemaphore(Math.min(6, dlConcurrency));
+        await runLanes({
+          total: idxs.length,
+          lanes: Math.min(8, idxs.length),
+          task: async k => {
+            const origIdx = idxs[k];
+            const r = await processRow(list[origIdx], { dlSem: retrySem, ocr, classify, signal, isRetry: true, urlCache, urlInflight });
+            if (r) { verdict(r); return { origIdx, r }; }
+            return null;
+          },
+          isStopped: () => stopFlag,
+          onFlush: item => {
+            results[item.origIdx] = item.r;
+            updateRow(item.origIdx, item.r);
+          },
+          onProgress: n => {
+            summary(false);
+            if ($("st")) $("st").textContent = `Cek ulang gagal download — ronde ${round}/3 (${n} / ${idxs.length})`;
+          }
+        });
+        summary(true);
+      }
+
+      if (isOn("t_ham")) {
+        const changedIdxs = findDups(results);
+        for (const i of changedIdxs) {
+          verdict(results[i]);
+          updateRow(i, results[i]);
         }
       }
-      if (ai) ai.close();
-      if (ocr) await ocr.terminate();
-
-      findDups(results);
-      results.forEach(verdict);
-      rebuildFotoTable(); summary(); renderBreak();
+      summary(true);
+      renderBreak();
       try { buildHistory(); } catch (e) { notify("Analisis history gagal: " + e.message, "warn"); }
 
+      activeAbort = null;
       if ($("pb") && !stopFlag) $("pb").style.width = "100%";
       const endMsg = stopFlag ? `Dihentikan di ${results.length} foto.` : `Selesai. ${results.length} foto diperiksa.`;
       if ($("st")) $("st").textContent = endMsg;

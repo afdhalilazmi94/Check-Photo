@@ -128,6 +128,24 @@
           <div class="text-sm font-bold text-blue-700 dark:text-[#FF9900]">Tarik &amp; lepas file Excel ke sini, atau klik untuk memilih</div>
           <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Format: .xlsx, .xls, .csv · Filter TGL LKP &amp; ID PIC otomatis</div>
         </label>
+        <div class="flex flex-wrap items-center gap-2.5 mt-3">
+          <button id="btnGDrive" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-[#FF9900] shadow-sm transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 87.3 78" aria-hidden="true">
+              <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
+              <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/>
+              <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/>
+              <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
+              <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
+              <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
+            </svg>
+            <span>Tambah dari Google Drive</span>
+          </button>
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-50 dark:bg-slate-900/70 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 cursor-pointer transition">
+            <input type="file" id="xlAdd" accept=".xlsx,.xls,.csv" multiple class="hidden">
+            <span>＋</span><span>Tambah File Lokal</span>
+          </label>
+          <span class="text-[11px] text-slate-400 dark:text-slate-500">Mendukung link Google Drive, Google Sheets, atau file privat via akun Google</span>
+        </div>
         <div id="files" class="flex flex-wrap items-center gap-2 mt-3"></div>
         <div id="dataInfo" class="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></div>
         <details class="mt-4 group">
@@ -426,7 +444,7 @@
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
           <h4 class="font-bold text-sm mb-2">Cara Memakai</h4>
           <ol class="list-decimal pl-4 space-y-1 text-slate-600 dark:text-slate-300">
-            <li><b>Unggah</b> file Excel Monitoring LKP (atau tempel URL foto).</li>
+            <li><b>Unggah</b> file Excel Monitoring LKP, klik <b>Tambah dari Google Drive</b> (link/Sheets/akun Google), atau tempel URL foto.</li>
             <li><b>Pilih Wilayah / Cluster, Kode Outlet, atau Nama Outlet</b> yang ingin diperiksa. Foto langsung dimuat.</li>
             <li><b>Atur aturan tambahan</b> bila perlu (OCR stamp, GPS, duplikat).</li>
             <li>Klik <b>Mulai Periksa</b> di bar bawah, lalu pantau progres.</li>
@@ -500,6 +518,109 @@
         <div id="hmMetrics" class="grid grid-cols-3 gap-2 text-xs"></div>
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Daftar Keterangan Unik (Non-Bayar)</div>
         <pre id="hmBody" class="whitespace-pre-wrap font-sans text-xs leading-relaxed p-4 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GOOGLE DRIVE -->
+  <div id="gdriveModal" class="hidden fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700 rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-700">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 87.3 78" aria-hidden="true">
+            <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
+            <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/>
+            <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/>
+            <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
+            <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
+            <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
+          </svg>
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold truncate">Tambah Data dari Google Drive</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Impor file Excel (.xlsx, .xls, .csv) atau Google Sheets langsung ke aplikasi</p>
+          </div>
+        </div>
+        <button type="button" data-close="gdriveModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="flex border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 px-4 gap-1">
+        <button type="button" data-gdtab="link" class="gd-tab px-3.5 py-2.5 text-xs font-bold border-b-2 border-blue-600 dark:border-[#FF9900] text-blue-700 dark:text-[#FF9900] transition">🔗 Link Drive / Sheets (Tanpa Login)</button>
+        <button type="button" data-gdtab="account" class="gd-tab px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">🔐 Akun Google Drive (File Privat)</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs">
+        <!-- Tab 1: Link Google Drive / Sheets -->
+        <div id="gdTab-link" class="space-y-3">
+          <div>
+            <label for="gdLinks" class="block font-bold mb-1">Tempel Link Google Drive atau Google Sheets (bisa lebih dari satu, 1 per baris)</label>
+            <textarea id="gdLinks" rows="4" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]" placeholder="https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view?usp=sharing&#10;https://docs.google.com/spreadsheets/d/1XyZ.../edit"></textarea>
+            <div class="flex items-center justify-between mt-1.5 gap-2">
+              <span id="gdLinkCount" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">0 link terdeteksi</span>
+              <button type="button" id="gdClearLinks" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 dark:hover:text-rose-400">Bersihkan</button>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2 font-medium cursor-pointer select-none">
+            <input type="checkbox" id="gdAppendLink" checked class="rounded text-blue-600 focus:ring-blue-500">
+            <span>Tambahkan ke daftar file saat ini (jangan hapus file yang sudah dimuat)</span>
+          </label>
+
+          <div class="p-3 rounded-xl bg-blue-50/70 dark:bg-slate-900/70 border border-blue-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 space-y-1">
+            <div>• Pastikan akses berbagi di Google Drive diatur ke <b>Siapa saja yang memiliki link (Pelihat / Viewer)</b>.</div>
+            <div>• File <b>Google Sheets</b> otomatis dikonversi ke <code class="font-mono">.xlsx</code>; file Excel (<code class="font-mono">.xlsx/.xls/.csv</code>) diunduh langsung.</div>
+            <div>• Jika file bersifat <b>Privat</b> (tidak dibagikan publik), gunakan tab <b>Akun Google Drive (File Privat)</b> di atas.</div>
+          </div>
+
+          <div id="gdLinkStatus" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-h-[16px]"></div>
+
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" data-close="gdriveModal" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Batal</button>
+            <button type="button" id="gdBtnLoadLinks" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white shadow-sm transition"><span>⬇</span><span>Muat dari Google Drive</span></button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Akun Google Drive (OAuth) -->
+        <div id="gdTab-account" class="hidden space-y-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <label for="gdClientId" class="font-bold">Google OAuth Client ID</label>
+              <span id="gdAuthBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Belum terhubung</span>
+            </div>
+            <div class="flex gap-2">
+              <input type="text" id="gdClientId" placeholder="1234567890-xxxxxxxx.apps.googleusercontent.com" class="flex-1 min-w-0 px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+              <button type="button" id="gdBtnAuth" class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white shadow-sm transition">🔐 Hubungkan</button>
+              <button type="button" id="gdBtnSignOut" class="hidden shrink-0 px-3 py-2 rounded-lg text-xs font-semibold border border-rose-300 dark:border-rose-700 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">Keluar</button>
+            </div>
+            <details class="text-[11px] text-slate-500 dark:text-slate-400">
+              <summary class="cursor-pointer font-semibold text-blue-700 dark:text-[#FF9900] select-none">▸ Cara mendapatkan OAuth Client ID (sekali setup, tersimpan otomatis)</summary>
+              <ol class="list-decimal pl-4 mt-1.5 space-y-1">
+                <li>Buka <b>Google Cloud Console → APIs &amp; Services → Library</b> lalu aktifkan <b>Google Drive API</b>.</li>
+                <li>Buka <b>Credentials → Create Credentials → OAuth client ID → Web application</b>.</li>
+                <li>Tambahkan origin halaman ini pada <b>Authorized JavaScript origins</b>: <code id="gdOriginHint" class="font-mono px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200"></code></li>
+                <li>Salin <b>Client ID</b> lalu tempel di kolom atas (hanya memakai izin baca <code class="font-mono">drive.readonly</code>, langsung di browser Anda).</li>
+              </ol>
+            </details>
+          </div>
+
+          <div id="gdBrowserWrap" class="hidden space-y-2.5">
+            <div class="flex gap-2">
+              <input type="text" id="gdSearchInput" placeholder="Cari file di Google Drive (mis. Monitoring LKP)..." class="flex-1 min-w-0 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+              <button type="button" id="gdBtnRefresh" class="shrink-0 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Cari / Muat</button>
+            </div>
+            <div id="gdFileList" class="max-h-56 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-700 divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900/50"></div>
+            <label class="flex items-center gap-2 font-medium cursor-pointer select-none">
+              <input type="checkbox" id="gdAppendAcct" checked class="rounded text-blue-600 focus:ring-blue-500">
+              <span>Tambahkan ke daftar file saat ini (jangan hapus file yang sudah dimuat)</span>
+            </label>
+          </div>
+
+          <div id="gdAcctStatus" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-h-[16px]"></div>
+
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" data-close="gdriveModal" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Tutup</button>
+            <button type="button" id="gdBtnImportSel" disabled class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white shadow-sm transition"><span>⬇</span><span>Tambahkan File Terpilih</span></button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -590,10 +711,10 @@
     /* ---------- Modals ---------- */
     on("btnGuide", "click", () => { const m = $("guideModal"); if (m) m.classList.remove("hidden"); });
     document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => { const m = $(b.dataset.close); if (m) m.classList.add("hidden"); }));
-    ["guideModal", "photoModal", "histModal"].forEach(id => { const m = $(id); if (m) m.addEventListener("click", e => { if (e.target === m) m.classList.add("hidden"); }); });
+    ["guideModal", "photoModal", "histModal", "gdriveModal"].forEach(id => { const m = $(id); if (m) m.addEventListener("click", e => { if (e.target === m) m.classList.add("hidden"); }); });
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
-        ["guideModal", "photoModal", "histModal"].forEach(id => { const m = $(id); if (m) m.classList.add("hidden"); });
+        ["guideModal", "photoModal", "histModal", "gdriveModal"].forEach(id => { const m = $(id); if (m) m.classList.add("hidden"); });
         ["wilMenu", "kodeMenu", "namaMenu"].forEach(id => { const m = $(id); if (m) m.classList.add("hidden"); });
       }
     });
@@ -1211,21 +1332,38 @@
       }
     }
 
+    function clearAllLoadedFiles() {
+      loadedFiles = []; parsedFileCache = []; rows = []; monRows = []; histRows = []; rowMap = new Map();
+      WILAYAH_LIST = [...DEFAULT_WILAYAH];
+      outletCatalog = DEFAULT_OUTLETS.map(([wilayah, kode, nama]) => ({ wilayah, kode, nama }));
+      rebuildWilayahDropdown(true);
+      if ($("urls")) $("urls").value = "";
+      if ($("xl")) $("xl").value = "";
+      if ($("xlAdd")) $("xlAdd").value = "";
+      showDataInfo([]); renderFiles(); refreshReady();
+      if ($("st")) $("st").textContent = "";
+    }
+
     function renderFiles() {
       const el = $("files"); if (!el) return;
-      el.innerHTML = loadedFiles.map(f => `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200">📄 ${esc(f.name)}</span>`).join("") +
+      el.innerHTML = loadedFiles.map((f, i) => {
+        const isGD = f && f._source === "gdrive";
+        const cls = isGD
+          ? "bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800"
+          : "bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200";
+        const icon = isGD ? "☁️" : "📄";
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${cls}"><span>${icon} ${esc(f.name)}</span><button type="button" data-rmfile="${i}" title="Hapus file ini" class="ml-0.5 opacity-65 hover:opacity-100 font-bold leading-none">×</button></span>`;
+      }).join("") +
         (loadedFiles.length ? '<button class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline ml-1" id="clr" type="button">Hapus semua</button>' : "");
-      on("clr", "click", () => {
-        loadedFiles = []; parsedFileCache = []; rows = []; monRows = []; histRows = []; rowMap = new Map();
-        WILAYAH_LIST = [...DEFAULT_WILAYAH];
-        outletCatalog = DEFAULT_OUTLETS.map(([wilayah, kode, nama]) => ({ wilayah, kode, nama }));
-        rebuildWilayahDropdown(true);
-        if ($("urls")) $("urls").value = "";
-        if ($("xl")) $("xl").value = "";
-        showDataInfo([]); renderFiles(); refreshReady();
-        if ($("st")) $("st").textContent = "";
-      });
+      el.querySelectorAll("[data-rmfile]").forEach(b => b.addEventListener("click", async () => {
+        const idx = +b.dataset.rmfile;
+        loadedFiles.splice(idx, 1);
+        if (!loadedFiles.length) { clearAllLoadedFiles(); return; }
+        await setFiles(loadedFiles);
+      }));
+      on("clr", "click", clearAllLoadedFiles);
     }
+
     async function setFiles(list) {
       loadedFiles = list; parsedFileCache = [];
       renderFiles();
@@ -1240,7 +1378,381 @@
       }
       await refreshFromFiles();
     }
+
+    async function addFiles(newList, append = true) {
+      if (!newList || !newList.length) return;
+      if (!append || !loadedFiles.length) { await setFiles([...newList]); return; }
+      const merged = [...loadedFiles];
+      for (const nf of newList) {
+        const key = nf._driveId ? ("gd:" + nf._driveId) : ("loc:" + nf.name + "|" + nf.size);
+        const existingIdx = merged.findIndex(ef => (ef._driveId ? ("gd:" + ef._driveId) : ("loc:" + ef.name + "|" + ef.size)) === key);
+        if (existingIdx >= 0) merged[existingIdx] = nf;
+        else merged.push(nf);
+      }
+      await setFiles(merged);
+    }
+
     on("xl", "change", async e => { if (e.target.files.length) await setFiles([...e.target.files]); });
+    on("xlAdd", "change", async e => {
+      if (e.target.files.length) {
+        await addFiles([...e.target.files], true);
+        e.target.value = "";
+      }
+    });
+
+    /* ---------- Google Drive Integration ---------- */
+    const GD_CID_KEY = "bpac_gd_client_id_v1";
+    let gdAccessToken = "", gdTokenExpiry = 0, gdFilesCache = [], gdGsiPromise = null;
+
+    function switchGdTab(name) {
+      ["link", "account"].forEach(t => {
+        const sec = $("gdTab-" + t);
+        if (sec) sec.classList.toggle("hidden", t !== name);
+      });
+      document.querySelectorAll(".gd-tab").forEach(b => {
+        const active = b.dataset.gdtab === name;
+        b.classList.toggle("border-blue-600", active);
+        b.classList.toggle("dark:border-[#FF9900]", active);
+        b.classList.toggle("text-blue-700", active);
+        b.classList.toggle("dark:text-[#FF9900]", active);
+        b.classList.toggle("font-bold", active);
+        b.classList.toggle("border-transparent", !active);
+        b.classList.toggle("text-slate-500", !active);
+        b.classList.toggle("dark:text-slate-400", !active);
+      });
+    }
+    document.querySelectorAll(".gd-tab").forEach(b => b.addEventListener("click", () => switchGdTab(b.dataset.gdtab)));
+
+    if ($("gdOriginHint")) $("gdOriginHint").textContent = location.origin === "null" ? "http://localhost:8000 (jalankan via server lokal / HTTPS)" : location.origin;
+    try {
+      const savedCid = localStorage.getItem(GD_CID_KEY) || "";
+      if (savedCid && $("gdClientId")) $("gdClientId").value = savedCid;
+    } catch {}
+    on("gdClientId", "input", e => { try { localStorage.setItem(GD_CID_KEY, e.target.value.trim()); } catch {} });
+
+    on("btnGDrive", "click", () => {
+      if ($("gdriveModal")) $("gdriveModal").classList.remove("hidden");
+      if ($("gdLinkStatus")) $("gdLinkStatus").textContent = "";
+      if ($("gdAcctStatus")) $("gdAcctStatus").textContent = "";
+      updateGdLinkCounter();
+      if ($("gdLinks") && !$("gdTab-link").classList.contains("hidden")) $("gdLinks").focus();
+    });
+
+    function extractDriveItems(raw) {
+      const tokens = String(raw || "").split(/[\r\n,;|\s]+/).map(x => x.trim()).filter(Boolean);
+      const seen = new Set(), items = [];
+      for (const t of tokens) {
+        let id = "", isSheet = false;
+        let m = t.match(/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9_-]{15,})/i);
+        if (m) { id = m[1]; isSheet = true; }
+        if (!id) { m = t.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]{15,})/i); if (m) id = m[1]; }
+        if (!id) { m = t.match(/[?&]id=([a-zA-Z0-9_-]{15,})/i); if (m) id = m[1]; }
+        if (!id && /^[a-zA-Z0-9_-]{22,}$/.test(t) && !/^https?:/i.test(t)) id = t;
+        if (id && !seen.has(id)) { seen.add(id); items.push({ id, isSheet, raw: t }); }
+      }
+      return items;
+    }
+
+    function updateGdLinkCounter() {
+      const items = extractDriveItems($("gdLinks") ? $("gdLinks").value : "");
+      if ($("gdLinkCount")) $("gdLinkCount").textContent = `${items.length} link Google Drive / Sheets terdeteksi`;
+    }
+    on("gdLinks", "input", updateGdLinkCounter);
+    on("gdClearLinks", "click", () => {
+      if ($("gdLinks")) $("gdLinks").value = "";
+      if ($("gdLinkStatus")) $("gdLinkStatus").textContent = "";
+      updateGdLinkCounter();
+    });
+
+    function isHtmlPayload(buf) {
+      try {
+        const head = new TextDecoder("utf-8", { fatal: false }).decode(new Uint8Array(buf, 0, Math.min(buf.byteLength, 1024))).trimStart().toLowerCase();
+        return head.startsWith("<!doctype html") || head.startsWith("<html") || head.startsWith("<head") || head.includes("accounts.google.com/servicelogin");
+      } catch { return false; }
+    }
+
+    function parseFilenameFromHeader(cd, fallback) {
+      if (!cd) return fallback;
+      let m = cd.match(/filename\*\s*=\s*UTF-8''([^;]+)/i);
+      if (m) { try { return decodeURIComponent(m[1].trim().replace(/^"|"$/g, "")); } catch {} }
+      m = cd.match(/filename\s*=\s*"([^"]+)"/i) || cd.match(/filename\s*=\s*([^;]+)/i);
+      if (m) return m[1].trim().replace(/^"|"$/g, "");
+      return fallback;
+    }
+
+    async function fetchBufferWithTimeout(url, opts = {}, timeoutMs = 25000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const resp = await fetch(url, { ...opts, signal: ctrl.signal });
+        if (!resp.ok) { const e = new Error("HTTP " + resp.status); e.status = resp.status; throw e; }
+        const buf = await resp.arrayBuffer();
+        if (!buf || buf.byteLength < 16) throw new Error("Respons kosong");
+        return { buf, resp };
+      } finally { clearTimeout(timer); }
+    }
+
+    function driveDownloadRoutes(targetUrl) {
+      const p = $("proxy") ? $("proxy").value.trim() : "";
+      if (p) return [p + encodeURIComponent(targetUrl)];
+      return [
+        targetUrl,
+        "https://corsproxy.io/?url=" + encodeURIComponent(targetUrl),
+        "https://api.allorigins.win/raw?url=" + encodeURIComponent(targetUrl)
+      ];
+    }
+
+    async function downloadPublicDriveItem(item) {
+      const targets = item.isSheet
+        ? [`https://docs.google.com/spreadsheets/d/${item.id}/export?format=xlsx`]
+        : [
+            `https://drive.usercontent.google.com/download?id=${item.id}&export=download&confirm=t`,
+            `https://drive.google.com/uc?export=download&id=${item.id}&confirm=t`,
+            `https://docs.google.com/spreadsheets/d/${item.id}/export?format=xlsx`
+          ];
+
+      let sawPrivateHtml = false, lastErr = "";
+      for (const target of targets) {
+        for (const route of driveDownloadRoutes(target)) {
+          try {
+            const { buf, resp } = await fetchBufferWithTimeout(route);
+            if (isHtmlPayload(buf)) { sawPrivateHtml = true; continue; }
+            const ct = (resp.headers.get("content-type") || "").toLowerCase();
+            const ext = ct.includes("csv") ? ".csv" : ".xlsx";
+            const fallbackName = `GoogleDrive_${item.id.slice(0, 8)}${ext}`;
+            let fname = parseFilenameFromHeader(resp.headers.get("content-disposition"), fallbackName);
+            if (!/\.(xlsx|xls|csv)$/i.test(fname)) fname += ext;
+            const file = new File([buf], fname, { type: ct || "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+            file._source = "gdrive";
+            file._driveId = item.id;
+            return file;
+          } catch (e) {
+            lastErr = (e && e.message) ? e.message : String(e);
+          }
+        }
+      }
+      if (sawPrivateHtml) throw new Error(`File (${item.id.slice(0, 8)}...) tidak dapat diakses publik. Atur izin ke "Siapa saja yang memiliki link (Pelihat)" atau gunakan tab Akun Google Drive.`);
+      throw new Error(`Gagal mengunduh (${item.id.slice(0, 8)}...): ${lastErr || "diblokir CORS / jaringan"}`);
+    }
+
+    on("gdBtnLoadLinks", "click", async () => {
+      const items = extractDriveItems($("gdLinks") ? $("gdLinks").value : "");
+      if (!items.length) { notify("Tempel minimal satu link Google Drive atau Google Sheets yang valid.", "warn"); return; }
+      const btn = $("gdBtnLoadLinks"), st = $("gdLinkStatus");
+      if (btn) btn.disabled = true;
+      const downloaded = [], errs = [];
+      for (let i = 0; i < items.length; i++) {
+        if (st) st.textContent = `Mengunduh file ${i + 1} / ${items.length} dari Google Drive...`;
+        try {
+          downloaded.push(await downloadPublicDriveItem(items[i]));
+        } catch (e) {
+          errs.push(e.message);
+        }
+      }
+      if (btn) btn.disabled = false;
+      if (downloaded.length) {
+        if (st) st.textContent = `Memproses ${downloaded.length} file Excel...`;
+        await addFiles(downloaded, isOn("gdAppendLink"));
+        notify(`${downloaded.length} file dari Google Drive berhasil ditambahkan.` + (errs.length ? `\n${errs.length} gagal: ${errs[0]}` : ""), errs.length ? "warn" : "ok");
+        if (!errs.length && $("gdriveModal")) $("gdriveModal").classList.add("hidden");
+        if (st) st.textContent = errs.length ? errs.join(" | ") : "";
+      } else {
+        const msg = errs[0] || "Gagal mengunduh file dari Google Drive.";
+        if (st) st.textContent = msg;
+        notify(msg, "bad");
+      }
+    });
+
+    function loadGoogleGsi() {
+      if (window.google && window.google.accounts && window.google.accounts.oauth2) return Promise.resolve();
+      if (gdGsiPromise) return gdGsiPromise;
+      gdGsiPromise = new Promise((ok, no) => {
+        const s = document.createElement("script");
+        s.src = "https://accounts.google.com/gsi/client";
+        s.async = true; s.defer = true;
+        s.onload = () => ok();
+        s.onerror = () => { gdGsiPromise = null; no(new Error("Gagal memuat Google Identity Services (gsi/client).")); };
+        document.head.appendChild(s);
+      });
+      return gdGsiPromise;
+    }
+
+    function updateGdAuthUI() {
+      const connected = !!gdAccessToken && Date.now() < gdTokenExpiry;
+      if ($("gdAuthBadge")) {
+        $("gdAuthBadge").textContent = connected ? "Terhubung" : "Belum terhubung";
+        $("gdAuthBadge").className = connected
+          ? "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300"
+          : "px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300";
+      }
+      if ($("gdBtnSignOut")) $("gdBtnSignOut").classList.toggle("hidden", !connected);
+      if ($("gdBrowserWrap")) $("gdBrowserWrap").classList.toggle("hidden", !connected);
+      if (!connected && $("gdBtnImportSel")) $("gdBtnImportSel").disabled = true;
+    }
+
+    function requestDriveToken(clientId) {
+      return new Promise((ok, no) => {
+        try {
+          const client = window.google.accounts.oauth2.initTokenClient({
+            client_id: clientId,
+            scope: "https://www.googleapis.com/auth/drive.readonly",
+            callback: resp => {
+              if (resp && resp.access_token) {
+                gdAccessToken = resp.access_token;
+                gdTokenExpiry = Date.now() + ((Number(resp.expires_in) || 3500) * 1000);
+                ok(gdAccessToken);
+              } else {
+                no(new Error((resp && (resp.error_description || resp.error)) || "Login Google dibatalkan."));
+              }
+            },
+            error_callback: err => no(new Error((err && err.message) || "Popup login Google diblokir atau ditutup."))
+          });
+          client.requestAccessToken({ prompt: gdAccessToken ? "" : "select_account" });
+        } catch (e) { no(e); }
+      });
+    }
+
+    function formatBytes(b) {
+      const n = Number(b);
+      if (!Number.isFinite(n) || n <= 0) return "-";
+      if (n < 1024) return n + " B";
+      if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+      return (n / 1048576).toFixed(1) + " MB";
+    }
+
+    function updateGdImportBtn() {
+      const checked = document.querySelectorAll(".gd-file-cb:checked").length;
+      if ($("gdBtnImportSel")) {
+        $("gdBtnImportSel").disabled = !checked;
+        $("gdBtnImportSel").innerHTML = checked ? `<span>⬇</span><span>Tambahkan ${checked} File Terpilih</span>` : `<span>⬇</span><span>Tambahkan File Terpilih</span>`;
+      }
+    }
+
+    function renderGdFileList(files) {
+      const el = $("gdFileList"); if (!el) return;
+      if (!files.length) {
+        el.innerHTML = `<div class="p-6 text-center text-slate-400">Tidak ada file Excel / Google Sheets yang cocok.</div>`;
+        updateGdImportBtn();
+        return;
+      }
+      const mimeTag = m => m === "application/vnd.google-apps.spreadsheet" ? ["GSHEET", "bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300"]
+        : /csv/i.test(m) ? ["CSV", "bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300"]
+        : ["EXCEL", "bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300"];
+      el.innerHTML = files.map((f, i) => {
+        const [lbl, cls] = mimeTag(f.mimeType || "");
+        const mod = f.modifiedTime ? new Date(f.modifiedTime).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : "-";
+        return `<label class="flex items-center gap-3 px-3 py-2.5 hover:bg-blue-50/60 dark:hover:bg-slate-800/60 cursor-pointer">
+          <input type="checkbox" class="gd-file-cb rounded text-blue-600 focus:ring-blue-500 shrink-0" value="${i}">
+          <div class="min-w-0 flex-1">
+            <div class="font-semibold truncate">${esc(f.name)}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Diubah: ${esc(mod)} · Ukuran: ${esc(formatBytes(f.size))}</div>
+          </div>
+          <span class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold font-mono ${cls}">${lbl}</span>
+        </label>`;
+      }).join("");
+      el.querySelectorAll(".gd-file-cb").forEach(cb => cb.addEventListener("change", updateGdImportBtn));
+      updateGdImportBtn();
+    }
+
+    async function fetchGdFileList() {
+      if (!gdAccessToken || Date.now() >= gdTokenExpiry) { updateGdAuthUI(); return; }
+      const st = $("gdAcctStatus"), qTxt = ($("gdSearchInput") ? $("gdSearchInput").value.trim() : "");
+      if (st) st.textContent = "Memuat daftar file dari Google Drive...";
+      const mimes = [
+        "mimeType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'",
+        "mimeType='application/vnd.ms-excel'",
+        "mimeType='text/csv'",
+        "mimeType='application/vnd.google-apps.spreadsheet'"
+      ].join(" or ");
+      let q = `trashed=false and (${mimes})`;
+      if (qTxt) q += ` and name contains '${qTxt.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`;
+      const url = "https://www.googleapis.com/drive/v3/files?pageSize=40&orderBy=modifiedTime%20desc&supportsAllDrives=true&includeItemsFromAllDrives=true&fields=files(id,name,mimeType,modifiedTime,size)&q=" + encodeURIComponent(q);
+      try {
+        const resp = await fetch(url, { headers: { Authorization: "Bearer " + gdAccessToken } });
+        if (resp.status === 401) { gdAccessToken = ""; gdTokenExpiry = 0; updateGdAuthUI(); throw new Error("Sesi login habis, silakan hubungkan ulang."); }
+        if (!resp.ok) throw new Error("Google Drive API HTTP " + resp.status);
+        const data = await resp.json();
+        gdFilesCache = data.files || [];
+        renderGdFileList(gdFilesCache);
+        if (st) st.textContent = `Menampilkan ${gdFilesCache.length} file terbaru dari Google Drive.`;
+      } catch (e) {
+        if (st) st.textContent = e.message;
+        notify("Gagal memuat daftar Google Drive: " + e.message, "bad");
+      }
+    }
+
+    async function downloadAuthDriveFile(meta) {
+      const isSheet = meta.mimeType === "application/vnd.google-apps.spreadsheet";
+      const url = isSheet
+        ? `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(meta.id)}/export?mimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`
+        : `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(meta.id)}?alt=media&supportsAllDrives=true`;
+      const { buf } = await fetchBufferWithTimeout(url, { headers: { Authorization: "Bearer " + gdAccessToken } }, 45000);
+      let fname = meta.name || `GoogleDrive_${meta.id.slice(0, 8)}.xlsx`;
+      if (isSheet && !/\.xlsx$/i.test(fname)) fname += ".xlsx";
+      const file = new File([buf], fname, { type: isSheet ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" : (meta.mimeType || "application/octet-stream") });
+      file._source = "gdrive";
+      file._driveId = meta.id;
+      return file;
+    }
+
+    on("gdBtnAuth", "click", async () => {
+      const cid = ($("gdClientId") ? $("gdClientId").value.trim() : "");
+      if (!cid) { notify("Masukkan Google OAuth Client ID terlebih dahulu.", "warn"); return; }
+      const btn = $("gdBtnAuth"), st = $("gdAcctStatus");
+      if (btn) btn.disabled = true;
+      if (st) st.textContent = "Menghubungkan ke akun Google...";
+      try {
+        await loadGoogleGsi();
+        await requestDriveToken(cid);
+        updateGdAuthUI();
+        await fetchGdFileList();
+      } catch (e) {
+        if (st) st.textContent = e.message;
+        notify(e.message, "bad");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+
+    on("gdBtnSignOut", "click", () => {
+      if (gdAccessToken && window.google && window.google.accounts && window.google.accounts.oauth2) {
+        try { window.google.accounts.oauth2.revoke(gdAccessToken, () => {}); } catch {}
+      }
+      gdAccessToken = ""; gdTokenExpiry = 0; gdFilesCache = [];
+      if ($("gdFileList")) $("gdFileList").innerHTML = "";
+      if ($("gdAcctStatus")) $("gdAcctStatus").textContent = "Berhasil keluar dari akun Google Drive.";
+      updateGdAuthUI();
+    });
+
+    on("gdBtnRefresh", "click", fetchGdFileList);
+    on("gdSearchInput", "keydown", e => { if (e.key === "Enter") { e.preventDefault(); fetchGdFileList(); } });
+
+    on("gdBtnImportSel", "click", async () => {
+      const idxs = [...document.querySelectorAll(".gd-file-cb:checked")].map(c => +c.value);
+      if (!idxs.length) return;
+      const btn = $("gdBtnImportSel"), st = $("gdAcctStatus");
+      if (btn) btn.disabled = true;
+      const downloaded = [], errs = [];
+      for (let i = 0; i < idxs.length; i++) {
+        const meta = gdFilesCache[idxs[i]];
+        if (!meta) continue;
+        if (st) st.textContent = `Mengunduh ${i + 1} / ${idxs.length}: ${meta.name}...`;
+        try { downloaded.push(await downloadAuthDriveFile(meta)); }
+        catch (e) { errs.push(`${meta.name}: ${e.message}`); }
+      }
+      updateGdImportBtn();
+      if (downloaded.length) {
+        if (st) st.textContent = `Memproses ${downloaded.length} file Excel...`;
+        await addFiles(downloaded, isOn("gdAppendAcct"));
+        notify(`${downloaded.length} file dari Google Drive berhasil ditambahkan.` + (errs.length ? `\n${errs.length} gagal.` : ""), errs.length ? "warn" : "ok");
+        if (!errs.length && $("gdriveModal")) $("gdriveModal").classList.add("hidden");
+        if (st) st.textContent = errs.length ? errs.join(" | ") : "";
+      } else {
+        const msg = errs[0] || "Gagal mengunduh file terpilih.";
+        if (st) st.textContent = msg;
+        notify(msg, "bad");
+      }
+    });
 
     const dz = $("drop");
     if (dz) {

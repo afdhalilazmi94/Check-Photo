@@ -72,9 +72,23 @@
         </div>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
+        <button id="btnLogin" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-sm transition"><span>🔐</span><span id="btnLoginLabel">Login Cloud</span></button>
+        <button id="btnHeaderLogout" type="button" title="Keluar dari akun" class="hidden inline-flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-semibold bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/30 transition"><span>🚪</span><span class="hidden sm:inline">Keluar</span></button>
         <button id="btnDemo" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-amber-500 dark:bg-[#FF9900] hover:bg-amber-400 text-slate-950 shadow-sm transition"><span>✨</span><span>Muat Data Demo</span></button>
         <button id="btnGuide" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition"><span>📘</span><span>Panduan</span></button>
         <button id="btnTheme" type="button" title="Ganti Tema Sunrise / Starry Night" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition"><span id="themeIcon">🌙</span><span id="themeLabel" class="hidden sm:inline">Starry Night</span></button>
+      </div>
+    </div>
+    <div id="cloudStatusBar" class="hidden bg-emerald-950/85 border-t border-emerald-500/30 text-emerald-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center gap-1.5 font-bold text-emerald-300"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span id="cloudUserText">Login aktif</span></span>
+          <span class="text-emerald-200/75">· Kredensial download aktif dari Apps Script · Fitur Simpan ke Cloud aktif</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <a id="cloudLastSaveLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden font-semibold text-amber-300 hover:underline">📄 Buka Simpanan Terakhir ↗</a>
+          <a href="https://script.google.com/home/projects/1KBqF61aDl2AJvfTekQxtHb3O0LXcGVLdN18LmKij0qOybL6wWJiW8qV1/edit" target="_blank" rel="noopener noreferrer" class="text-emerald-200 hover:text-white underline">Apps Script ↗</a>
+        </div>
       </div>
     </div>
     <div class="bg-[#0f2754] dark:bg-[#0b152c]/95 border-t border-white/10">
@@ -306,7 +320,10 @@
         <div class="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div><h2 class="text-base font-bold">Ringkasan Audit Foto</h2><p id="rsub" class="text-xs text-slate-500 dark:text-slate-400">Menunggu proses…</p></div>
-            <button id="exp2" type="button" disabled class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white shadow-sm transition"><span>⬇</span><span>Download Excel (.xlsx)</span></button>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="btnSaveCloudFoto" type="button" disabled class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white shadow-sm transition"><span>☁️</span><span>Simpan ke Apps Script</span></button>
+              <button id="exp2" type="button" disabled class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white shadow-sm transition"><span>⬇</span><span>Download Excel (.xlsx)</span></button>
+            </div>
           </div>
           <div id="dist" class="flex h-3 rounded-full overflow-hidden bg-slate-200 dark:bg-slate-700 mb-4" aria-hidden="true"></div>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
@@ -387,7 +404,10 @@
           <button type="button" class="kpi-hist text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-amber-500 bg-white dark:bg-[#0f172a] shadow-sm transition" data-hf="FOTO_FLAG"><span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Terdeteksi di Foto</span><b id="hPhotoFlag" class="text-2xl font-extrabold font-mono text-amber-600 dark:text-amber-400 tabular">0</b></button>
         </div>
         <div class="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Ringkasan Kategori Smart Logic</div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ringkasan Kategori Smart Logic</div>
+            <button id="btnSaveCloudHist" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white shadow-sm transition"><span>☁️</span><span>Simpan ke Apps Script</span></button>
+          </div>
           <div id="hsum" class="flex flex-wrap gap-2"></div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-3">Ekspor Excel menyertakan: <b>KUALITAS LKP HISTORY</b> (khusus <code class="font-mono">TIDAK SESUAI</code>), <b>SUMMARY HISTORY LKP</b> (semua PIC), dan <b>AUDIT HISTORY LKP</b> (rincian per kontrak).</p>
         </div>
@@ -428,7 +448,124 @@
         <button id="btnDemoBar" type="button" class="px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-500 dark:bg-[#FF9900] hover:bg-amber-400 text-slate-950 shadow-sm transition">✨ Muat Data Demo</button>
         <button id="go" type="button" class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white shadow-sm transition">▶ Mulai Periksa</button>
         <button id="stop" type="button" class="hidden px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-600 hover:bg-slate-500 text-white shadow-sm transition">■ Stop</button>
+        <button id="btnSaveCloud" type="button" class="hidden px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white shadow-sm transition">☁️ Simpan ke Apps Script</button>
         <button id="exp" type="button" class="hidden px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">⬇ Download Excel (.xlsx)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LOGIN & KREDENSIAL APPS SCRIPT -->
+  <div id="loginModal" class="hidden fixed inset-0 z-[105] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700 rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-700 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-base shrink-0">🔐</span>
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold truncate">Login &amp; Kredensial Google Apps Script</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Login untuk mengambil kredensial download &amp; menyimpan hasil audit ke Apps Script</p>
+          </div>
+        </div>
+        <button type="button" data-close="loginModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs flex-1">
+        <!-- Form Login (saat belum login) -->
+        <div id="loginFormWrap" class="space-y-3.5">
+          <div class="p-3 rounded-xl bg-blue-50/70 dark:bg-slate-900/80 border border-blue-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300 space-y-1">
+            <div>Tanpa login, semua fitur lokal &amp; manual tetap dapat dipakai seperti biasa.</div>
+            <div>Jika login, <b>kredensial download data</b> diambil otomatis dari Google Apps Script Anda dan hasil audit bisa langsung disimpan ke cloud.</div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="authScriptUrl" class="font-bold">Web App URL Google Apps Script (<code class="font-mono">.../exec</code>)</label>
+              <a href="https://script.google.com/home/projects/1KBqF61aDl2AJvfTekQxtHb3O0LXcGVLdN18LmKij0qOybL6wWJiW8qV1/edit" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-blue-600 dark:text-[#FF9900] hover:underline">Buka Project Apps Script ↗</a>
+            </div>
+            <input type="url" id="authScriptUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+            <p class="text-[10px] text-slate-400 mt-1">URL hasil <b>Deploy → Web App</b> dari project <code class="font-mono">1KBqF61a...qV1</code> (otomatis tersinkron dengan menu Google Drive).</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="loginUser" class="block font-bold mb-1">Username</label>
+              <input type="text" id="loginUser" autocomplete="username" placeholder="mis. admin" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+            </div>
+            <div>
+              <label for="loginPass" class="block font-bold mb-1">Password</label>
+              <div class="relative">
+                <input type="password" id="loginPass" autocomplete="current-password" placeholder="••••••••" class="w-full px-3 py-2 pr-9 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+                <button type="button" id="btnTogglePass" title="Tampilkan / sembunyikan password" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xs px-1">👁</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2 font-medium cursor-pointer select-none">
+            <input type="checkbox" id="loginRemember" checked class="rounded text-blue-600 focus:ring-blue-500">
+            <span>Ingat sesi login di browser ini</span>
+          </label>
+
+          <div id="loginStatus" class="text-[11px] font-semibold min-h-[16px] text-slate-500 dark:text-slate-400"></div>
+
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" data-close="loginModal" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Lanjut Tanpa Login</button>
+            <button type="button" id="btnDoLogin" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white shadow-sm transition"><span>🔐</span><span>Masuk &amp; Ambil Kredensial</span></button>
+          </div>
+        </div>
+
+        <!-- Panel Sesi Aktif (saat sudah login) -->
+        <div id="loginActiveWrap" class="hidden space-y-3.5">
+          <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <div class="text-sm font-bold text-emerald-900 dark:text-emerald-200" id="authActiveName">-</div>
+                <div class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400" id="authActiveMeta">-</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-600 text-white">SESI AKTIF</span>
+            </div>
+            <div class="pt-2 border-t border-emerald-200/70 dark:border-emerald-800/70 text-[11px] text-emerald-900/90 dark:text-emerald-200/90 space-y-1">
+              <div class="font-bold">Kredensial Download dari Apps Script:</div>
+              <div id="authCredSummary" class="font-mono text-[11px] break-all"></div>
+            </div>
+          </div>
+
+          <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 cursor-pointer">
+            <div>
+              <div class="font-bold">Auto-simpan ke Apps Script setelah audit selesai</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Otomatis menyimpan 5 sheet hasil audit ke Google Sheets saat pemeriksaan berakhir.</div>
+            </div>
+            <span class="switch"><input type="checkbox" id="autoSaveCloud"><span class="slider"></span></span>
+          </label>
+
+          <div id="authLastSaveBox" class="hidden p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-[11px] flex items-center justify-between gap-2 flex-wrap">
+            <span id="authLastSaveText" class="font-semibold text-indigo-900 dark:text-indigo-200"></span>
+            <a id="authLastSaveUrl" href="#" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-700 dark:text-indigo-300 underline">Buka Spreadsheet ↗</a>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button type="button" id="btnLogout" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white transition">🚪 Keluar</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btnRefreshCreds" class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Segarkan Kredensial</button>
+              <button type="button" id="btnSaveFromModal" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white shadow-sm transition">☁️ Simpan Hasil Audit</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panduan & Salin Code.gs -->
+        <details class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-[11px]">
+          <summary class="cursor-pointer font-bold text-blue-700 dark:text-[#FF9900] select-none">▸ Setup Backend Google Apps Script (Project 1KBqF61a...qV1)</summary>
+          <div class="mt-2.5 space-y-2 text-slate-600 dark:text-slate-300">
+            <ol class="list-decimal pl-4 space-y-1">
+              <li>Buka project Apps Script Anda: <a href="https://script.google.com/home/projects/1KBqF61aDl2AJvfTekQxtHb3O0LXcGVLdN18LmKij0qOybL6wWJiW8qV1/edit" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-[#FF9900] underline font-semibold">Buka Editor Apps Script ↗</a>.</li>
+              <li>Klik <b>Salin Kode Code.gs</b> di bawah lalu tempel ke <code class="font-mono">Code.gs</code>.</li>
+              <li>(Opsional) Atur user &amp; kredensial di <b>Project Settings → Script Properties</b> (<code class="font-mono">USERS_JSON</code>, <code class="font-mono">DEFAULT_FOLDER_ID</code>, <code class="font-mono">SAVE_FOLDER_ID</code>, <code class="font-mono">SAVE_SPREADSHEET_ID</code>, <code class="font-mono">PROXY_URL</code>).</li>
+              <li>Klik <b>Deploy → New deployment → Web app</b> (Execute as: <b>Me</b>, Who has access: <b>Anyone</b>).</li>
+              <li>Salin <b>Web App URL</b> (<code class="font-mono">.../exec</code>) dan tempel di kolom atas lalu login (default: <code class="font-mono">admin / admin123</code>).</li>
+            </ol>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" id="authCopyScript" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 text-white transition">📋 Salin Kode Code.gs (Login + Download + Simpan)</button>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
   </div>
@@ -444,11 +581,12 @@
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
           <h4 class="font-bold text-sm mb-2">Cara Memakai</h4>
           <ol class="list-decimal pl-4 space-y-1 text-slate-600 dark:text-slate-300">
-            <li><b>Unggah</b> file Excel Monitoring LKP, klik <b>Tambah dari Google Drive</b> (link/Sheets/akun Google), atau tempel URL foto.</li>
+            <li><b>(Opsional) Login Cloud</b> di pojok kanan atas agar kredensial download diambil otomatis dari Google Apps Script dan hasil audit bisa disimpan ke cloud. Tanpa login, semua fitur lokal tetap aktif.</li>
+            <li><b>Unggah</b> file Excel Monitoring LKP, klik <b>Buka Folder Google Drive</b>, atau tempel URL foto.</li>
             <li><b>Pilih Wilayah / Cluster, Kode Outlet, atau Nama Outlet</b> yang ingin diperiksa. Foto langsung dimuat.</li>
             <li><b>Atur aturan tambahan</b> bila perlu (OCR stamp, GPS, duplikat).</li>
             <li>Klik <b>Mulai Periksa</b> di bar bawah, lalu pantau progres.</li>
-            <li>Tinjau hasil di tab <b>Audit Foto</b> &amp; <b>Kualitas LKP History</b>, lalu <b>Download Excel</b>.</li>
+            <li>Tinjau hasil di tab <b>Audit Foto</b> &amp; <b>Kualitas LKP History</b>, lalu <b>Download Excel</b> atau <b>Simpan ke Apps Script</b> (jika login).</li>
           </ol>
         </div>
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
@@ -562,10 +700,10 @@
                 <summary class="cursor-pointer font-semibold text-blue-700 dark:text-[#FF9900] select-none">▸ Cara setup Google Apps Script (1x saja, gratis, 1 menit)</summary>
                 <div class="mt-2 space-y-2">
                   <ol class="list-decimal pl-4 space-y-1">
-                    <li>Buka <b>script.google.com</b> → klik <b>New project</b>.</li>
+                    <li>Buka <a href="https://script.google.com/home/projects/1KBqF61aDl2AJvfTekQxtHb3O0LXcGVLdN18LmKij0qOybL6wWJiW8qV1/edit" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-[#FF9900] underline font-semibold">Project Apps Script Anda ↗</a> (atau <b>script.google.com → New project</b>).</li>
                     <li>Hapus kode lama, klik <b>Salin Kode</b> di bawah lalu tempel ke editor.</li>
                     <li>Klik <b>Deploy → New deployment → Web app</b>.</li>
-                    <li>Atur <b>Execute as: Me</b> dan <b>Who has access: Anyone</b> → klik <b>Deploy</b> lalu izinkan akses Drive.</li>
+                    <li>Atur <b>Execute as: Me</b> dan <b>Who has access: Anyone</b> → klik <b>Deploy</b> lalu izinkan akses Drive &amp; Sheets.</li>
                     <li>Salin <b>Web app URL</b> (berakhiran <code class="font-mono">/exec</code>) lalu tempel di kolom atas (tersimpan otomatis).</li>
                   </ol>
                   <button type="button" id="gdCopyScript" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 text-white transition">📋 Salin Kode Apps Script (Code.gs)</button>
@@ -767,6 +905,7 @@
     };
 
     /* ---------- Constants ---------- */
+    const APPS_SCRIPT_PROJECT_URL = "https://script.google.com/home/projects/1KBqF61aDl2AJvfTekQxtHb3O0LXcGVLdN18LmKij0qOybL6wWJiW8qV1/edit";
     const DEFAULT_WILAYAH = ["BANTEN-1","BANTEN-2","BEM-1","BEM-2","BEM-3","BEM-4","JABAR-1","JABAR-2","JABAR-3","JABAR-4","JABAR-5","JABAR-6","JAMBI-1","JAMBI-2","JAMBI-3","JATENG","KALIMANTAN","LAMPUNG-1","LAMPUNG-2","LAMPUNG-3","LAMPUNG-4","LAMPUNG-5","LOMBOK-1","LOMBOK-2","LOMBOK-3","LOMBOK-4","SUMBAWA-1","SUMBAWA-2","SUMBAWA-3","SUMSEL-1","SUMSEL-2","SUMSEL-3","SUMSEL-4","SUMSEL-5"];
     const DEFAULT_OUTLETS = [["BANTEN-1","1021","CILEGON"],["BANTEN-1","1032","JATIUWUNG"],["BANTEN-1","1037","CIMONE"],["BANTEN-1","1054","PAMULANG"],["BANTEN-1","1193","ANYER"],["BANTEN-2","1031","CIKUPA"],["BANTEN-2","1034","KORELET"],["BANTEN-2","1191","SERANG"],["BANTEN-2","1411","RANGKASBITUNG"],["BEM-1","2030","MUARA BELITI"],["BEM-1","2033","MEGANG SAKTI"],["BEM-1","2058","O MANGUN HARJO"],["BEM-1","2069","SRIKATON"],["BEM-1","2104","MUARA KELINGI"],["BEM-1","2108","CAMPUR SARI"],["BEM-1","2155","MUARA LAKITAN"],["BEM-2","2036","KEPAHIANG"],["BEM-2","2037","SUKARAJA"],["BEM-2","2040","BENGKULU 2"],["BEM-2","2057","PADANG RAMBUN"],["BEM-2","2082","BENTENG"],["BEM-2","2084","BENGKULU 1"],["BEM-2","2114","PINO RAYA"],["BEM-3","2005","CIPTA MULYA"],["BEM-3","2020","PENARIK"],["BEM-3","2032","KETAHUN"],["BEM-3","2038","IPUH"],["BEM-3","2039","PUTERI HIJAU"],["BEM-3","2051","LUBUK PINANG"],["BEM-3","2119","KARANG PULAU"],["BEM-4","2023","LUBUK LINGGAU"],["BEM-4","2031","ARGA MAKMUR"],["BEM-4","2034","LEBONG"],["BEM-4","2035","MERIGI"],["BEM-4","2080","ARMA JAYA"],["BEM-4","2103","SATELIT"],["BEM-4","2115","BABAKAN BARU"],["JABAR-1","1051","DEPOK 1"],["JABAR-1","1056","DEPOK 2"],["JABAR-1","1084","CIBINONG"],["JABAR-1","1116","CITEUREUP"],["JABAR-1","1126","TAJURHALANG"],["JABAR-1","3008","CIAWI"],["JABAR-2","1081","CIBUBUR"],["JABAR-2","1083","PONDOK GEDE"],["JABAR-2","1085","CILEUNGSI"],["JABAR-2","1095","LEUWINANGGUNG"],["JABAR-2","1113","JONGGOL"],["JABAR-2","1127","CIRANJANG"],["JABAR-3","1082","BEKASI TIMUR"],["JABAR-3","1088","BEKASI UTARA"],["JABAR-3","1089","KRANJI"],["JABAR-3","1094","BANTAR GEBANG"],["JABAR-3","1111","KARANG SATRIA"],["JABAR-4","1093","RENGASDENGKLOK"],["JABAR-4","1096","CILEBAR"],["JABAR-4","1101","CIKARANG"],["JABAR-4","1102","CIBITUNG"],["JABAR-4","1108","KOTA SERANG BARU"],["JABAR-5","1052","LIMO"],["JABAR-5","1053","SAWANGAN"],["JABAR-5","1055","BOGOR"],["JABAR-5","1057","WARU"],["JABAR-5","1062","LEUWILIANG"],["JABAR-5","1467","JASINGA"],["JABAR-6","1091","KARAWANG"],["JABAR-6","1092","TELUK JAMBE"],["JAMBI-1","2801","JAMBI"],["JAMBI-1","2802","MUARA SABAK"],["JAMBI-1","2803","RANTAU RASAU"],["JAMBI-1","2806","KUMPEH"],["JAMBI-1","2807","DENDANG"],["JAMBI-2","2293","TEMPINO"],["JAMBI-2","2805","KUALA TUNGKAL"],["JAMBI-2","2808","SENGETI"],["JAMBI-2","2809","TEBING TINGGI"],["JAMBI-2","2817","SERDANG JAYA"],["JAMBI-3","2299","SUNGAI BAHAR"],["JAMBI-3","2302","MUARA BULIAN"],["JAMBI-3","2304","SUNGAI RENGAS"],["JAMBI-3","2305","BAHAR SELATAN"],["JAMBI-3","2804","MENDALO"],["JATENG","3026","SEMARANG 1"],["JATENG","3027","SEMARANG 2"],["JATENG","4191","JEPON"],["JATENG","4192","CEPU"],["JATENG","4196","NGAWEN"],["LAMPUNG-1","2042","KALIREJO"],["LAMPUNG-1","2046","GADING REJO"],["LAMPUNG-1","2053","TALANG PADANG"],["LAMPUNG-1","2054","SENDANG AGUNG"],["LAMPUNG-1","2095","SUMBER AGUNG"],["LAMPUNG-1","2636","TANGGAMUS"],["LAMPUNG-2","2631","MULYA ASRI"],["LAMPUNG-2","2632","BANDAR JAYA"],["LAMPUNG-2","2633","UNIT 2"],["LAMPUNG-2","2635","MERAPI"],["LAMPUNG-2","2637","MULYO JADI"],["LAMPUNG-2","2641","RAJAWALI"],["LAMPUNG-2","2652","SIMPANG PEMATANG"],["LAMPUNG-3","2041","SIDOMULYO"],["LAMPUNG-3","2045","JATIMULYO"],["LAMPUNG-3","2061","TANJUNG SARI"],["LAMPUNG-3","2099","PALAS"],["LAMPUNG-3","2116","WAY SULAN"],["LAMPUNG-4","2043","KOTA GAJAH"],["LAMPUNG-4","2060","NATAR"],["LAMPUNG-4","2109","RUMBIA"],["LAMPUNG-4","2634","BANDAR LAMPUNG"],["LAMPUNG-4","2638","WATES"],["LAMPUNG-5","2024","WAY JEPARA"],["LAMPUNG-5","2044","PEKALONGAN"],["LAMPUNG-5","2049","BANDAR SRIBHAWONO"],["LAMPUNG-5","2074","PEMATANG PASIR"],["LAMPUNG-5","2118","SRIGADING"],["LOMBOK-1","7052","GERUNG"],["LOMBOK-1","7083","SIKUR"],["LOMBOK-1","7086","KOPANG"],["LOMBOK-1","7087","SENGKOL"],["LOMBOK-1","7090","SANDUBAYA"],["LOMBOK-2","7059","JEROWARU"],["LOMBOK-2","7073","SAKRA BARAT"],["LOMBOK-2","7082","PRAYA"],["LOMBOK-2","7085","KERUAK"],["LOMBOK-2","7094","SELONG"],["LOMBOK-2","7130","EMBUNG DALAM"],["LOMBOK-3","7054","SEMBALUN"],["LOMBOK-3","7068","PRINGGASELA"],["LOMBOK-3","7076","SURALAGA"],["LOMBOK-3","7081","AIKMEL"],["LOMBOK-3","7084","PRINGGABAYA"],["LOMBOK-3","7088","BATUKLIANG"],["LOMBOK-4","7060","SUKADANA"],["LOMBOK-4","7089","GONDANG"],["LOMBOK-4","7093","MATARAM"],["SUMBAWA-1","7058","BIMA 2"],["SUMBAWA-1","7062","SILA"],["SUMBAWA-1","7064","MANGGELEWA"],["SUMBAWA-1","7080","DENA"],["SUMBAWA-1","7091","DOMPU"],["SUMBAWA-1","7092","BIMA-1"],["SUMBAWA-2","7063","LUNYUK"],["SUMBAWA-2","7098","CALABAI"],["SUMBAWA-2","7106","BERINGIN JAYA"],["SUMBAWA-2","7108","KEMPO"],["SUMBAWA-2","7111","KILO"],["SUMBAWA-3","7061","PLAMPANG"],["SUMBAWA-3","7078","LABANGKA"],["SUMBAWA-3","7079","EMPANG"],["SUMBAWA-3","7095","SUMBAWA"],["SUMBAWA-3","7096","TALIWANG"],["SUMBAWA-3","7099","LANGAM"],["SUMSEL-1","2022","TANJUNG ENIM"],["SUMSEL-1","2078","KOTA AGUNG"],["SUMSEL-1","2295","GELUMBANG"],["SUMSEL-1","2297","PRABUMULIH"],["SUMSEL-2","2027","BUNUT"],["SUMSEL-2","2029","DABUK REJO"],["SUMSEL-2","2089","SINAR NUSA JAYA"],["SUMSEL-2","2294","BELITANG"],["SUMSEL-2","2296","PURWODADI"],["SUMSEL-3","2021","INDRALAYA"],["SUMSEL-3","2711","MARIANA"],["SUMSEL-3","2719","MUARA SUGIHAN"],["SUMSEL-3","2726","AIR SALEK"],["SUMSEL-4","2026","SEBERUK"],["SUMSEL-4","2028","KEMANG INDAH"],["SUMSEL-4","2047","TANJUNG BATU"],["SUMSEL-4","2292","KAYU AGUNG"],["SUMSEL-5","2025","PLAKAT TINGGI"],["SUMSEL-5","2712","TANJUNG LAGO"],["SUMSEL-5","2714","BETUNG"],["SUMSEL-5","2717","MUARA TELANG"],["SUMSEL-5","2720","SEMBAWA"]];
     let WILAYAH_LIST = [...DEFAULT_WILAYAH];
@@ -836,10 +975,10 @@
     /* ---------- Modals ---------- */
     on("btnGuide", "click", () => { const m = $("guideModal"); if (m) m.classList.remove("hidden"); });
     document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => { const m = $(b.dataset.close); if (m) m.classList.add("hidden"); }));
-    ["guideModal", "photoModal", "histModal", "gdriveModal"].forEach(id => { const m = $(id); if (m) m.addEventListener("click", e => { if (e.target === m) m.classList.add("hidden"); }); });
+    ["guideModal", "photoModal", "histModal", "gdriveModal", "loginModal"].forEach(id => { const m = $(id); if (m) m.addEventListener("click", e => { if (e.target === m) m.classList.add("hidden"); }); });
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
-        ["guideModal", "photoModal", "histModal", "gdriveModal"].forEach(id => { const m = $(id); if (m) m.classList.add("hidden"); });
+        ["guideModal", "photoModal", "histModal", "gdriveModal", "loginModal"].forEach(id => { const m = $(id); if (m) m.classList.add("hidden"); });
         ["wilMenu", "kodeMenu", "namaMenu"].forEach(id => { const m = $(id); if (m) m.classList.add("hidden"); });
       }
     });
@@ -1525,13 +1664,15 @@
       }
     });
 
-    /* ---------- Google Drive Folder Explorer & Integration ---------- */
+    /* ---------- Google Drive Folder Explorer & Apps Script Auth Integration ---------- */
     const GD_CID_KEY = "bpac_gd_client_id_v1";
     const GD_APIKEY_KEY = "bpac_gd_api_key_v1";
     const GD_SCRIPT_KEY = "bpac_gd_script_url_v1";
     const GD_TAB_KEY = "bpac_gd_tab_v2";
     const GD_PUB_FOLDER_KEY = "bpac_gd_pub_folder_v1";
     const GD_TARGET_FOLDER_KEY = "bpac_gd_target_folder_v1";
+    const AUTH_SESSION_KEY = "bpac_auth_session_v1";
+    const AUTH_AUTOSAVE_KEY = "bpac_auth_autosave_v1";
     const DEFAULT_TARGET_FOLDER_URL = "https://drive.google.com/drive/folders/1p43ROW_jiZI66w_QmR6ceZ_deTfRufVK?usp=drive_link";
     const GD_MIME_FOLDER = "application/vnd.google-apps.folder";
     const GD_MIME_SHEET = "application/vnd.google-apps.spreadsheet";
@@ -1544,59 +1685,176 @@
     ];
 
     const APPS_SCRIPT_SNIPPET = [
+      "/**",
+      " * Google Apps Script Backend untuk Bulk Photo Authenticity Checker",
+      " * Project: " + APPS_SCRIPT_PROJECT_URL,
+      " */",
       "const DEFAULT_FOLDER_ID = '1p43ROW_jiZI66w_QmR6ceZ_deTfRufVK';",
+      "const SAVE_FOLDER_ID = '1p43ROW_jiZI66w_QmR6ceZ_deTfRufVK';",
+      "const SAVE_SPREADSHEET_ID = ''; // Opsional: isi ID Google Sheets target jika ingin 1 file tetap",
+      "const TOKEN_TTL_SECONDS = 21600; // 6 jam",
+      "",
+      "const DEFAULT_USERS = {",
+      "  admin: { password: 'admin123', name: 'Admin Audit LKP', role: 'ADMIN' },",
+      "  auditor: { password: 'audit123', name: 'Auditor Lapangan', role: 'AUDITOR' }",
+      "};",
+      "",
+      "function getUsersMap_() {",
+      "  const raw = PropertiesService.getScriptProperties().getProperty('USERS_JSON');",
+      "  if (raw) { try { const p = JSON.parse(raw); if (p && typeof p === 'object') return p; } catch (e) {} }",
+      "  return DEFAULT_USERS;",
+      "}",
+      "",
+      "function getDownloadCredentials_() {",
+      "  const props = PropertiesService.getScriptProperties();",
+      "  return {",
+      "    defaultFolderId: props.getProperty('DEFAULT_FOLDER_ID') || DEFAULT_FOLDER_ID,",
+      "    saveFolderId: props.getProperty('SAVE_FOLDER_ID') || SAVE_FOLDER_ID,",
+      "    proxyUrl: props.getProperty('PROXY_URL') || '',",
+      "    apiKey: props.getProperty('DRIVE_API_KEY') || '',",
+      "    oauthClientId: props.getProperty('OAUTH_CLIENT_ID') || ''",
+      "  };",
+      "}",
+      "",
+      "function verifyToken_(token) {",
+      "  if (!token) return null;",
+      "  const raw = CacheService.getScriptCache().get('bpac_tok_' + token);",
+      "  if (!raw) return null;",
+      "  try { return JSON.parse(raw); } catch (e) { return null; }",
+      "}",
+      "",
+      "function createSession_(username, info) {",
+      "  const token = Utilities.getUuid().replace(/-/g, '') + '_' + Date.now().toString(36);",
+      "  const session = { username: username, name: info.name || username, role: info.role || 'USER', loginAt: new Date().toISOString() };",
+      "  CacheService.getScriptCache().put('bpac_tok_' + token, JSON.stringify(session), TOKEN_TTL_SECONDS);",
+      "  return { token: token, user: session };",
+      "}",
       "",
       "function doGet(e) {",
       "  try {",
       "    const p = (e && e.parameter) || {};",
-      "    const action = p.action || 'list';",
-      "",
-      "    if (action === 'download') {",
-      "      const id = (p.fileId || '').trim();",
-      "      if (!id) return jsonOut({ ok: false, error: 'fileId kosong' });",
-      "      const file = DriveApp.getFileById(id);",
-      "      const mime = file.getMimeType();",
-      "      let name = file.getName(), bytes, outMime = mime;",
-      "      if (mime === MimeType.GOOGLE_SHEETS) {",
-      "        const resp = UrlFetchApp.fetch(",
-      "          'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(id) + '/export?format=xlsx',",
-      "          { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } }",
-      "        );",
-      "        bytes = resp.getContent();",
-      "        outMime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';",
-      "        if (!/\\.xlsx$/i.test(name)) name += '.xlsx';",
-      "      } else {",
-      "        bytes = file.getBlob().getBytes();",
-      "      }",
-      "      return jsonOut({ ok: true, id: id, name: name, mimeType: outMime, base64: Utilities.base64Encode(bytes) });",
-      "    }",
-      "",
-      "    const folderId = (p.folderId || DEFAULT_FOLDER_ID).trim();",
-      "    const folder = DriveApp.getFolderById(folderId);",
-      "    const items = [];",
-      "    const subs = folder.getFolders();",
-      "    while (subs.hasNext()) {",
-      "      const sf = subs.next();",
-      "      items.push({ id: sf.getId(), name: sf.getName(), isFolder: true, isSheet: false, mimeType: 'application/vnd.google-apps.folder', size: 0, modified: sf.getLastUpdated().toISOString() });",
-      "    }",
-      "    const files = folder.getFiles();",
-      "    while (files.hasNext()) {",
-      "      const f = files.next();",
-      "      const mime = f.getMimeType();",
-      "      items.push({ id: f.getId(), name: f.getName(), isFolder: false, isSheet: mime === MimeType.GOOGLE_SHEETS, mimeType: mime, size: f.getSize(), modified: f.getLastUpdated().toISOString() });",
-      "    }",
-      "    items.sort(function(a, b) { return (b.isFolder - a.isFolder) || a.name.localeCompare(b.name); });",
-      "    return jsonOut({ ok: true, folderId: folder.getId(), title: folder.getName(), items: items });",
+      "    const action = (p.action || 'list').trim();",
+      "    if (action === 'ping') return jsonOut_({ ok: true, time: new Date().toISOString() });",
+      "    if (action === 'download') return handleDownload_(p.fileId);",
+      "    if (action === 'list') return handleList_(p.folderId);",
+      "    return jsonOut_({ ok: false, error: 'Action GET tidak dikenali: ' + action });",
       "  } catch (err) {",
-      "    return jsonOut({ ok: false, error: err && err.message ? err.message : String(err) });",
+      "    return jsonOut_({ ok: false, error: err && err.message ? err.message : String(err) });",
       "  }",
       "}",
       "",
-      "function jsonOut(obj) {",
+      "function doPost(e) {",
+      "  try {",
+      "    const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');",
+      "    const action = String(body.action || '').trim();",
+      "    if (action === 'login') {",
+      "      const username = String(body.username || '').trim().toLowerCase();",
+      "      const password = String(body.password || '');",
+      "      const u = getUsersMap_()[username];",
+      "      if (!u || String(u.password) !== password) return jsonOut_({ ok: false, error: 'Username atau password salah.' });",
+      "      const sess = createSession_(username, u);",
+      "      return jsonOut_({ ok: true, token: sess.token, user: sess.user, credentials: getDownloadCredentials_() });",
+      "    }",
+      "    if (action === 'verify') {",
+      "      const user = verifyToken_(String(body.token || '').trim());",
+      "      if (!user) return jsonOut_({ ok: false, error: 'Sesi sudah berakhir, silakan login ulang.' });",
+      "      return jsonOut_({ ok: true, user: user, credentials: getDownloadCredentials_() });",
+      "    }",
+      "    if (action === 'logout') {",
+      "      const tok = String(body.token || '').trim();",
+      "      if (tok) CacheService.getScriptCache().remove('bpac_tok_' + tok);",
+      "      return jsonOut_({ ok: true });",
+      "    }",
+      "    if (action === 'list') return handleList_(body.folderId);",
+      "    if (action === 'download') return handleDownload_(body.fileId);",
+      "    if (action === 'save') {",
+      "      const user = verifyToken_(String(body.token || '').trim());",
+      "      if (!user) return jsonOut_({ ok: false, error: 'Harus login terlebih dahulu untuk menyimpan data.' });",
+      "      return handleSaveAudit_(user, body.payload || {});",
+      "    }",
+      "    return jsonOut_({ ok: false, error: 'Action POST tidak dikenali: ' + action });",
+      "  } catch (err) {",
+      "    return jsonOut_({ ok: false, error: err && err.message ? err.message : String(err) });",
+      "  }",
+      "}",
+      "",
+      "function handleList_(folderIdParam) {",
+      "  const creds = getDownloadCredentials_();",
+      "  const folderId = String(folderIdParam || creds.defaultFolderId || DEFAULT_FOLDER_ID).trim();",
+      "  const folder = DriveApp.getFolderById(folderId);",
+      "  const items = [];",
+      "  const subs = folder.getFolders();",
+      "  while (subs.hasNext()) {",
+      "    const sf = subs.next();",
+      "    items.push({ id: sf.getId(), name: sf.getName(), isFolder: true, isSheet: false, mimeType: 'application/vnd.google-apps.folder', size: 0, modified: sf.getLastUpdated().toISOString() });",
+      "  }",
+      "  const files = folder.getFiles();",
+      "  while (files.hasNext()) {",
+      "    const f = files.next();",
+      "    const mime = f.getMimeType();",
+      "    items.push({ id: f.getId(), name: f.getName(), isFolder: false, isSheet: mime === MimeType.GOOGLE_SHEETS, mimeType: mime, size: f.getSize(), modified: f.getLastUpdated().toISOString() });",
+      "  }",
+      "  items.sort(function(a, b) { return (b.isFolder - a.isFolder) || a.name.localeCompare(b.name); });",
+      "  return jsonOut_({ ok: true, folderId: folder.getId(), title: folder.getName(), items: items });",
+      "}",
+      "",
+      "function handleDownload_(fileIdParam) {",
+      "  const id = String(fileIdParam || '').trim();",
+      "  if (!id) return jsonOut_({ ok: false, error: 'fileId kosong' });",
+      "  const file = DriveApp.getFileById(id);",
+      "  const mime = file.getMimeType();",
+      "  let name = file.getName(), bytes, outMime = mime;",
+      "  if (mime === MimeType.GOOGLE_SHEETS) {",
+      "    const resp = UrlFetchApp.fetch('https://docs.google.com/spreadsheets/d/' + encodeURIComponent(id) + '/export?format=xlsx', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } });",
+      "    bytes = resp.getContent();",
+      "    outMime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';",
+      "    if (!/\\.xlsx$/i.test(name)) name += '.xlsx';",
+      "  } else {",
+      "    bytes = file.getBlob().getBytes();",
+      "  }",
+      "  return jsonOut_({ ok: true, id: id, name: name, mimeType: outMime, base64: Utilities.base64Encode(bytes) });",
+      "}",
+      "",
+      "function handleSaveAudit_(user, payload) {",
+      "  const props = PropertiesService.getScriptProperties();",
+      "  const targetSsId = props.getProperty('SAVE_SPREADSHEET_ID') || SAVE_SPREADSHEET_ID;",
+      "  const saveFolderId = props.getProperty('SAVE_FOLDER_ID') || SAVE_FOLDER_ID;",
+      "  const tz = Session.getScriptTimeZone() || 'Asia/Jakarta';",
+      "  const stamp = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm');",
+      "  const titleSuffix = payload.titleSuffix ? (' ' + payload.titleSuffix) : '';",
+      "  const ssName = 'Hasil Audit LKP' + titleSuffix + ' (' + stamp + ' - ' + user.username + ')';",
+      "  let ss;",
+      "  if (targetSsId) { ss = SpreadsheetApp.openById(targetSsId); }",
+      "  else {",
+      "    ss = SpreadsheetApp.create(ssName);",
+      "    if (saveFolderId) { try { const file = DriveApp.getFileById(ss.getId()); DriveApp.getFolderById(saveFolderId).addFile(file); DriveApp.getRootFolder().removeFile(file); } catch (e) {} }",
+      "  }",
+      "  const writeSheet_ = function(sheetName, headers, rows) {",
+      "    let sh = ss.getSheetByName(sheetName);",
+      "    if (!sh) sh = ss.insertSheet(sheetName); else sh.clearContents();",
+      "    const data = [headers].concat(rows || []);",
+      "    if (data.length && headers.length) { sh.getRange(1, 1, data.length, headers.length).setValues(data); sh.getRange(1, 1, 1, headers.length).setFontWeight('bold'); }",
+      "  };",
+      "  if (payload.kualitasFoto && payload.kualitasFoto.headers) writeSheet_('KUALITAS LKP FOTO', payload.kualitasFoto.headers, payload.kualitasFoto.rows);",
+      "  if (payload.auditFoto && payload.auditFoto.headers) writeSheet_('AUDIT KEASLIAN FOTO', payload.auditFoto.headers, payload.auditFoto.rows);",
+      "  if (payload.kualitasHistory && payload.kualitasHistory.headers) writeSheet_('KUALITAS LKP HISTORY', payload.kualitasHistory.headers, payload.kualitasHistory.rows);",
+      "  if (payload.summaryHistory && payload.summaryHistory.headers) writeSheet_('SUMMARY HISTORY LKP', payload.summaryHistory.headers, payload.summaryHistory.rows);",
+      "  if (payload.auditHistory && payload.auditHistory.headers) writeSheet_('AUDIT HISTORY LKP', payload.auditHistory.headers, payload.auditHistory.rows);",
+      "  let logSh = ss.getSheetByName('SAVE_LOG');",
+      "  if (!logSh) { logSh = ss.insertSheet('SAVE_LOG'); logSh.appendRow(['WAKTU SIMPAN','USERNAME','NAMA USER','TOTAL FOTO','VALID','PERLU CEK','TIDAK VALID','GAGAL DOWNLOAD','TOTAL PIC HISTORY','SUMBER FILE']); logSh.getRange(1,1,1,10).setFontWeight('bold'); }",
+      "  const m = payload.meta || {}, s = m.summary || {};",
+      "  logSh.appendRow([stamp, user.username, user.name, m.totalPhotos || 0, s.valid || 0, s.perluCek || 0, s.tidakValid || 0, s.gagalDownload || 0, m.totalHistoryPics || 0, (m.fileNames || []).join(', ')]);",
+      "  const defSh = ss.getSheetByName('Sheet1');",
+      "  if (defSh && ss.getSheets().length > 1 && defSh.getLastRow() === 0) { try { ss.deleteSheet(defSh); } catch (e) {} }",
+      "  return jsonOut_({ ok: true, spreadsheetId: ss.getId(), spreadsheetName: ss.getName(), spreadsheetUrl: ss.getUrl(), savedAt: stamp, savedBy: user.name || user.username });",
+      "}",
+      "",
+      "function jsonOut_(obj) {",
       "  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);",
       "}"
     ].join("\n");
 
+    let authSession = null; // { token, user, credentials, scriptUrl, lastSave }
     let gdAccessToken = "", gdTokenExpiry = 0, gdGsiPromise = null;
     let gdLoc = "mydrive";
     let gdPath = [{ id: "root", name: "My Drive", loc: "mydrive" }];
@@ -1606,15 +1864,27 @@
     let gdPubPath = [], gdPubItems = [];
     const gdPubSelected = new Map();
 
-    const getGdScriptUrl = () => ($("gdScriptUrl") ? $("gdScriptUrl").value.trim() : "");
+    const getGdScriptUrl = () => {
+      const a = ($("gdScriptUrl") ? $("gdScriptUrl").value.trim() : "");
+      const b = ($("authScriptUrl") ? $("authScriptUrl").value.trim() : "");
+      return a || b || (authSession && authSession.scriptUrl) || "";
+    };
     const getGdApiKey = () => ($("gdApiKey") ? $("gdApiKey").value.trim() : "");
+
+    function syncScriptUrlInputs(val, sourceId = "") {
+      const clean = String(val || "").trim();
+      if (sourceId !== "gdScriptUrl" && $("gdScriptUrl")) $("gdScriptUrl").value = clean;
+      if (sourceId !== "authScriptUrl" && $("authScriptUrl")) $("authScriptUrl").value = clean;
+      try { localStorage.setItem(GD_SCRIPT_KEY, clean); } catch {}
+      updateScriptBadge();
+    }
 
     function updateScriptBadge() {
       const u = getGdScriptUrl(), el = $("gdScriptBadge");
       if (!el) return;
       if (!u) { el.textContent = "Belum diisi"; el.className = "text-[10px] font-mono text-slate-400"; }
       else if (/^https:\/\/script\.google\.com\/macros\/s\/[^/\s]+\/exec/i.test(u)) {
-        el.textContent = "✓ Siap (tanpa API Key)";
+        el.textContent = authSession ? "✓ Aktif (dari Login Cloud)" : "✓ Siap (tanpa API Key)";
         el.className = "text-[10px] font-bold text-emerald-600 dark:text-emerald-400";
       } else {
         el.textContent = "Harus URL .../exec dari Deploy Web App";
@@ -1629,6 +1899,349 @@
       else if (/^AIza[0-9A-Za-z_-]{20,}$/.test(k)) { el.textContent = "✓ Aktif"; el.className = "font-bold text-emerald-600 dark:text-emerald-400"; }
       else { el.textContent = "Cek format"; el.className = "font-semibold text-amber-600 dark:text-amber-400"; }
     }
+
+    async function copyAppsScriptCode() {
+      try {
+        await navigator.clipboard.writeText(APPS_SCRIPT_SNIPPET);
+        notify("Kode Google Apps Script (Code.gs) berhasil disalin ke clipboard!", "ok");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = APPS_SCRIPT_SNIPPET;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        notify("Kode Google Apps Script (Code.gs) berhasil disalin!", "ok");
+      }
+    }
+
+    function persistAuthSession(remember = true) {
+      try {
+        localStorage.removeItem(AUTH_SESSION_KEY);
+        sessionStorage.removeItem(AUTH_SESSION_KEY);
+        if (authSession) {
+          const store = remember ? localStorage : sessionStorage;
+          store.setItem(AUTH_SESSION_KEY, JSON.stringify(authSession));
+        }
+      } catch {}
+    }
+
+    function applyDownloadCredentialsFromAppsScript(creds, scriptUrl) {
+      if (scriptUrl) syncScriptUrlInputs(scriptUrl);
+      if (!creds || typeof creds !== "object") return;
+      if (creds.defaultFolderId) {
+        const folderUrl = /^https?:/i.test(creds.defaultFolderId)
+          ? creds.defaultFolderId
+          : `https://drive.google.com/drive/folders/${creds.defaultFolderId}`;
+        if ($("gdPubFolderUrl")) $("gdPubFolderUrl").value = folderUrl;
+        if ($("gdTargetFolder")) $("gdTargetFolder").value = folderUrl;
+        try {
+          localStorage.setItem(GD_PUB_FOLDER_KEY, folderUrl);
+          localStorage.setItem(GD_TARGET_FOLDER_KEY, folderUrl);
+        } catch {}
+      }
+      if (creds.apiKey && $("gdApiKey")) {
+        $("gdApiKey").value = creds.apiKey;
+        try { localStorage.setItem(GD_APIKEY_KEY, creds.apiKey); } catch {}
+        updateApiKeyBadge();
+      }
+      if (creds.oauthClientId && $("gdClientId")) {
+        $("gdClientId").value = creds.oauthClientId;
+        try { localStorage.setItem(GD_CID_KEY, creds.oauthClientId); } catch {}
+      }
+      if (creds.proxyUrl && $("proxy") && !["localhost", "127.0.0.1"].includes(location.hostname)) {
+        $("proxy").value = creds.proxyUrl;
+        saveS();
+      }
+    }
+
+    function updateAuthUI() {
+      const loggedIn = !!(authSession && authSession.token);
+      const hasData = results.length > 0 || !!(HIST && HIST.pics && HIST.pics.length);
+      if ($("btnLoginLabel")) {
+        $("btnLoginLabel").textContent = loggedIn
+          ? `${authSession.user?.name || authSession.user?.username || "User"}`
+          : "Login Cloud";
+      }
+      if ($("btnLogin")) {
+        $("btnLogin").className = loggedIn
+          ? "inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 shadow-sm transition"
+          : "inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-sm transition";
+      }
+      if ($("btnHeaderLogout")) $("btnHeaderLogout").classList.toggle("hidden", !loggedIn);
+      if ($("cloudStatusBar")) $("cloudStatusBar").classList.toggle("hidden", !loggedIn);
+      if ($("loginFormWrap")) $("loginFormWrap").classList.toggle("hidden", loggedIn);
+      if ($("loginActiveWrap")) $("loginActiveWrap").classList.toggle("hidden", !loggedIn);
+
+      if ($("btnSaveCloud")) {
+        $("btnSaveCloud").classList.toggle("hidden", !loggedIn || !hasData);
+        $("btnSaveCloud").disabled = !hasData;
+      }
+      if ($("btnSaveCloudFoto")) {
+        $("btnSaveCloudFoto").classList.toggle("hidden", !loggedIn);
+        $("btnSaveCloudFoto").disabled = !hasData;
+      }
+      if ($("btnSaveCloudHist")) {
+        $("btnSaveCloudHist").classList.toggle("hidden", !loggedIn);
+        $("btnSaveCloudHist").disabled = !hasData;
+      }
+      if ($("btnSaveFromModal")) $("btnSaveFromModal").disabled = !hasData;
+
+      if (loggedIn) {
+        const u = authSession.user || {};
+        const c = authSession.credentials || {};
+        if ($("cloudUserText")) $("cloudUserText").textContent = `${u.name || u.username} (${u.role || "USER"})`;
+        if ($("authActiveName")) $("authActiveName").textContent = `${u.name || u.username}`;
+        if ($("authActiveMeta")) $("authActiveMeta").textContent = `@${u.username || "-"} · Role: ${u.role || "USER"} · Endpoint: ${authSession.scriptUrl}`;
+        const credParts = [
+          `Apps Script: aktif`,
+          c.defaultFolderId ? `Folder: ${c.defaultFolderId}` : "",
+          c.proxyUrl ? `Proxy: aktif` : "",
+          c.apiKey ? `API Key: aktif` : "",
+          c.oauthClientId ? `OAuth Client: aktif` : ""
+        ].filter(Boolean);
+        if ($("authCredSummary")) $("authCredSummary").textContent = credParts.join(" · ");
+        if (authSession.lastSave && authSession.lastSave.spreadsheetUrl) {
+          if ($("cloudLastSaveLink")) {
+            $("cloudLastSaveLink").href = authSession.lastSave.spreadsheetUrl;
+            $("cloudLastSaveLink").classList.remove("hidden");
+          }
+          if ($("authLastSaveBox")) $("authLastSaveBox").classList.remove("hidden");
+          if ($("authLastSaveText")) $("authLastSaveText").textContent = `Tersimpan: ${authSession.lastSave.spreadsheetName} (${authSession.lastSave.savedAt})`;
+          if ($("authLastSaveUrl")) $("authLastSaveUrl").href = authSession.lastSave.spreadsheetUrl;
+        }
+      } else {
+        if ($("cloudLastSaveLink")) $("cloudLastSaveLink").classList.add("hidden");
+        if ($("authLastSaveBox")) $("authLastSaveBox").classList.add("hidden");
+      }
+      updateScriptBadge();
+    }
+
+    async function postAppsScriptJson(scriptUrl, bodyObj, timeoutMs = 45000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const resp = await fetch(scriptUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(bodyObj),
+          redirect: "follow",
+          signal: ctrl.signal
+        });
+        if (!resp.ok) throw new Error("Apps Script HTTP " + resp.status);
+        const text = await resp.text();
+        let data;
+        try { data = JSON.parse(text); }
+        catch {
+          if (/accounts\.google\.com|servicelogin|<!doctype html/i.test(text)) {
+            throw new Error("Apps Script meminta login Google. Pastikan Deploy Web App diatur: Execute as = Me, Who has access = Anyone.");
+          }
+          throw new Error("Respons Apps Script bukan JSON valid. Pastikan Anda sudah menempel Code.gs terbaru dan membuat Deployment baru.");
+        }
+        if (!data || !data.ok) throw new Error((data && data.error) || "Apps Script mengembalikan error.");
+        return data;
+      } finally { clearTimeout(timer); }
+    }
+
+    async function doLogin() {
+      const scriptUrl = ($("authScriptUrl") ? $("authScriptUrl").value.trim() : "") || getGdScriptUrl();
+      const username = $("loginUser") ? $("loginUser").value.trim() : "";
+      const password = $("loginPass") ? $("loginPass").value : "";
+      const st = $("loginStatus"), btn = $("btnDoLogin");
+      if (!scriptUrl || !/^https:\/\/script\.google\.com\/macros\/s\/[^/\s]+\/exec/i.test(scriptUrl)) {
+        const msg = "Masukkan Web App URL Google Apps Script yang valid (berakhiran /exec).";
+        if (st) st.textContent = msg;
+        notify(msg, "warn");
+        return;
+      }
+      if (!username || !password) {
+        const msg = "Username dan password wajib diisi.";
+        if (st) st.textContent = msg;
+        notify(msg, "warn");
+        return;
+      }
+      if (btn) btn.disabled = true;
+      if (st) st.textContent = "Memverifikasi kredensial ke Google Apps Script...";
+      try {
+        const res = await postAppsScriptJson(scriptUrl, { action: "login", username, password }, 30000);
+        authSession = {
+          token: res.token,
+          user: res.user || { username, name: username, role: "USER" },
+          credentials: res.credentials || {},
+          scriptUrl,
+          remember: isOn("loginRemember"),
+          lastSave: null
+        };
+        applyDownloadCredentialsFromAppsScript(authSession.credentials, scriptUrl);
+        persistAuthSession(authSession.remember);
+        if ($("loginPass")) $("loginPass").value = "";
+        if (st) st.textContent = "";
+        updateAuthUI();
+        notify(`Login berhasil sebagai ${authSession.user.name}! Kredensial download dari Apps Script aktif & fitur Simpan Cloud siap digunakan.`, "ok");
+        if ($("loginModal")) $("loginModal").classList.add("hidden");
+      } catch (e) {
+        const msg = e && e.message ? e.message : String(e);
+        if (st) st.textContent = msg;
+        notify("Login gagal: " + msg, "bad");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function doLogout(silent = false) {
+      const prev = authSession;
+      authSession = null;
+      persistAuthSession(false);
+      updateAuthUI();
+      if (prev && prev.scriptUrl && prev.token) {
+        try { await postAppsScriptJson(prev.scriptUrl, { action: "logout", token: prev.token }, 10000); } catch {}
+      }
+      if (!silent) notify("Anda telah keluar. Mode lokal tetap berjalan normal.", "info");
+    }
+
+    async function refreshCredentialsFromAppsScript() {
+      if (!authSession || !authSession.scriptUrl || !authSession.token) return;
+      const btn = $("btnRefreshCreds");
+      if (btn) btn.disabled = true;
+      try {
+        const res = await postAppsScriptJson(authSession.scriptUrl, { action: "verify", token: authSession.token }, 25000);
+        authSession.user = res.user || authSession.user;
+        authSession.credentials = res.credentials || authSession.credentials;
+        applyDownloadCredentialsFromAppsScript(authSession.credentials, authSession.scriptUrl);
+        persistAuthSession(authSession.remember !== false);
+        updateAuthUI();
+        notify("Kredensial download berhasil disegarkan dari Google Apps Script.", "ok");
+      } catch (e) {
+        notify("Sesi login berakhir atau gagal verifikasi: " + (e.message || e), "warn");
+        await doLogout(true);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function buildExportDataset() {
+      const fmt = d => d ? d.replace(/(\d{4})(\d{2})(\d{2})/, "$3/$2/$1") : "";
+      const FOTO_HDR = [
+        "TGL PENUGASAN","CLUSTER","ID CABANG","NAMA CABANG","NO KONTRAK","ID PIC","NAMA PIC",
+        "FOTO KUNJUNGAN","KETERANGAN","VALIDITY","DETEKSI AI","SKOR AI",
+        "JENIS FOTO","SKOR VARIASI WARNA","SKOR DETAIL OBJEK","STATUS DUPLIKAT",
+        "DUPLIKAT DENGAN","TGL URL","TGL STAMP","GPS STAMP","OCR STAMP","SUMBER FILE"
+      ];
+      const all = results.map(r => ({
+        "TGL PENUGASAN": fmt(r.tgl), "CLUSTER": r.wilayah || "", "ID CABANG": r.idcab || "", "NAMA CABANG": r.nmcab || "", "NO KONTRAK": r.kontrak || "", "ID PIC": r.idpic || "", "NAMA PIC": r.nama || "",
+        "FOTO KUNJUNGAN": r.url || "", "KETERANGAN": (r.reason || "").toUpperCase(), "VALIDITY": r.status || "", "DETEKSI AI": r.ai || "", "SKOR AI": r.aiScore || "",
+        "JENIS FOTO": r.jenisFoto || "",
+        "SKOR VARIASI WARNA": toNumOrBlank(r.skorVariasiWarna),
+        "SKOR DETAIL OBJEK": toNumOrBlank(r.skorDetailObjek),
+        "STATUS DUPLIKAT": r.statusDuplikat || (r.dup ? `Duplikat (sama dgn ${r.dup})` : "-"),
+        "DUPLIKAT DENGAN": r.dup || "",
+        "TGL URL": r.urlDate || "", "TGL STAMP": r.stampDate || "", "GPS STAMP": r.gps || "", "OCR STAMP": r.ocr || "", "SUMBER FILE": r.file || ""
+      }));
+      const flagged = all.filter(r => r["VALIDITY"] !== "VALID");
+      const ds = [...new Set(results.map(r => r.tgl || r.urlDate).filter(Boolean))].sort();
+      const fdn = d => d.replace(/(\d{4})(\d{2})(\d{2})/, "$3-$2-$1");
+      const titleSuffix = !ds.length ? "" : ds.length === 1 ? fdn(ds[0]) : `${fdn(ds[0])} to ${fdn(ds[ds.length - 1])}`;
+      const cntSt = s => results.filter(r => r.status === s).length;
+      const toMatrix = (objs, hdrs) => objs.map(o => hdrs.map(h => o[h] ?? ""));
+
+      const payload = {
+        titleSuffix,
+        meta: {
+          totalPhotos: results.length,
+          summary: { valid: cntSt("VALID"), perluCek: cntSt("PERLU CEK"), tidakValid: cntSt("TIDAK VALID"), gagalDownload: cntSt("GAGAL DOWNLOAD") },
+          totalHistoryPics: HIST && HIST.pics ? HIST.pics.length : 0,
+          fileNames: loadedFiles.map(f => f.name)
+        },
+        kualitasFoto: { headers: FOTO_HDR, rows: toMatrix(flagged, FOTO_HDR) },
+        auditFoto: { headers: FOTO_HDR, rows: toMatrix(all, FOTO_HDR) }
+      };
+
+      if (HIST && HIST.pics && HIST.pics.length) {
+        const H1 = ["TGL PENUGASAN","CLUSTER","ID CABANG","NAMA CABANG","ID PIC","NAMA PIC","KESESUAIAN HISTORIS LKP","CATATAN FOTO","DETAIL KESESUAIAN HISTORIS LKP"];
+        const h1Objs = HIST.pics.filter(x => !x.ok).map(x => ({
+          "TGL PENUGASAN": fmt(x.m.tgl), "CLUSTER": x.m.cluster || x.f.cluster || "", "ID CABANG": x.m.idcab || x.f.idcab || "", "NAMA CABANG": x.m.nmcab || x.f.nmcab || "",
+          "ID PIC": x.m.idpic, "NAMA PIC": x.m.nama || x.f.nama || "", "KESESUAIAN HISTORIS LKP": x.shortLabel, "CATATAN FOTO": x.catatanFoto || "", "DETAIL KESESUAIAN HISTORIS LKP": x.detail
+        }));
+        const HS = ["NAMA WILAYAH","TGL LKP","ID CABANG","NAMA CABANG","ID PIC","NAMA PIC","JML LKP (NON-BAYAR)","KESIMPULAN KETERANGAN","STATUS","DETAIL EVALUASI","CATATAN FOTO"];
+        const hsObjs = HIST.pics.map(x => ({
+          "NAMA WILAYAH": x.m.cluster || x.f.cluster || "", "TGL LKP": fmt(x.m.tgl), "ID CABANG": x.m.idcab || x.f.idcab || "", "NAMA CABANG": x.m.nmcab || x.f.nmcab || "",
+          "ID PIC": x.m.idpic, "NAMA PIC": x.m.nama || x.f.nama || "", "JML LKP (NON-BAYAR)": x.jml, "KESIMPULAN KETERANGAN": x.kesimpulan, "STATUS": x.status, "DETAIL EVALUASI": x.detail, "CATATAN FOTO": x.catatanFoto || ""
+        }));
+        const H2 = ["TGL LKP","CLUSTER","ID PIC","NAMA PIC","NO KONTRAK","KETERANGAN","PANJANG KARAKTER","AUTO UPDATE","STATUS PIC","KESESUAIAN HISTORIS LKP","DETAIL EVALUASI","CATATAN FOTO","DETEKSI AI FOTO"];
+        const h2Objs = HIST.det.map(d => ({ ...d, "TGL LKP": fmt(d["TGL LKP"]) }));
+        payload.kualitasHistory = { headers: H1, rows: toMatrix(h1Objs, H1) };
+        payload.summaryHistory = { headers: HS, rows: toMatrix(hsObjs, HS) };
+        payload.auditHistory = { headers: H2, rows: toMatrix(h2Objs, H2) };
+      }
+      return payload;
+    }
+
+    async function saveToAppsScript() {
+      if (!authSession || !authSession.token || !authSession.scriptUrl) {
+        notify("Silakan login terlebih dahulu untuk menyimpan data ke Google Apps Script.", "warn");
+        if ($("loginModal")) $("loginModal").classList.remove("hidden");
+        return;
+      }
+      if (!results.length && !(HIST && HIST.pics && HIST.pics.length)) {
+        notify("Belum ada hasil audit untuk disimpan.", "warn");
+        return;
+      }
+      const btns = [$("btnSaveCloud"), $("btnSaveCloudFoto"), $("btnSaveCloudHist"), $("btnSaveFromModal")].filter(Boolean);
+      btns.forEach(b => { b.disabled = true; });
+      if ($("st")) $("st").textContent = "Menyimpan hasil audit ke Google Apps Script...";
+      try {
+        const payload = buildExportDataset();
+        const res = await postAppsScriptJson(authSession.scriptUrl, {
+          action: "save",
+          token: authSession.token,
+          payload
+        }, 60000);
+        authSession.lastSave = {
+          spreadsheetId: res.spreadsheetId,
+          spreadsheetName: res.spreadsheetName,
+          spreadsheetUrl: res.spreadsheetUrl,
+          savedAt: res.savedAt
+        };
+        persistAuthSession(authSession.remember !== false);
+        updateAuthUI();
+        if ($("st")) $("st").textContent = `Data tersimpan ke Google Sheets: ${res.spreadsheetName}`;
+        notify(`Berhasil disimpan ke Google Apps Script!\nFile: ${res.spreadsheetName}`, "ok");
+      } catch (e) {
+        const msg = e && e.message ? e.message : String(e);
+        if ($("st")) $("st").textContent = "Gagal menyimpan ke Apps Script: " + msg;
+        notify("Gagal menyimpan ke Apps Script: " + msg, "bad");
+        if (/login/i.test(msg)) await doLogout(true);
+      } finally {
+        btns.forEach(b => { b.disabled = false; });
+        updateAuthUI();
+      }
+    }
+
+    on("btnLogin", "click", () => {
+      if ($("authScriptUrl") && !$("authScriptUrl").value.trim()) $("authScriptUrl").value = getGdScriptUrl();
+      if ($("loginStatus")) $("loginStatus").textContent = "";
+      updateAuthUI();
+      if ($("loginModal")) $("loginModal").classList.remove("hidden");
+      if (!authSession && $("loginUser")) $("loginUser").focus();
+    });
+    on("btnHeaderLogout", "click", () => doLogout(false));
+    on("btnLogout", "click", () => doLogout(false));
+    on("btnDoLogin", "click", doLogin);
+    on("loginUser", "keydown", e => { if (e.key === "Enter") { e.preventDefault(); if ($("loginPass")) $("loginPass").focus(); } });
+    on("loginPass", "keydown", e => { if (e.key === "Enter") { e.preventDefault(); doLogin(); } });
+    on("btnTogglePass", "click", () => {
+      const p = $("loginPass");
+      if (!p) return;
+      p.type = p.type === "password" ? "text" : "password";
+    });
+    on("btnRefreshCreds", "click", refreshCredentialsFromAppsScript);
+    on("btnSaveCloud", "click", saveToAppsScript);
+    on("btnSaveCloudFoto", "click", saveToAppsScript);
+    on("btnSaveCloudHist", "click", saveToAppsScript);
+    on("btnSaveFromModal", "click", saveToAppsScript);
+    on("authCopyScript", "click", copyAppsScriptCode);
+    on("authScriptUrl", "input", e => syncScriptUrlInputs(e.target.value, "authScriptUrl"));
+    on("autoSaveCloud", "change", e => { try { localStorage.setItem(AUTH_AUTOSAVE_KEY, e.target.checked ? "1" : "0"); } catch {} });
 
     function switchGdTab(name) {
       ["link", "account"].forEach(t => {
@@ -1657,7 +2270,7 @@
     if ($("gdOriginHint")) $("gdOriginHint").textContent = location.origin === "null" ? "http://localhost:8000 (jalankan via server lokal / HTTPS)" : location.origin;
     try {
       const savedScript = localStorage.getItem(GD_SCRIPT_KEY) || "";
-      if (savedScript && $("gdScriptUrl")) $("gdScriptUrl").value = savedScript;
+      if (savedScript) syncScriptUrlInputs(savedScript);
       const savedCid = localStorage.getItem(GD_CID_KEY) || "";
       if (savedCid && $("gdClientId")) $("gdClientId").value = savedCid;
       const savedKey = localStorage.getItem(GD_APIKEY_KEY) || "";
@@ -1666,32 +2279,42 @@
       if ($("gdPubFolderUrl")) $("gdPubFolderUrl").value = savedPub;
       const savedTarget = localStorage.getItem(GD_TARGET_FOLDER_KEY) || DEFAULT_TARGET_FOLDER_URL;
       if ($("gdTargetFolder")) $("gdTargetFolder").value = savedTarget;
+      if ($("autoSaveCloud")) $("autoSaveCloud").checked = localStorage.getItem(AUTH_AUTOSAVE_KEY) === "1";
+
+      const rawSess = localStorage.getItem(AUTH_SESSION_KEY) || sessionStorage.getItem(AUTH_SESSION_KEY);
+      if (rawSess) {
+        const parsed = JSON.parse(rawSess);
+        if (parsed && parsed.token && parsed.scriptUrl) {
+          authSession = parsed;
+          applyDownloadCredentialsFromAppsScript(authSession.credentials, authSession.scriptUrl);
+          updateAuthUI();
+          // Verifikasi sesi & segarkan kredensial di latar belakang tanpa memblokir UI
+          postAppsScriptJson(authSession.scriptUrl, { action: "verify", token: authSession.token }, 20000)
+            .then(res => {
+              if (!authSession) return;
+              authSession.user = res.user || authSession.user;
+              authSession.credentials = res.credentials || authSession.credentials;
+              applyDownloadCredentialsFromAppsScript(authSession.credentials, authSession.scriptUrl);
+              persistAuthSession(authSession.remember !== false);
+              updateAuthUI();
+            })
+            .catch(() => { doLogout(true); });
+        }
+      }
     } catch {
       if ($("gdTargetFolder")) $("gdTargetFolder").value = DEFAULT_TARGET_FOLDER_URL;
     }
     updateScriptBadge();
     updateApiKeyBadge();
+    updateAuthUI();
 
-    on("gdScriptUrl", "input", e => { try { localStorage.setItem(GD_SCRIPT_KEY, e.target.value.trim()); } catch {} updateScriptBadge(); });
+    on("gdScriptUrl", "input", e => syncScriptUrlInputs(e.target.value, "gdScriptUrl"));
     on("gdClientId", "input", e => { try { localStorage.setItem(GD_CID_KEY, e.target.value.trim()); } catch {} });
     on("gdApiKey", "input", e => { try { localStorage.setItem(GD_APIKEY_KEY, e.target.value.trim()); } catch {} updateApiKeyBadge(); });
     on("gdPubFolderUrl", "input", e => { try { localStorage.setItem(GD_PUB_FOLDER_KEY, e.target.value.trim()); } catch {} });
     on("gdTargetFolder", "input", e => { try { localStorage.setItem(GD_TARGET_FOLDER_KEY, e.target.value.trim()); } catch {} });
 
-    on("gdCopyScript", "click", async () => {
-      try {
-        await navigator.clipboard.writeText(APPS_SCRIPT_SNIPPET);
-        notify("Kode Google Apps Script (Code.gs) berhasil disalin ke clipboard!", "ok");
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = APPS_SCRIPT_SNIPPET;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-        notify("Kode Google Apps Script (Code.gs) berhasil disalin!", "ok");
-      }
-    });
+    on("gdCopyScript", "click", copyAppsScriptCode);
 
     on("btnGDrive", "click", () => {
       if ($("gdriveModal")) $("gdriveModal").classList.remove("hidden");
@@ -1785,8 +2408,10 @@
     }
 
     async function fetchAppsScriptJson(scriptUrl, params, timeoutMs = 45000) {
+      const p = { ...(params || {}) };
+      if (authSession && authSession.token && !p.token) p.token = authSession.token;
       const sep = scriptUrl.includes("?") ? "&" : "?";
-      const qs = new URLSearchParams(params).toString();
+      const qs = new URLSearchParams(p).toString();
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), timeoutMs);
       try {
@@ -2606,7 +3231,7 @@
       if (!cid) { notify("Masukkan Google OAuth Client ID terlebih dahulu.", "warn"); return; }
 
       if (/^https:\/\/script\.google\.com\/macros\/s\//i.test(cid)) {
-        if ($("gdScriptUrl")) { $("gdScriptUrl").value = cid; $("gdScriptUrl").dispatchEvent(new Event("input")); }
+        syncScriptUrlInputs(cid);
         switchGdTab("link");
         notify("Itu adalah Google Apps Script URL — sudah dipindahkan ke tab Folder Drive (Apps Script / Link)!", "ok");
         return;
@@ -3772,6 +4397,7 @@
         if ($("emptyHist")) $("emptyHist").classList.remove("hidden");
         if ($("histContent")) $("histContent").classList.add("hidden");
         if ($("badgeHist")) $("badgeHist").textContent = "0";
+        updateAuthUI();
         return;
       }
       if ($("emptyHist")) $("emptyHist").classList.add("hidden");
@@ -3789,6 +4415,7 @@
       if (flagPhotoN) chips.push(`<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">📷 Terdeteksi di Foto: <span class="font-mono">${flagPhotoN}</span></span>`);
       if ($("hsum")) $("hsum").innerHTML = chips.join("");
       renderHistoryTable();
+      updateAuthUI();
     }
     function renderHistoryTable() {
       if (!HIST || !$("hBody")) return;
@@ -4090,6 +4717,7 @@
       if ($("exp2")) $("exp2").disabled = !results.length;
       if ($("pb")) $("pb").style.width = (TOTAL ? Math.min(100, results.length / TOTAL * 100) : 0) + "%";
       if (results.length) { if ($("emptyFoto")) $("emptyFoto").classList.add("hidden"); if ($("fotoContent")) $("fotoContent").classList.remove("hidden"); }
+      updateAuthUI();
 
       const now = Date.now();
       if ($("shown")) {
@@ -4177,6 +4805,7 @@
       resetKpiHighlight();
       switchTab("foto");
       if ($("exp")) $("exp").classList.add("hidden");
+      if ($("btnSaveCloud")) $("btnSaveCloud").classList.add("hidden");
       if ($("go")) $("go").disabled = true;
       if ($("stop")) $("stop").classList.remove("hidden");
       summary(true);
@@ -4288,7 +4917,11 @@
       if ($("go")) $("go").disabled = false;
       if ($("stop")) $("stop").classList.add("hidden");
       if (results.length && $("exp")) $("exp").classList.remove("hidden");
-      notify("Pemeriksaan selesai! Anda dapat memfilter hasil atau mengunduh Excel.", "ok");
+      updateAuthUI();
+      notify("Pemeriksaan selesai! Anda dapat memfilter hasil, mengunduh Excel, atau menyimpan ke Apps Script (jika login).", "ok");
+      if (!stopFlag && results.length && authSession && authSession.token && isOn("autoSaveCloud")) {
+        await saveToAppsScript();
+      }
     });
 
     /* ---------- Export Excel ---------- */
@@ -4399,7 +5032,8 @@
       if ($("exp")) $("exp").classList.remove("hidden");
       if ($("st")) $("st").textContent = "Mode Demo aktif: 7 foto & 6 PIC History dimuat.";
       switchTab("foto");
-      notify("Data Demo dimuat! Coba klik thumbnail foto, tab Kualitas LKP History, atau Download Excel (.xlsx).", "ok");
+      updateAuthUI();
+      notify("Data Demo dimuat! Coba klik thumbnail foto, tab Kualitas LKP History, Download Excel (.xlsx), atau Simpan ke Apps Script (jika login).", "ok");
     }
     on("btnDemo", "click", loadDemoData);
     on("btnDemoBar", "click", loadDemoData);

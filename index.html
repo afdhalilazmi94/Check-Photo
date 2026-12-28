@@ -469,7 +469,6 @@
       </div>
 
       <div class="p-5 overflow-y-auto space-y-4 text-xs flex-1">
-        <!-- Form Login (saat belum login) -->
         <div id="loginFormWrap" class="space-y-3.5">
           <div class="p-3 rounded-xl bg-blue-50/70 dark:bg-slate-900/80 border border-blue-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300 space-y-1">
             <div>Tanpa login, semua fitur lokal &amp; manual tetap dapat dipakai seperti biasa.</div>
@@ -482,7 +481,7 @@
               <a href="https://script.google.com/home/projects/1KBqF61aDl2AJvfTekQxtHb3O0LXcGVLdN18LmKij0qOybL6wWJiW8qV1/edit" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-blue-600 dark:text-[#FF9900] hover:underline">Buka Project Apps Script ↗</a>
             </div>
             <input type="url" id="authScriptUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
-            <p class="text-[10px] text-slate-400 mt-1">URL hasil <b>Deploy → Web App</b> dari project <code class="font-mono">1KBqF61a...qV1</code> (otomatis tersinkron dengan menu Google Drive).</p>
+            <p class="text-[10px] text-slate-400 mt-1">URL hasil <b>Deploy → Web App</b> dari project <code class="font-mono">1KBqF61a...qV1</code> (otomatis tersinkron dengan menu Google Drive &amp; proxy foto).</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -512,7 +511,6 @@
           </div>
         </div>
 
-        <!-- Panel Sesi Aktif (saat sudah login) -->
         <div id="loginActiveWrap" class="hidden space-y-3.5">
           <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-2">
             <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -550,19 +548,18 @@
           </div>
         </div>
 
-        <!-- Panduan & Salin Code.gs -->
         <details class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-[11px]">
           <summary class="cursor-pointer font-bold text-blue-700 dark:text-[#FF9900] select-none">▸ Setup Backend Google Apps Script (Project 1KBqF61a...qV1)</summary>
           <div class="mt-2.5 space-y-2 text-slate-600 dark:text-slate-300">
             <ol class="list-decimal pl-4 space-y-1">
               <li>Buka project Apps Script Anda: <a href="https://script.google.com/home/projects/1KBqF61aDl2AJvfTekQxtHb3O0LXcGVLdN18LmKij0qOybL6wWJiW8qV1/edit" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-[#FF9900] underline font-semibold">Buka Editor Apps Script ↗</a>.</li>
-              <li>Klik <b>Salin Kode Code.gs</b> di bawah lalu tempel ke <code class="font-mono">Code.gs</code>.</li>
+              <li>Klik <b>Salin Kode Code.gs</b> di bawah lalu tempel ke <code class="font-mono">Code.gs</code> (sudah termasuk proxy foto anti-CORS).</li>
               <li>(Opsional) Atur user &amp; kredensial di <b>Project Settings → Script Properties</b> (<code class="font-mono">USERS_JSON</code>, <code class="font-mono">DEFAULT_FOLDER_ID</code>, <code class="font-mono">SAVE_FOLDER_ID</code>, <code class="font-mono">SAVE_SPREADSHEET_ID</code>, <code class="font-mono">PROXY_URL</code>).</li>
               <li>Klik <b>Deploy → New deployment → Web app</b> (Execute as: <b>Me</b>, Who has access: <b>Anyone</b>).</li>
               <li>Salin <b>Web App URL</b> (<code class="font-mono">.../exec</code>) dan tempel di kolom atas lalu login (default: <code class="font-mono">admin / admin123</code>).</li>
             </ol>
             <div class="flex flex-wrap items-center gap-2 pt-1">
-              <button type="button" id="authCopyScript" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 text-white transition">📋 Salin Kode Code.gs (Login + Download + Simpan)</button>
+              <button type="button" id="authCopyScript" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 text-white transition">📋 Salin Kode Code.gs (Login + Download + Proxy Foto + Simpan)</button>
             </div>
           </div>
         </details>
@@ -584,7 +581,7 @@
             <li><b>(Opsional) Login Cloud</b> di pojok kanan atas agar kredensial download diambil otomatis dari Google Apps Script dan hasil audit bisa disimpan ke cloud. Tanpa login, semua fitur lokal tetap aktif.</li>
             <li><b>Unggah</b> file Excel Monitoring LKP, klik <b>Buka Folder Google Drive</b>, atau tempel URL foto.</li>
             <li><b>Pilih Wilayah / Cluster, Kode Outlet, atau Nama Outlet</b> yang ingin diperiksa. Foto langsung dimuat.</li>
-            <li><b>Atur aturan tambahan</b> bila perlu (OCR stamp, GPS, duplikat).</li>
+            <li><b>Atur aturan tambahan</b> bila perlu (OCR stamp, GPS, duplikat, atau Custom Proxy URL).</li>
             <li>Klik <b>Mulai Periksa</b> di bar bawah, lalu pantau progres.</li>
             <li>Tinjau hasil di tab <b>Audit Foto</b> &amp; <b>Kualitas LKP History</b>, lalu <b>Download Excel</b> atau <b>Simpan ke Apps Script</b> (jika login).</li>
           </ol>
@@ -690,6 +687,7 @@
         <!-- TAB 1 (DEFAULT): FOLDER DRIVE VIA APPS SCRIPT / LINK (TANPA API KEY & TANPA OAUTH) -->
         <div id="gdTab-link" class="space-y-4">
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
+            <!-- Google Apps Script Web App URL (Zero API Key, Zero OAuth, Zero CORS) -->
             <div class="p-3 rounded-xl bg-white dark:bg-slate-900/80 border border-emerald-200 dark:border-emerald-800/70 space-y-2">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <label for="gdScriptUrl" class="font-bold text-[11px]">⚡ Google Apps Script Web App URL <span class="text-emerald-600 dark:text-emerald-400">(Tanpa API Key · Tanpa OAuth · Bebas CORS)</span></label>
@@ -711,6 +709,7 @@
               </details>
             </div>
 
+            <!-- Folder Link / ID + Open Button -->
             <div>
               <label for="gdPubFolderUrl" class="block font-bold mb-1">📂 Link atau ID Folder Google Drive <span class="font-normal text-slate-400">(kosongkan untuk membuka folder default dari Apps Script)</span></label>
               <div class="flex gap-2">
@@ -719,6 +718,7 @@
               </div>
             </div>
 
+            <!-- Optional fallback: Google Drive API Key (collapsed) -->
             <details class="text-[11px] text-slate-500 dark:text-slate-400">
               <summary class="cursor-pointer font-semibold hover:text-blue-600 dark:hover:text-[#FF9900] select-none">▸ Opsi alternatif: Google Drive API Key (<span id="gdApiKeyBadge" class="font-mono">Opsional</span>)</summary>
               <div class="mt-2 p-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 space-y-1.5">
@@ -727,6 +727,7 @@
               </div>
             </details>
 
+            <!-- Distinct error banners: CORS vs Private -->
             <div id="gdPubCorsBanner" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-[11px] text-amber-900 dark:text-amber-200 space-y-1.5">
               <div class="font-bold">⚠️ Proxy publik diblokir CORS oleh Google Drive (bukan karena folder Anda privat).</div>
               <div>Tempel <b>Google Apps Script Web App URL</b> (<code class="font-mono">.../exec</code>) di kolom paling atas agar folder &amp; file terbuka langsung tanpa CORS, tanpa API Key, dan tanpa login OAuth.</div>
@@ -769,6 +770,7 @@
             <div id="gdPubStatus" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-h-[14px]"></div>
           </div>
 
+          <!-- Sub-section B: Tempel Link File / Google Sheets Langsung -->
           <details class="p-4 rounded-xl bg-slate-50/70 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
             <summary class="cursor-pointer font-bold text-slate-700 dark:text-slate-200 select-none">▸ Atau tempel link file Excel / Google Sheets secara langsung (1 per baris)</summary>
             <div class="mt-3 space-y-3">
@@ -830,6 +832,7 @@
           </div>
 
           <div id="gdBrowserWrap" class="hidden space-y-2.5">
+            <!-- Pinned Target Folder Bar -->
             <div class="p-3 rounded-xl bg-blue-50/70 dark:bg-slate-900/80 border border-blue-200 dark:border-slate-700 space-y-2">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <label for="gdTargetFolder" class="text-[11px] font-bold text-blue-900 dark:text-[#FF9900]">📌 Folder Target (Hanya menampilkan isi folder ini)</label>
@@ -1687,6 +1690,7 @@
     const APPS_SCRIPT_SNIPPET = [
       "/**",
       " * Google Apps Script Backend untuk Bulk Photo Authenticity Checker",
+      " * Termasuk: Login, List/Download Drive, Proxy Foto Anti-CORS, dan Simpan Hasil Audit",
       " * Project: " + APPS_SCRIPT_PROJECT_URL,
       " */",
       "const DEFAULT_FOLDER_ID = '1p43ROW_jiZI66w_QmR6ceZ_deTfRufVK';",
@@ -1746,6 +1750,7 @@
       "      if (tok) CacheService.getScriptCache().remove('bpac_tok_' + tok);",
       "      return jsonOut_({ ok: true });",
       "    }",
+      "    if (action === 'proxyImage') return handleProxyImage_(p.url);",
       "    if (action === 'download') return handleDownload_(p.fileId);",
       "    if (action === 'list') return handleList_(p.folderId);",
       "    return jsonOut_({ ok: false, error: 'Action GET tidak dikenali: ' + action });",
@@ -1778,6 +1783,7 @@
       "      if (tok) CacheService.getScriptCache().remove('bpac_tok_' + tok);",
       "      return jsonOut_({ ok: true });",
       "    }",
+      "    if (action === 'proxyImage') return handleProxyImage_(body.url);",
       "    if (action === 'list') return handleList_(body.folderId);",
       "    if (action === 'download') return handleDownload_(body.fileId);",
       "    if (action === 'save') {",
@@ -1789,6 +1795,27 @@
       "  } catch (err) {",
       "    return jsonOut_({ ok: false, error: err && err.message ? err.message : String(err) });",
       "  }",
+      "}",
+      "",
+      "function handleProxyImage_(rawUrl) {",
+      "  const url = String(rawUrl || '').trim();",
+      "  if (!/^https?:\\/\\//i.test(url)) return jsonOut_({ ok: false, error: 'URL foto tidak valid' });",
+      "  const resp = UrlFetchApp.fetch(url, {",
+      "    muteHttpExceptions: true,",
+      "    followRedirects: true,",
+      "    validateHttpsCertificates: false,",
+      "    headers: { 'User-Agent': 'Mozilla/5.0' }",
+      "  });",
+      "  const code = resp.getResponseCode();",
+      "  if (code < 200 || code >= 300) return jsonOut_({ ok: false, status: code, error: 'HTTP ' + code });",
+      "  const blob = resp.getBlob();",
+      "  const bytes = blob.getBytes();",
+      "  if (!bytes || bytes.length < 100) return jsonOut_({ ok: false, error: 'Respons gambar kosong' });",
+      "  return jsonOut_({",
+      "    ok: true,",
+      "    mimeType: blob.getContentType() || 'image/jpeg',",
+      "    base64: Utilities.base64Encode(bytes)",
+      "  });",
       "}",
       "",
       "function handleList_(folderIdParam) {",
@@ -1840,7 +1867,7 @@
       "  if (targetSsId) { ss = SpreadsheetApp.openById(targetSsId); }",
       "  else {",
       "    ss = SpreadsheetApp.create(ssName);",
-      "    if (saveFolderId) { try { const file = DriveApp.getFileById(ss.getId()); DriveApp.getFolderById(saveFolderId).addFile(file); DriveApp.getRootFolder().removeFile(file); } catch (e) {} }",
+      "    if (saveFolderId) { try { DriveApp.getFileById(ss.getId()).moveTo(DriveApp.getFolderById(saveFolderId)); } catch (e) {} }",
       "  }",
       "  const writeSheet_ = function(sheetName, headers, rows) {",
       "    let sh = ss.getSheetByName(sheetName);",
@@ -1867,7 +1894,7 @@
       "}"
     ].join("\n");
 
-    let authSession = null; // { token, user, credentials, scriptUrl, lastSave }
+    let authSession = null;
     let gdAccessToken = "", gdTokenExpiry = 0, gdGsiPromise = null;
     let gdLoc = "mydrive";
     let gdPath = [{ id: "root", name: "My Drive", loc: "mydrive" }];
@@ -2313,7 +2340,6 @@
           authSession = parsed;
           applyDownloadCredentialsFromAppsScript(authSession.credentials, authSession.scriptUrl);
           updateAuthUI();
-          // Verifikasi sesi & segarkan kredensial di latar belakang tanpa memblokir UI
           postAppsScriptJson(authSession.scriptUrl, { action: "verify", token: authSession.token }, 20000)
             .then(res => {
               if (!authSession) return;
@@ -2420,6 +2446,15 @@
       return bytes;
     }
 
+    function buildProxyUrl(proxyBase, targetUrl) {
+      const p = String(proxyBase || "").trim();
+      if (!p) return "";
+      if (/[?&][^=&]*=$/.test(p) || p.endsWith("=") || p.endsWith("?") || p.endsWith("&")) {
+        return p + encodeURIComponent(targetUrl);
+      }
+      return p + (p.includes("?") ? "&url=" : (p.endsWith("/") ? "?url=" : "/?url=")) + encodeURIComponent(targetUrl);
+    }
+
     async function fetchBufferWithTimeout(url, opts = {}, timeoutMs = 25000) {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -2485,11 +2520,11 @@
 
     function driveDownloadRoutes(targetUrl) {
       const p = $("proxy") ? $("proxy").value.trim() : "";
-      if (p) return [p + encodeURIComponent(targetUrl)];
+      if (p && !/^https:\/\/script\.google\.com\/macros\/s\//i.test(p)) return [buildProxyUrl(p, targetUrl)];
       return [
+        "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(targetUrl),
         "https://corsproxy.io/?url=" + encodeURIComponent(targetUrl),
         "https://api.allorigins.win/raw?url=" + encodeURIComponent(targetUrl),
-        "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(targetUrl),
         targetUrl
       ];
     }
@@ -2772,12 +2807,12 @@
       if (!parsed && !sawPrivate && folderId) {
         const targetUrl = `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(folderId)}#list`;
         const p = $("proxy") ? $("proxy").value.trim() : "";
-        const routes = p
-          ? [p + encodeURIComponent(targetUrl)]
+        const routes = (p && !/^https:\/\/script\.google\.com\/macros\/s\//i.test(p))
+          ? [buildProxyUrl(p, targetUrl)]
           : [
+              "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(targetUrl),
               "https://corsproxy.io/?url=" + encodeURIComponent(targetUrl),
               "https://api.allorigins.win/raw?url=" + encodeURIComponent(targetUrl),
-              "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(targetUrl),
               targetUrl
             ];
 
@@ -3416,7 +3451,7 @@
       });
     }
 
-    /* ---------- Photo fetching (optimized) ---------- */
+    /* ---------- Photo fetching (resilient CORS + Apps Script + Cloudflare/Public Proxy) ---------- */
     const deadRoutes = new Set();
     let activeAbort = null;
     let cachedAI = null;
@@ -3434,17 +3469,51 @@
       };
     }
 
+    async function blobToBitmap(blob) {
+      try {
+        return await createImageBitmap(blob);
+      } catch {
+        const u = URL.createObjectURL(blob);
+        try {
+          const img = await new Promise((ok, no) => {
+            const i = new Image();
+            i.onload = () => ok(i);
+            i.onerror = () => no(new Error("decode"));
+            i.src = u;
+          });
+          return await createImageBitmap(img);
+        } finally { URL.revokeObjectURL(u); }
+      }
+    }
+
     function candidates(u) {
       const p = $("proxy") ? $("proxy").value.trim() : "";
-      if (p) return [{ kind: "proxy", via: "fetch", src: p + encodeURIComponent(u) }];
+      const gasUrl = getGdScriptUrl();
       const h = u.startsWith("http:") ? u.replace(/^http:/, "https:") : u;
+      const isGasProxy = /^https:\/\/script\.google\.com\/macros\/s\/[^/\s]+\/exec/i.test(p);
+
+      if (p) {
+        if (isGasProxy) {
+          const sep = p.includes("?") ? "&" : "?";
+          return [{ kind: "gas", via: "gas", src: p + sep + "action=proxyImage&url=" + encodeURIComponent(u) }];
+        }
+        return [{ kind: "proxy", via: "fetch", src: buildProxyUrl(p, u) }];
+      }
+
       const c = [
         { kind: "direct", via: "img", src: u },
         ...(u.startsWith("http:") ? [{ kind: "https", via: "img", src: h }] : []),
-        { kind: "wsrv", via: "fetch", src: "https://wsrv.nl/?url=" + encodeURIComponent(h) },
+        ...(gasUrl && /^https:\/\/script\.google\.com\/macros\/s\/[^/\s]+\/exec/i.test(gasUrl)
+          ? [{ kind: "gas", via: "gas", src: gasUrl + (gasUrl.includes("?") ? "&" : "?") + "action=proxyImage&url=" + encodeURIComponent(u) }]
+          : []),
+        { kind: "wsrv", via: "fetch", src: "https://wsrv.nl/?url=" + encodeURIComponent(h) + "&output=jpg" },
+        ...(u.startsWith("http:") ? [{ kind: "wsrv_http", via: "fetch", src: "https://wsrv.nl/?url=" + encodeURIComponent(u) + "&output=jpg" }] : []),
+        { kind: "weserv", via: "fetch", src: "https://images.weserv.nl/?url=" + encodeURIComponent(h) + "&output=jpg" },
+        { kind: "codetabs", via: "fetch", src: "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(h) },
+        ...(u.startsWith("http:") ? [{ kind: "codetabs_http", via: "fetch", src: "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u) }] : []),
+        { kind: "corslol", via: "fetch", src: "https://api.cors.lol/?url=" + encodeURIComponent(h) },
         { kind: "corsproxy", via: "fetch", src: "https://corsproxy.io/?url=" + encodeURIComponent(h) },
-        { kind: "allorigins", via: "fetch", src: "https://api.allorigins.win/raw?url=" + encodeURIComponent(h) },
-        ...(u.startsWith("http:") ? [{ kind: "wsrv_http", via: "fetch", src: "https://wsrv.nl/?url=" + encodeURIComponent(u) }] : [])
+        { kind: "allorigins", via: "fetch", src: "https://api.allorigins.win/raw?url=" + encodeURIComponent(h) }
       ];
       if (preferred) c.sort((x, y) => (y.kind === preferred) - (x.kind === preferred));
       return c;
@@ -3477,7 +3546,30 @@
       });
     }
 
-    async function fetchPhoto(c, signal, timeoutMs = 12000) {
+    async function fetchPhoto(c, signal, timeoutMs = 14000) {
+      if (c.via === "gas") {
+        if (signal && signal.aborted) throw new Error("abort");
+        const ctrl = new AbortController();
+        const onAbort = () => ctrl.abort();
+        if (signal) signal.addEventListener("abort", onAbort, { once: true });
+        const t = setTimeout(() => ctrl.abort(), Math.max(timeoutMs, 20000));
+        try {
+          const resp = await fetch(c.src, { mode: "cors", credentials: "omit", redirect: "follow", signal: ctrl.signal });
+          if (!resp.ok) { const e = new Error("Apps Script HTTP " + resp.status); e.status = resp.status; throw e; }
+          const data = await resp.json();
+          if (!data || !data.ok || !data.base64) {
+            const e = new Error((data && data.error) || "Apps Script gagal memuat foto");
+            if (data && data.status) e.status = data.status;
+            throw e;
+          }
+          const bytes = base64ToUint8Array(data.base64);
+          const blob = new Blob([bytes], { type: data.mimeType || "image/jpeg" });
+          return { bmp: await blobToBitmap(blob) };
+        } finally {
+          clearTimeout(t);
+          if (signal) signal.removeEventListener("abort", onAbort);
+        }
+      }
       if (c.via === "fetch") {
         if (signal && signal.aborted) throw new Error("abort");
         const ctrl = new AbortController();
@@ -3485,11 +3577,11 @@
         if (signal) signal.addEventListener("abort", onAbort, { once: true });
         const t = setTimeout(() => ctrl.abort(), timeoutMs);
         try {
-          const resp = await fetch(c.src, { signal: ctrl.signal });
+          const resp = await fetch(c.src, { mode: "cors", credentials: "omit", redirect: "follow", signal: ctrl.signal });
           if (!resp.ok) { const e = new Error("HTTP " + resp.status); e.status = resp.status; throw e; }
           const blob = await resp.blob();
-          if (!blob.type.startsWith("image/") && blob.size < 1000) throw new Error("Bukan gambar");
-          return { bmp: await createImageBitmap(blob) };
+          if ((!blob.type.startsWith("image/") && blob.size < 1000) || blob.type.includes("text/html")) throw new Error("Bukan gambar");
+          return { bmp: await blobToBitmap(blob) };
         } finally {
           clearTimeout(t);
           if (signal) signal.removeEventListener("abort", onAbort);
@@ -3507,6 +3599,7 @@
         signal.addEventListener("abort", onOuter, { once: true });
       }
       let settled = false, n404 = 0;
+      const errors = [];
       try {
         return await Promise.any(cands.map(c =>
           fetchPhoto(c, inner.signal, timeoutMs).then(g => {
@@ -3516,12 +3609,14 @@
             return { ...g, kind: c.kind };
           }, err => {
             if (err && (err.status === 404 || err.status === 410)) n404++;
+            errors.push(`${c.kind}: ${(err && err.message) || "gagal"}`);
             throw err;
           })
         ));
       } catch {
         const e = new Error("all failed");
         e.n404 = n404;
+        e.details = errors;
         throw e;
       } finally {
         if (signal) signal.removeEventListener("abort", onOuter);
@@ -3537,12 +3632,23 @@
     });
 
     async function diagnose(u) {
-      if ($("proxy") && $("proxy").value.trim()) return "Custom Proxy URL tidak bisa dijangkau / salah alamat.";
+      const p = $("proxy") ? $("proxy").value.trim() : "";
+      if (p) return `Custom Proxy URL (${p}) tidak bisa menjangkau foto.\nPastikan Cloudflare Worker / Apps Script sudah dideploy dengan benar dan mengirim header Access-Control-Allow-Origin: *.`;
       const h = u.replace(/^http:/, "https:");
       const [a, b, c, d] = await Promise.all([testImg(u, false), testImg(h, false), testImg(u, true), testImg(h, true)]);
       const y = v => v ? "BISA" : "GAGAL";
-      const why = (c || d) ? "Pembacaan piksel bisa (seharusnya berhasil, coba lagi)." : (a || b) ? "Server foto tidak mengirim izin CORS, dan semua fallback proxy publik gagal menjangkau server foto." : "Foto tidak bisa dimuat sama sekali (diblokir browser, butuh login/VPN, atau URL salah).";
-      return `${why}\n\nHalaman: ${location.origin}\n- http, tampil saja: ${y(a)}\n- https, tampil saja: ${y(b)}\n- http, baca piksel (CORS): ${y(c)}\n- https, baca piksel (CORS): ${y(d)}`;
+      const hasGas = /^https:\/\/script\.google\.com\/macros\/s\/[^/\s]+\/exec/i.test(getGdScriptUrl());
+      const why = (c || d)
+        ? "Pembacaan piksel bisa (seharusnya berhasil, coba lagi)."
+        : (a || b)
+          ? "Server foto tidak mengirim izin CORS, dan semua fallback proxy publik (wsrv, codetabs, cors.lol, corsproxy, allorigins) gagal/diblokir menjangkau server foto."
+          : "Foto tidak bisa dimuat sama sekali (diblokir browser, butuh login/VPN, atau URL salah).";
+      const tip = (a || b)
+        ? (hasGas
+            ? "Update Code.gs di Apps Script (tambahkan action=proxyImage lalu Deploy versi baru), atau pasang Cloudflare Worker URL di Langkah 3 → Custom Proxy URL, atau jalankan local_server.py (jika server foto hanya bisa diakses dari jaringan kantor/VPN)."
+            : "Isi Custom Proxy URL (Cloudflare Worker / Apps Script Web App) di Langkah 3, atau jalankan local_server.py jika server foto hanya bisa diakses dari jaringan lokal/VPN.")
+        : "Pastikan jaringan / VPN terhubung ke server foto dan URL valid.";
+      return `${why}\n\nHalaman: ${location.origin}\n- http, tampil saja: ${y(a)}\n- https, tampil saja: ${y(b)}\n- http, baca piksel (CORS): ${y(c)}\n- https, baca piksel (CORS): ${y(d)}\n\nSolusi: ${tip}`;
     }
 
     async function canFetchAny(urls, signal) {
@@ -3552,11 +3658,18 @@
         if (signal && signal.aborted) return false;
         const all = candidates(u);
         if (hasProxy) {
-          try { const g = await fetchPhoto(all[0], signal, 10000); g.bmp.close(); preferred = all[0].kind; return true; } catch {}
+          try {
+            const g = await fetchPhoto(all[0], signal, 16000);
+            g.bmp.close();
+            preferred = all[0].kind;
+            return true;
+          } catch {}
           continue;
         }
         const directCands = all.filter(c => c.via === "img");
+        const gasCands = all.filter(c => c.via === "gas");
         const proxyCands = all.filter(c => c.via === "fetch");
+
         if (directCands.length) {
           try {
             const g = await raceFetch(directCands, signal, 4000);
@@ -3565,9 +3678,18 @@
             return true;
           } catch {}
         }
+        if (gasCands.length) {
+          try {
+            const g = await fetchPhoto(gasCands[0], signal, 18000);
+            g.bmp.close();
+            directCands.forEach(c => deadRoutes.add(c.kind));
+            preferred = gasCands[0].kind;
+            return true;
+          } catch {}
+        }
         if (proxyCands.length) {
           try {
-            const g = await raceFetch(proxyCands, signal, 10000);
+            const g = await raceFetch(proxyCands, signal, 15000);
             g.bmp.close();
             directCands.forEach(c => deadRoutes.add(c.kind));
             preferred = g.kind;
@@ -3587,7 +3709,7 @@
       let n404 = 0;
 
       try {
-        const g = await fetchPhoto(cands[0], signal, isRetry ? 14000 : 11000);
+        const g = await fetchPhoto(cands[0], signal, isRetry ? 16000 : 13000);
         preferred = cands[0].kind;
         return g;
       } catch (e) {
@@ -3596,7 +3718,7 @@
           n404++;
           if (cands.length > 1) {
             try {
-              const g2 = await fetchPhoto(cands[1], signal, 8000);
+              const g2 = await fetchPhoto(cands[1], signal, 10000);
               preferred = cands[1].kind;
               return g2;
             } catch (e2) {
@@ -3611,7 +3733,7 @@
       const rest = cands.slice(1);
       if (rest.length) {
         try {
-          const g = await raceFetch(rest, signal, isRetry ? 12000 : 9000);
+          const g = await raceFetch(rest, signal, isRetry ? 15000 : 12000);
           preferred = g.kind;
           return g;
         } catch (e) {
@@ -4701,7 +4823,6 @@
         $("namaFilterFoto").innerHTML = `<option value="">Semua Nama Outlet</option>` + Object.keys(nc).sort().map(n => `<option value="${esc(n)}"${n === cur ? " selected" : ""}>${esc(n)} (${nc[n]})</option>`).join("");
       }
     }
-
     let _uiRaf = 0, _pendingRows = [], _lastBreakAt = 0, _lastShownAt = 0;
 
     function flushPendingRows() {
@@ -4844,10 +4965,10 @@
       const signal = activeAbort.signal;
       preferred = null;
       if ($("st")) $("st").textContent = "Mengetes koneksi ke server foto...";
-      if (!(await canFetchAny(list.slice(0, 3).map(r => r.url), signal))) {
+      if (!(await canFetchAny(list.slice(0, 5).map(r => r.url), signal))) {
         if (!stopFlag) {
           const diag = await diagnose(list[0].url);
-          notify("Diagnosa: " + diag + "\n\nSolusi: isi Custom Proxy URL di Langkah 3 atau jalankan local_server.py.", "bad");
+          notify("Diagnosa: " + diag, "bad");
         }
         if ($("go")) $("go").disabled = false;
         if ($("stop")) $("stop").classList.add("hidden");
@@ -4869,8 +4990,8 @@
 
       const classify = ai ? ai.classify : null;
       const hasCustomProxy = !!($("proxy") && $("proxy").value.trim());
-      const dlConcurrency = hasCustomProxy ? 10 : 8;
-      const maxPrefetch = Math.max(12, dlConcurrency * 2);
+      const dlConcurrency = preferred === "gas" ? 5 : (hasCustomProxy ? 10 : 8);
+      const maxPrefetch = Math.max(10, dlConcurrency * 2);
       const dlSem = createSemaphore(dlConcurrency);
       const urlCache = new Map();
       const urlInflight = new Map();
@@ -4890,7 +5011,7 @@
           scheduleUiFlush();
         },
         onProgress: (n, eta) => {
-          if ($("st")) $("st").textContent = `Memeriksa ${n} / ${list.length} · ${dlConcurrency} unduh paralel${ai ? ` · AI (${ai.mode})` : ""}` + (eta ? ` · sisa ±${eta >= 60 ? Math.round(eta / 60) + " menit" : eta + " dtk"}` : "");
+          if ($("st")) $("st").textContent = `Memeriksa ${n} / ${list.length} · via [${preferred}] · ${dlConcurrency} unduh paralel${ai ? ` · AI (${ai.mode})` : ""}` + (eta ? ` · sisa ±${eta >= 60 ? Math.round(eta / 60) + " menit" : eta + " dtk"}` : "");
         }
       });
 
@@ -4905,7 +5026,7 @@
           if (r.status === "GAGAL DOWNLOAD" && r.reason !== "URL tidak valid" && (r.reason !== "Foto tidak ditemukan (404)" || round === 1)) idxs.push(i);
         });
         if (!idxs.length) break;
-        const retrySem = createSemaphore(Math.min(6, dlConcurrency));
+        const retrySem = createSemaphore(Math.min(5, dlConcurrency));
         await runLanes({
           total: idxs.length,
           lanes: Math.min(8, idxs.length),

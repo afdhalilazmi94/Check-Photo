@@ -68,7 +68,7 @@
         <div class="w-10 h-10 rounded-xl bg-blue-600 dark:bg-[#FF9900] dark:text-slate-950 flex items-center justify-center font-extrabold text-xl shadow-inner shrink-0" aria-hidden="true">✓</div>
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Bulk Photo Authenticity Checker</h1>
-          <p class="text-xs text-blue-200/90 leading-snug">Audit Foto Kunjungan &amp; Kualitas LKP History · Smart Logic</p>
+          <p class="text-xs text-blue-200/90 leading-snug">Audit Foto Kunjungan &amp; Kualitas LKP History · Smart Logic · <span class="font-mono text-amber-300">v2.5</span></p>
         </div>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
@@ -297,9 +297,12 @@
                     <div class="flex items-center justify-between mb-2"><label for="ham" class="text-xs font-semibold">Batas beda bit duplikat (0–20)</label><label class="switch"><input type="checkbox" id="t_ham" data-target="ham"><span class="slider"></span></label></div>
                     <input type="number" id="ham" value="5" min="0" max="20" disabled class="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 disabled:opacity-50">
                   </div>
-                  <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/50">
-                    <label for="proxy" class="block text-xs font-semibold mb-2">Custom Proxy URL (Opsional)</label>
-                    <input type="text" id="proxy" placeholder="https://nama-worker.workers.dev/?url=" class="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
+                  <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/50 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <label for="proxy" class="block text-xs font-semibold">Custom Proxy URL (Opsional)</label>
+                      <button type="button" id="btnOpenProxyHelp" class="text-[11px] font-bold text-blue-600 dark:text-[#FF9900] hover:underline">🔧 Setup / Tes Proxy</button>
+                    </div>
+                    <input type="text" id="proxy" placeholder="https://nama-worker.workers.dev/?url= atau http://127.0.0.1:8000/proxy?url=" class="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
                   </div>
                 </div>
               </div>
@@ -563,6 +566,86 @@
             </div>
           </div>
         </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DIAGNOSA & SETUP PROXY FOTO -->
+  <div id="proxyModal" class="hidden fixed inset-0 z-[110] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-700 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-base shrink-0">🔧</span>
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold truncate">Koneksi &amp; Proxy Foto (Atasi Blokir CORS)</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Diagnosa jalur foto &amp; solusi 1-klik saat server foto tidak mengizinkan CORS</p>
+          </div>
+        </div>
+        <button type="button" data-close="proxyModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs flex-1">
+        <div id="pxBanner" class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-amber-950 dark:text-amber-200 space-y-1">
+          <div id="pxSummary" class="font-bold text-xs">Server foto memblokir pembacaan piksel langsung (CORS).</div>
+          <div id="pxHint" class="text-[11px] opacity-90">Pilih salah satu solusi proxy di bawah agar browser dapat membaca foto untuk AI &amp; audit kualitas.</div>
+        </div>
+
+        <!-- Quick Custom Proxy Input + Test -->
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-2">
+          <label for="pxInput" class="block font-bold">Custom Proxy URL (Cloudflare Worker / Proxy Lokal / Apps Script)</label>
+          <div class="flex gap-2">
+            <input type="text" id="pxInput" placeholder="https://nama-worker.workers.dev/?url= atau http://127.0.0.1:8000/proxy?url=" class="flex-1 min-w-0 px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#FF9900]">
+            <button type="button" id="pxBtnTest" class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 dark:bg-[#FF9900] hover:bg-blue-500 text-white dark:text-slate-950 transition">🧪 Tes &amp; Simpan</button>
+          </div>
+          <div id="pxTestStatus" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-h-[14px]"></div>
+        </div>
+
+        <!-- 3 One-Click Fix Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 flex flex-col justify-between gap-2.5">
+            <div class="space-y-1">
+              <div class="font-bold text-emerald-900 dark:text-emerald-300">1. Proxy Lokal (Tercepat · Support VPN)</div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300">Wajib jika <code class="font-mono">backend.sehati.co.id</code> hanya bisa diakses dari jaringan PC / VPN Anda. Jalankan <code class="font-mono">python local_server.py</code>, lalu klik <b>Mulai Periksa</b> — otomatis terdeteksi!</p>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" id="pxBtnDlLocal" class="w-full px-3 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">⬇ Download local_server.py</button>
+              <button type="button" id="pxBtnUseLocal" class="w-full px-3 py-1.5 rounded-lg text-[11px] font-semibold border border-emerald-600/40 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40 transition">Pakai 127.0.0.1:8000</button>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-blue-50/70 dark:bg-slate-900/80 border border-blue-200 dark:border-slate-700 flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <div class="font-bold text-blue-900 dark:text-blue-300">2. Google Apps Script (Tanpa Install)</div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300">Tempel <code class="font-mono">Code.gs</code> baru → pilih <code class="font-mono">testProxyImage</code> → klik <b>Run</b> (izin UrlFetch) → <b>Deploy → New version</b>. Jika buat deployment baru, tempel URL <code class="font-mono">/exec</code> baru di bawah:</p>
+              <input type="url" id="pxGasUrl" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-2.5 py-1.5 text-[11px] font-mono rounded-lg border border-blue-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" id="pxBtnTestGas" class="w-full px-3 py-1.5 rounded-lg text-[11px] font-bold bg-blue-600 hover:bg-blue-500 text-white transition">🧪 Tes Apps Script Ini</button>
+              <button type="button" id="pxBtnCopyGas" class="w-full px-3 py-1.5 rounded-lg text-[11px] font-semibold border border-blue-500/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100/70 dark:hover:bg-slate-800 transition">📋 Salin Code.gs Baru</button>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-2.5">
+            <div class="space-y-1">
+              <div class="font-bold text-slate-800 dark:text-slate-200">3. Cloudflare Worker (Gratis &amp; Cepat)</div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300">Cocok untuk 500–2000+ foto jika server foto bisa diakses publik. Deploy <code class="font-mono">worker.js</code> lalu tempel URL-nya di atas.</p>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" id="pxBtnCopyWorker" class="w-full px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 text-white transition">📋 Salin Cloudflare worker.js</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exact Per-Route Diagnostic Log -->
+        <details id="pxLogDetails" open class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+          <summary class="cursor-pointer font-bold text-slate-700 dark:text-slate-200 select-none">▸ Detail Hasil Tes Tiap Jalur Koneksi</summary>
+          <pre id="pxLog" class="mt-2 whitespace-pre-wrap font-mono text-[11px] text-slate-600 dark:text-slate-300 max-h-40 overflow-y-auto"></pre>
+        </details>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close="proxyModal" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Tutup</button>
+          <button type="button" id="pxBtnRetryGo" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">▶ Coba Periksa Lagi</button>
+        </div>
       </div>
     </div>
   </div>
@@ -978,10 +1061,10 @@
     /* ---------- Modals ---------- */
     on("btnGuide", "click", () => { const m = $("guideModal"); if (m) m.classList.remove("hidden"); });
     document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => { const m = $(b.dataset.close); if (m) m.classList.add("hidden"); }));
-    ["guideModal", "photoModal", "histModal", "gdriveModal", "loginModal"].forEach(id => { const m = $(id); if (m) m.addEventListener("click", e => { if (e.target === m) m.classList.add("hidden"); }); });
+    ["guideModal", "photoModal", "histModal", "gdriveModal", "loginModal", "proxyModal"].forEach(id => { const m = $(id); if (m) m.addEventListener("click", e => { if (e.target === m) m.classList.add("hidden"); }); });
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
-        ["guideModal", "photoModal", "histModal", "gdriveModal", "loginModal"].forEach(id => { const m = $(id); if (m) m.classList.add("hidden"); });
+        ["guideModal", "photoModal", "histModal", "gdriveModal", "loginModal", "proxyModal"].forEach(id => { const m = $(id); if (m) m.classList.add("hidden"); });
         ["wilMenu", "kodeMenu", "namaMenu"].forEach(id => { const m = $(id); if (m) m.classList.add("hidden"); });
       }
     });
@@ -1797,25 +1880,39 @@
       "  }",
       "}",
       "",
+      "function testProxyImage() {",
+      "  const sample = 'http://backend.sehati.co.id/api/getImage?module=collection&date=20261207&image=5127bd81ff7df29f3813b0d4fea3d781104f5186b8dd0cb06371a0828eb022b4.png';",
+      "  const out = handleProxyImage_(sample).getContent();",
+      "  Logger.log(out.slice(0, 300));",
+      "}",
+      "",
       "function handleProxyImage_(rawUrl) {",
       "  const url = String(rawUrl || '').trim();",
       "  if (!/^https?:\\/\\//i.test(url)) return jsonOut_({ ok: false, error: 'URL foto tidak valid' });",
-      "  const resp = UrlFetchApp.fetch(url, {",
-      "    muteHttpExceptions: true,",
-      "    followRedirects: true,",
-      "    validateHttpsCertificates: false,",
-      "    headers: { 'User-Agent': 'Mozilla/5.0' }",
-      "  });",
-      "  const code = resp.getResponseCode();",
-      "  if (code < 200 || code >= 300) return jsonOut_({ ok: false, status: code, error: 'HTTP ' + code });",
-      "  const blob = resp.getBlob();",
-      "  const bytes = blob.getBytes();",
-      "  if (!bytes || bytes.length < 100) return jsonOut_({ ok: false, error: 'Respons gambar kosong' });",
-      "  return jsonOut_({",
-      "    ok: true,",
-      "    mimeType: blob.getContentType() || 'image/jpeg',",
-      "    base64: Utilities.base64Encode(bytes)",
-      "  });",
+      "  const tries = /^http:/i.test(url) ? [url, url.replace(/^http:/i, 'https:')] : [url];",
+      "  let lastErr = 'Gagal mengambil foto', lastCode = 0;",
+      "  for (let i = 0; i < tries.length; i++) {",
+      "    try {",
+      "      const resp = UrlFetchApp.fetch(tries[i], {",
+      "        muteHttpExceptions: true,",
+      "        followRedirects: true,",
+      "        validateHttpsCertificates: false,",
+      "        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' }",
+      "      });",
+      "      const code = resp.getResponseCode();",
+      "      lastCode = code;",
+      "      if (code < 200 || code >= 300) { lastErr = 'HTTP ' + code; continue; }",
+      "      const blob = resp.getBlob();",
+      "      const bytes = blob.getBytes();",
+      "      if (!bytes || bytes.length < 100) { lastErr = 'Respons gambar kosong'; continue; }",
+      "      let ct = String(blob.getContentType() || '').split(';')[0].trim().toLowerCase();",
+      "      if (!ct.startsWith('image/')) ct = /\\.png(\\?|$)/i.test(url) ? 'image/png' : 'image/jpeg';",
+      "      return jsonOut_({ ok: true, mimeType: ct, base64: Utilities.base64Encode(bytes) });",
+      "    } catch (e) {",
+      "      lastErr = e && e.message ? e.message : String(e);",
+      "    }",
+      "  }",
+      "  return jsonOut_({ ok: false, status: lastCode || undefined, error: lastErr });",
       "}",
       "",
       "function handleList_(folderIdParam) {",
@@ -1915,6 +2012,7 @@
       const clean = String(val || "").trim();
       if (sourceId !== "gdScriptUrl" && $("gdScriptUrl")) $("gdScriptUrl").value = clean;
       if (sourceId !== "authScriptUrl" && $("authScriptUrl")) $("authScriptUrl").value = clean;
+      if (sourceId !== "pxGasUrl" && $("pxGasUrl")) $("pxGasUrl").value = clean;
       try { localStorage.setItem(GD_SCRIPT_KEY, clean); } catch {}
       updateScriptBadge();
     }
@@ -3451,12 +3549,131 @@
       });
     }
 
-    /* ---------- Photo fetching (resilient CORS + Apps Script + Cloudflare/Public Proxy) ---------- */
+    /* ---------- Photo fetching (resilient CORS + Local Proxy + Apps Script + Cloudflare/Public Proxy) ---------- */
     const deadRoutes = new Set();
     let activeAbort = null;
     let cachedAI = null;
     let cachedOcr = null;
     let cachedOcrWorkers = 0;
+    let lastProbeLog = [];
+    let lastDiagnoseUrl = "";
+
+    const CF_WORKER_SNIPPET = [
+      "export default {",
+      "  async fetch(request) {",
+      "    if (request.method === 'OPTIONS') {",
+      "      return new Response(null, {",
+      "        headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS' }",
+      "      });",
+      "    }",
+      "    const target = new URL(request.url).searchParams.get('url');",
+      "    if (!target || !/^https?:\/\//i.test(target)) {",
+      "      return new Response('Missing ?url=', { status: 400 });",
+      "    }",
+      "    const upstream = await fetch(target, {",
+      "      redirect: 'follow',",
+      "      headers: { 'User-Agent': 'Mozilla/5.0' }",
+      "    });",
+      "    const headers = new Headers(upstream.headers);",
+      "    headers.set('Access-Control-Allow-Origin', '*');",
+      "    headers.set('Cache-Control', 'public, max-age=3600');",
+      "    return new Response(upstream.body, { status: upstream.status, headers });",
+      "  }",
+      "};"
+    ].join("\n");
+
+    const LOCAL_SERVER_PY_SNIPPET = [
+      '#!/usr/bin/env python3',
+      '"""',
+      'Local CORS Photo Proxy + Static Server untuk Bulk Photo Authenticity Checker',
+      'Cara pakai:',
+      '  1. Jalankan:  python local_server.py',
+      '  2. Tetap buka https://afdhalilazmi94.github.io/Check-Photo/ (otomatis terdeteksi!)',
+      '     ATAU buka http://127.0.0.1:8000 jika index.html berada di folder yang sama.',
+      '"""',
+      'import http.server',
+      'import socketserver',
+      'import ssl',
+      'import urllib.parse',
+      'import urllib.request',
+      '',
+      'PORT = 8000',
+      'CTX = ssl._create_unverified_context()',
+      '',
+      '',
+      'class ProxyHandler(http.server.SimpleHTTPRequestHandler):',
+      '    def _send_cors_headers(self):',
+      '        origin = self.headers.get("Origin") or "*"',
+      '        self.send_header("Access-Control-Allow-Origin", origin)',
+      '        self.send_header("Vary", "Origin")',
+      '        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")',
+      '        self.send_header("Access-Control-Allow-Headers", "*")',
+      '        self.send_header("Access-Control-Allow-Private-Network", "true")',
+      '',
+      '    def do_OPTIONS(self):',
+      '        self.send_response(204)',
+      '        self._send_cors_headers()',
+      '        self.end_headers()',
+      '',
+      '    def do_GET(self):',
+      '        if self.path.startswith("/proxy?"):',
+      '            qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)',
+      '            target = (qs.get("url") or [""])[0].strip()',
+      '            if not target.startswith(("http://", "https://")):',
+      '                self.send_response(400)',
+      '                self._send_cors_headers()',
+      '                self.end_headers()',
+      '                self.wfile.write(b"Missing or invalid ?url=")',
+      '                return',
+      '            try:',
+      '                req = urllib.request.Request(',
+      '                    target,',
+      '                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}',
+      '                )',
+      '                with urllib.request.urlopen(req, context=CTX, timeout=20) as r:',
+      '                    data = r.read()',
+      '                    ct = r.headers.get("Content-Type", "image/jpeg")',
+      '                self.send_response(200)',
+      '                self._send_cors_headers()',
+      '                self.send_header("Content-Type", ct)',
+      '                self.send_header("Cache-Control", "public, max-age=3600")',
+      '                self.end_headers()',
+      '                self.wfile.write(data)',
+      '            except urllib.error.HTTPError as e:',
+      '                self.send_response(e.code)',
+      '                self._send_cors_headers()',
+      '                self.end_headers()',
+      '                self.wfile.write(f"Upstream HTTP {e.code}".encode("utf-8", "ignore"))',
+      '            except Exception as e:',
+      '                self.send_response(502)',
+      '                self._send_cors_headers()',
+      '                self.end_headers()',
+      '                self.wfile.write(str(e).encode("utf-8", "ignore"))',
+      '            return',
+      '        if self.path == "/health":',
+      '            self.send_response(200)',
+      '            self._send_cors_headers()',
+      '            self.send_header("Content-Type", "application/json")',
+      '            self.end_headers()',
+      '            self.wfile.write(b\'{"ok":true}\')',
+      '            return',
+      '        super().do_GET()',
+      '',
+      '    def log_message(self, format, *args):',
+      '        pass',
+      '',
+      '',
+      'if __name__ == "__main__":',
+      '    socketserver.ThreadingTCPServer.allow_reuse_address = True',
+      '    with socketserver.ThreadingTCPServer(("127.0.0.1", PORT), ProxyHandler) as httpd:',
+      '        print(f"Proxy lokal aktif di http://127.0.0.1:{PORT}/proxy?url=")',
+      '        print("Anda bisa langsung klik \'Mulai Periksa\' di https://afdhalilazmi94.github.io/Check-Photo/")',
+      '        print("Tekan Ctrl+C untuk berhenti.")',
+      '        try:',
+      '            httpd.serve_forever()',
+      '        except KeyboardInterrupt:',
+      '            print("\\nServer dihentikan.")'
+    ].join("\n");
 
     function createSemaphore(max) {
       let active = 0;
@@ -3500,15 +3717,18 @@
         return [{ kind: "proxy", via: "fetch", src: buildProxyUrl(p, u) }];
       }
 
+      const isLocalHost = ["localhost", "127.0.0.1"].includes(location.hostname);
       const c = [
         { kind: "direct", via: "img", src: u },
         ...(u.startsWith("http:") ? [{ kind: "https", via: "img", src: h }] : []),
+        ...(!isLocalHost ? [{ kind: "localproxy", via: "local", src: "http://127.0.0.1:8000/proxy?url=" + encodeURIComponent(u) }] : []),
         ...(gasUrl && /^https:\/\/script\.google\.com\/macros\/s\/[^/\s]+\/exec/i.test(gasUrl)
           ? [{ kind: "gas", via: "gas", src: gasUrl + (gasUrl.includes("?") ? "&" : "?") + "action=proxyImage&url=" + encodeURIComponent(u) }]
           : []),
-        { kind: "wsrv", via: "fetch", src: "https://wsrv.nl/?url=" + encodeURIComponent(h) + "&output=jpg" },
-        ...(u.startsWith("http:") ? [{ kind: "wsrv_http", via: "fetch", src: "https://wsrv.nl/?url=" + encodeURIComponent(u) + "&output=jpg" }] : []),
-        { kind: "weserv", via: "fetch", src: "https://images.weserv.nl/?url=" + encodeURIComponent(h) + "&output=jpg" },
+        { kind: "wsrv", via: "fetch", src: "https://wsrv.nl/?url=" + encodeURIComponent(h) },
+        ...(u.startsWith("http:") ? [{ kind: "wsrv_http", via: "fetch", src: "https://wsrv.nl/?url=" + encodeURIComponent(u) }] : []),
+        { kind: "weserv", via: "fetch", src: "https://images.weserv.nl/?url=" + encodeURIComponent(u) },
+        { kind: "gproxy", via: "fetch", src: "https://images1-focus-opensocial.googleusercontent.com/gadgets/proxy?container=focus&refresh=2592000&url=" + encodeURIComponent(u) },
         { kind: "codetabs", via: "fetch", src: "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(h) },
         ...(u.startsWith("http:") ? [{ kind: "codetabs_http", via: "fetch", src: "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u) }] : []),
         { kind: "corslol", via: "fetch", src: "https://api.cors.lol/?url=" + encodeURIComponent(h) },
@@ -3541,7 +3761,7 @@
             finish(ok, { bmp });
           } catch (e) { finish(no, e); }
         };
-        i.onerror = () => finish(no, new Error("img"));
+        i.onerror = () => finish(no, new Error("CORS/img blocked"));
         i.src = src;
       });
     }
@@ -3556,7 +3776,10 @@
         try {
           const resp = await fetch(c.src, { mode: "cors", credentials: "omit", redirect: "follow", signal: ctrl.signal });
           if (!resp.ok) { const e = new Error("Apps Script HTTP " + resp.status); e.status = resp.status; throw e; }
-          const data = await resp.json();
+          const text = await resp.text();
+          let data;
+          try { data = JSON.parse(text); }
+          catch { throw new Error(/accounts\.google\.com|servicelogin|<!doctype/i.test(text) ? "Apps Script butuh Deploy: Who has access = Anyone" : "Respons Apps Script bukan JSON"); }
           if (!data || !data.ok || !data.base64) {
             const e = new Error((data && data.error) || "Apps Script gagal memuat foto");
             if (data && data.status) e.status = data.status;
@@ -3570,7 +3793,7 @@
           if (signal) signal.removeEventListener("abort", onAbort);
         }
       }
-      if (c.via === "fetch") {
+      if (c.via === "fetch" || c.via === "local") {
         if (signal && signal.aborted) throw new Error("abort");
         const ctrl = new AbortController();
         const onAbort = () => ctrl.abort();
@@ -3580,7 +3803,7 @@
           const resp = await fetch(c.src, { mode: "cors", credentials: "omit", redirect: "follow", signal: ctrl.signal });
           if (!resp.ok) { const e = new Error("HTTP " + resp.status); e.status = resp.status; throw e; }
           const blob = await resp.blob();
-          if ((!blob.type.startsWith("image/") && blob.size < 1000) || blob.type.includes("text/html")) throw new Error("Bukan gambar");
+          if ((!blob.type.startsWith("image/") && blob.size < 1000) || blob.type.includes("text/html")) throw new Error("Bukan gambar (" + (blob.type || "unknown") + ")");
           return { bmp: await blobToBitmap(blob) };
         } finally {
           clearTimeout(t);
@@ -3590,7 +3813,7 @@
       return viaImg(c.src, signal, timeoutMs);
     }
 
-    async function raceFetch(cands, signal, timeoutMs) {
+    async function raceFetch(cands, signal, timeoutMs, logArr = null) {
       if (!cands.length) throw new Error("no candidates");
       const inner = new AbortController();
       const onOuter = () => inner.abort();
@@ -3609,7 +3832,9 @@
             return { ...g, kind: c.kind };
           }, err => {
             if (err && (err.status === 404 || err.status === 410)) n404++;
-            errors.push(`${c.kind}: ${(err && err.message) || "gagal"}`);
+            const msg = (err && err.name === "AbortError") ? "timeout" : ((err && err.message) || "gagal");
+            errors.push(`${c.kind}: ${msg}`);
+            if (logArr && !settled) logArr.push({ kind: c.kind, error: msg });
             throw err;
           })
         ));
@@ -3633,26 +3858,147 @@
 
     async function diagnose(u) {
       const p = $("proxy") ? $("proxy").value.trim() : "";
-      if (p) return `Custom Proxy URL (${p}) tidak bisa menjangkau foto.\nPastikan Cloudflare Worker / Apps Script sudah dideploy dengan benar dan mengirim header Access-Control-Allow-Origin: *.`;
       const h = u.replace(/^http:/, "https:");
       const [a, b, c, d] = await Promise.all([testImg(u, false), testImg(h, false), testImg(u, true), testImg(h, true)]);
       const y = v => v ? "BISA" : "GAGAL";
-      const hasGas = /^https:\/\/script\.google\.com\/macros\/s\/[^/\s]+\/exec/i.test(getGdScriptUrl());
-      const why = (c || d)
-        ? "Pembacaan piksel bisa (seharusnya berhasil, coba lagi)."
-        : (a || b)
-          ? "Server foto tidak mengirim izin CORS, dan semua fallback proxy publik (wsrv, codetabs, cors.lol, corsproxy, allorigins) gagal/diblokir menjangkau server foto."
-          : "Foto tidak bisa dimuat sama sekali (diblokir browser, butuh login/VPN, atau URL salah).";
-      const tip = (a || b)
-        ? (hasGas
-            ? "Update Code.gs di Apps Script (tambahkan action=proxyImage lalu Deploy versi baru), atau pasang Cloudflare Worker URL di Langkah 3 → Custom Proxy URL, atau jalankan local_server.py (jika server foto hanya bisa diakses dari jaringan kantor/VPN)."
-            : "Isi Custom Proxy URL (Cloudflare Worker / Apps Script Web App) di Langkah 3, atau jalankan local_server.py jika server foto hanya bisa diakses dari jaringan lokal/VPN.")
-        : "Pastikan jaringan / VPN terhubung ke server foto dan URL valid.";
-      return `${why}\n\nHalaman: ${location.origin}\n- http, tampil saja: ${y(a)}\n- https, tampil saja: ${y(b)}\n- http, baca piksel (CORS): ${y(c)}\n- https, baca piksel (CORS): ${y(d)}\n\nSolusi: ${tip}`;
+      const gasErr = (lastProbeLog.find(x => x.kind === "gas") || {}).error || "";
+      const oldGasCode = /Action GET tidak dikenali|proxyImage/i.test(gasErr);
+      const gasPermErr = /UrlFetchApp|permission|izin|external_request/i.test(gasErr);
+      const gasNetErr = gasErr && !oldGasCode && !gasPermErr;
+
+      let summaryTxt = "";
+      let hintTxt = "";
+      if (p) {
+        summaryTxt = `Custom Proxy URL (${p}) gagal menjangkau foto.`;
+        hintTxt = "Pastikan proxy Anda aktif, sudah dideploy, dan mengirim header Access-Control-Allow-Origin: *.";
+      } else if (oldGasCode) {
+        summaryTxt = "Apps Script Anda masih menjalankan Code.gs versi lama (belum ada proxyImage) atau URL /exec di sini masih memakai deployment lama.";
+        hintTxt = "Di Apps Script: klik Deploy → Manage deployments → Edit (ikon pensil) → pilih New version → Deploy. Jika Anda tadi klik 'New deployment', tempel URL /exec yang baru di kotak Apps Script di bawah lalu klik 'Tes Apps Script Ini'.";
+      } else if (gasPermErr) {
+        summaryTxt = "Apps Script belum mendapat izin UrlFetchApp (izin akses internet keluar).";
+        hintTxt = "Di Apps Script Editor: pilih fungsi testProxyImage di toolbar atas → klik ▶ Run → klik Review Permissions → Allow. Setelah selesai, klik 'Tes Apps Script Ini'.";
+      } else if (c || d) {
+        summaryTxt = "Browser sebenarnya bisa membaca piksel (CORS) — kemungkinan timeout sementara.";
+        hintTxt = "Klik Coba Periksa Lagi.";
+      } else if (a || b) {
+        summaryTxt = gasNetErr
+          ? `Server foto memblokir CORS & gagal dijangkau Apps Script (${gasErr}) serta semua proxy publik — artinya backend.sehati.co.id hanya bisa diakses dari jaringan PC / VPN Anda.`
+          : "Foto bisa tampil di browser Anda, tetapi diblokir CORS dan tidak terjangkau proxy publik (server kemungkinan hanya bisa diakses dari jaringan PC / VPN Anda).";
+        hintTxt = "Solusi 100% pasti (tanpa cloud proxy): klik 'Download local_server.py' di kartu #1 → jalankan 'python local_server.py' di PC Anda → klik 'Coba Periksa Lagi' (otomatis terdeteksi di 127.0.0.1:8000).";
+      } else {
+        summaryTxt = "Foto tidak dapat dimuat sama sekali dari browser ini.";
+        hintTxt = "Pastikan VPN/jaringan kantor aktif dan URL foto valid.";
+      }
+
+      const logLines = [
+        `Halaman: ${location.origin}`,
+        `Contoh URL: ${u}`,
+        `- HTTP tampil saja: ${y(a)} | HTTPS tampil saja: ${y(b)}`,
+        `- HTTP baca piksel (CORS): ${y(c)} | HTTPS baca piksel (CORS): ${y(d)}`,
+        "",
+        "Hasil tes jalur proxy:"
+      ];
+      const seen = new Set();
+      for (const item of lastProbeLog) {
+        const k = item.kind + "|" + item.error;
+        if (seen.has(k)) continue;
+        seen.add(k);
+        logLines.push(`- ${item.kind}: ${item.error}`);
+      }
+      if (lastProbeLog.length === 0) logLines.push("- (belum ada log proxy)");
+
+      return { summaryTxt, hintTxt, fullLog: logLines.join("\n") };
     }
+
+    function openProxyModal(diagObj = null) {
+      if ($("pxInput") && $("proxy")) $("pxInput").value = $("proxy").value.trim();
+      if ($("pxGasUrl")) $("pxGasUrl").value = getGdScriptUrl();
+      if ($("pxTestStatus")) $("pxTestStatus").textContent = "";
+      if (diagObj) {
+        if ($("pxSummary")) $("pxSummary").textContent = diagObj.summaryTxt;
+        if ($("pxHint")) $("pxHint").textContent = diagObj.hintTxt;
+        if ($("pxLog")) $("pxLog").textContent = diagObj.fullLog;
+      } else if ($("pxLog") && !$("pxLog").textContent) {
+        $("pxLog").textContent = "Klik 'Tes & Simpan' atau 'Mulai Periksa' untuk melihat hasil diagnosa jalur koneksi.";
+      }
+      if ($("proxyModal")) $("proxyModal").classList.remove("hidden");
+    }
+
+    on("btnOpenProxyHelp", "click", () => openProxyModal());
+    on("pxBtnCopyGas", "click", copyAppsScriptCode);
+    on("pxGasUrl", "input", e => syncScriptUrlInputs(e.target.value, "pxGasUrl"));
+    on("pxBtnTestGas", "click", async () => {
+      const u = $("pxGasUrl") ? $("pxGasUrl").value.trim() : "";
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/\s]+\/exec/i.test(u)) {
+        notify("Tempel Web App URL Google Apps Script yang valid (berakhiran /exec) terlebih dahulu.", "warn");
+        return;
+      }
+      syncScriptUrlInputs(u, "pxGasUrl");
+      if ($("pxInput")) $("pxInput").value = u;
+      if ($("proxy")) $("proxy").value = u;
+      saveS();
+      if ($("pxBtnTest")) $("pxBtnTest").click();
+    });
+    on("pxBtnCopyWorker", "click", async () => {
+      try { await navigator.clipboard.writeText(CF_WORKER_SNIPPET); }
+      catch {
+        const ta = document.createElement("textarea"); ta.value = CF_WORKER_SNIPPET;
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+      }
+      notify("Kode Cloudflare Worker (worker.js) berhasil disalin!", "ok");
+    });
+    on("pxBtnDlLocal", "click", () => {
+      const blob = new Blob([LOCAL_SERVER_PY_SNIPPET], { type: "text/x-python;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "local_server.py";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      notify("File local_server.py diunduh! Jalankan: python local_server.py lalu klik 'Coba Periksa Lagi'.", "ok");
+    });
+    on("pxBtnUseLocal", "click", () => {
+      const v = "http://127.0.0.1:8000/proxy?url=";
+      if ($("pxInput")) $("pxInput").value = v;
+      if ($("proxy")) $("proxy").value = v;
+      saveS();
+      if ($("pxBtnTest")) $("pxBtnTest").click();
+    });
+    on("pxBtnTest", "click", async () => {
+      const val = $("pxInput") ? $("pxInput").value.trim() : "";
+      if ($("proxy")) $("proxy").value = val;
+      saveS();
+      const st = $("pxTestStatus");
+      const pasted = ($("urls") ? $("urls").value : "").match(new RegExp(URL_RE.source, "g")) || [];
+      const sampleUrl = lastDiagnoseUrl || pasted[0] || (rows[0] && rows[0].url) || "";
+      if (!sampleUrl) {
+        if (st) st.textContent = "Proxy disimpan. Unggah Excel / tempel URL foto dulu untuk mengetes.";
+        notify("Custom Proxy URL disimpan.", "ok");
+        return;
+      }
+      if (st) st.textContent = "Mengetes koneksi ke foto...";
+      const ok = await canFetchAny([sampleUrl], null);
+      if (ok) {
+        if (st) st.textContent = `✓ Berhasil terhubung via [${preferred}]! Siap menjalankan pemeriksaan.`;
+        notify(`Koneksi berhasil via [${preferred}]!`, "ok");
+      } else {
+        const diag = await diagnose(sampleUrl);
+        if ($("pxSummary")) $("pxSummary").textContent = diag.summaryTxt;
+        if ($("pxHint")) $("pxHint").textContent = diag.hintTxt;
+        if ($("pxLog")) $("pxLog").textContent = diag.fullLog;
+        if (st) st.textContent = "✗ Masih gagal terhubung. Lihat detail di bawah.";
+        notify("Tes proxy masih gagal — cek detail diagnosa.", "bad");
+      }
+    });
+    on("pxBtnRetryGo", "click", () => {
+      if ($("pxInput") && $("proxy")) { $("proxy").value = $("pxInput").value.trim(); saveS(); }
+      if ($("proxyModal")) $("proxyModal").classList.add("hidden");
+      if ($("go") && !$("go").disabled) $("go").click();
+    });
 
     async function canFetchAny(urls, signal) {
       deadRoutes.clear();
+      lastProbeLog = [];
       const hasProxy = !!($("proxy") && $("proxy").value.trim());
       for (const u of urls) {
         if (signal && signal.aborted) return false;
@@ -3663,21 +4009,30 @@
             g.bmp.close();
             preferred = all[0].kind;
             return true;
-          } catch {}
+          } catch (err) {
+            lastProbeLog.push({ kind: all[0].kind, error: (err && err.name === "AbortError") ? "timeout" : ((err && err.message) || "gagal") });
+          }
           continue;
         }
         const directCands = all.filter(c => c.via === "img");
+        const localCands = all.filter(c => c.via === "local");
         const gasCands = all.filter(c => c.via === "gas");
         const proxyCands = all.filter(c => c.via === "fetch");
 
-        if (directCands.length) {
+        // 1. Check direct CORS & local_server.py (127.0.0.1:8000) quickly in parallel
+        const fastCands = [...directCands, ...localCands];
+        if (fastCands.length) {
           try {
-            const g = await raceFetch(directCands, signal, 4000);
+            const g = await raceFetch(fastCands, signal, 3000, lastProbeLog);
             g.bmp.close();
+            if (g.kind === "localproxy") directCands.forEach(c => deadRoutes.add(c.kind));
             preferred = g.kind;
             return true;
           } catch {}
         }
+        localCands.forEach(c => deadRoutes.add(c.kind));
+
+        // 2. Check Google Apps Script proxyImage (if configured)
         if (gasCands.length) {
           try {
             const g = await fetchPhoto(gasCands[0], signal, 18000);
@@ -3685,11 +4040,17 @@
             directCands.forEach(c => deadRoutes.add(c.kind));
             preferred = gasCands[0].kind;
             return true;
-          } catch {}
+          } catch (err) {
+            const msg = (err && err.name === "AbortError") ? "timeout" : ((err && err.message) || "gagal");
+            lastProbeLog.push({ kind: "gas", error: msg });
+            if (/Action GET tidak dikenali|Who has access/i.test(msg)) deadRoutes.add("gas");
+          }
         }
+
+        // 3. Check public image/CORS proxies in parallel
         if (proxyCands.length) {
           try {
-            const g = await raceFetch(proxyCands, signal, 15000);
+            const g = await raceFetch(proxyCands, signal, 15000, lastProbeLog);
             g.bmp.close();
             directCands.forEach(c => deadRoutes.add(c.kind));
             preferred = g.kind;
@@ -4965,14 +5326,16 @@
       const signal = activeAbort.signal;
       preferred = null;
       if ($("st")) $("st").textContent = "Mengetes koneksi ke server foto...";
-      if (!(await canFetchAny(list.slice(0, 5).map(r => r.url), signal))) {
+      lastDiagnoseUrl = list[0].url;
+      if (!(await canFetchAny(list.slice(0, 3).map(r => r.url), signal))) {
         if (!stopFlag) {
           const diag = await diagnose(list[0].url);
-          notify("Diagnosa: " + diag, "bad");
+          openProxyModal(diag);
+          notify(diag.summaryTxt, "bad");
         }
         if ($("go")) $("go").disabled = false;
         if ($("stop")) $("stop").classList.add("hidden");
-        if ($("st")) $("st").textContent = stopFlag ? "Dihentikan." : "Koneksi gagal.";
+        if ($("st")) $("st").textContent = stopFlag ? "Dihentikan." : "Koneksi gagal — buka panel Proxy untuk memilih solusi.";
         return;
       }
 
@@ -4990,7 +5353,7 @@
 
       const classify = ai ? ai.classify : null;
       const hasCustomProxy = !!($("proxy") && $("proxy").value.trim());
-      const dlConcurrency = preferred === "gas" ? 5 : (hasCustomProxy ? 10 : 8);
+      const dlConcurrency = preferred === "gas" ? 5 : ((hasCustomProxy || preferred === "localproxy") ? 10 : 8);
       const maxPrefetch = Math.max(10, dlConcurrency * 2);
       const dlSem = createSemaphore(dlConcurrency);
       const urlCache = new Map();
